@@ -11,7 +11,7 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project }: ProjectCardProps) {
   const { t, c } = useLanguage()
-  const localized = c.projectCards[project.slug]
+  const localized = project.isPlaceholder ? c.projectCards[project.slug] : undefined
   const displayTitle = localized?.title ?? project.title
   const displayDesc = localized?.description ?? project.shortDescription
   const displayBadge = localized?.badge ?? project.badgeLabel

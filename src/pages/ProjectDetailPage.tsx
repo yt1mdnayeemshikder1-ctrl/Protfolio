@@ -6,15 +6,26 @@ import { ButtonLink } from '../components/Button'
 import { ProjectCard } from '../components/ProjectCard'
 import { Seo } from '../components/Seo'
 import { useLanguage } from '../context/LanguageContext'
-import { getAdjacentProjects, getProjectBySlug } from '../data/projects'
+import { useProjects } from '../context/ProjectsContext'
 import { SITE_INFO } from '../data/siteData'
 import { NotFoundPage } from './NotFoundPage'
 
 export function ProjectDetailPage() {
   const { t, c } = useLanguage()
+  const { loading, getProjectBySlug, getAdjacentProjects } = useProjects()
   const pu = c.projectsUi
   const { slug } = useParams<{ slug: string }>()
   const project = slug ? getProjectBySlug(slug) : undefined
+
+  if (!project && loading) {
+    return (
+      <section className="mx-auto flex min-h-[60vh] w-full max-w-[1360px] items-center justify-center px-5 pt-[124px] pb-20 md:px-10">
+        <p className="font-mono text-[13px] tracking-[-0.02em] text-[#888888] uppercase">
+          Loading project...
+        </p>
+      </section>
+    )
+  }
 
   if (!project) {
     return <NotFoundPage />
@@ -129,7 +140,8 @@ export function ProjectDetailPage() {
           {project.isPlaceholder && (
             <div className="rounded-[14px] border border-[#ff5602]/50 bg-[#ff5602]/10 p-5 font-mono text-[12px] leading-[1.6] text-[#eaeaea]">
               <span className="font-bold text-[#ff5602]">EDITABLE PLACEHOLDER:</span> Replace the
-              sections below with real project details inside{' '}
+              sections below with real project details from your{' '}
+              <code className="text-[#ff5602]">/admin</code> dashboard or{' '}
               <code className="text-[#ff5602]">src/data/projects.ts</code> when ready.
             </div>
           )}

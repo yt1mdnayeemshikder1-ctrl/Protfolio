@@ -25,3 +25,8 @@ dist-ssr
 
 # Nested empty clone folder
 /Protfolio/
+
+# Environment variables
+.env
+.env.*
+!.env.example

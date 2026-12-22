@@ -6,27 +6,29 @@ import { ButtonLink } from '../components/Button'
 import { ProjectCard } from '../components/ProjectCard'
 import { Seo } from '../components/Seo'
 import { useLanguage } from '../context/LanguageContext'
-import { PROJECT_CATEGORIES, PROJECTS, type ProjectCategory } from '../data/projects'
+import { useProjects } from '../context/ProjectsContext'
+import { PROJECT_CATEGORIES, type ProjectCategory } from '../data/projects'
 import { SITE_INFO } from '../data/siteData'
 
 export function ProjectsPage() {
   const { t, c } = useLanguage()
+  const { projects, hasPlaceholdersOnly } = useProjects()
   const pu = c.projectsUi
   const [selectedCategory, setSelectedCategory] = useState<'All Projects' | ProjectCategory>(
     'All Projects'
   )
 
   const filteredProjects = useMemo(() => {
-    if (selectedCategory === 'All Projects') return PROJECTS
+    if (selectedCategory === 'All Projects') return projects
     if (selectedCategory === 'Squarespace') {
-      return PROJECTS.filter(
+      return projects.filter(
         (p) =>
           p.category === 'Squarespace' ||
           p.metadata.stack.toUpperCase().includes('SQUARESPACE')
       )
     }
-    return PROJECTS.filter((p) => p.category === selectedCategory)
-  }, [selectedCategory])
+    return projects.filter((p) => p.category === selectedCategory)
+  }, [projects, selectedCategory])
 
   const breadcrumbSchema = {
     '@type': 'BreadcrumbList',
@@ -56,11 +58,13 @@ export function ProjectsPage() {
           </p>
         </div>
 
-        {/* Honest Placeholder Notice */}
-        <div className="spotlight-card no-spotlight-tilt mb-8 rounded-[14px] border border-[#222222] bg-[#0e0e0e] px-5 py-4 font-mono text-[12px] leading-[1.6] text-[#cccccc]">
-          <span className="font-bold text-[#ff5602]">{pu.transparencyNoteLabel}</span>{' '}
-          {pu.transparencyNote}
-        </div>
+        {/* Honest Placeholder Notice (auto-hides once real projects are published) */}
+        {hasPlaceholdersOnly && (
+          <div className="spotlight-card no-spotlight-tilt mb-8 rounded-[14px] border border-[#222222] bg-[#0e0e0e] px-5 py-4 font-mono text-[12px] leading-[1.6] text-[#cccccc]">
+            <span className="font-bold text-[#ff5602]">{pu.transparencyNoteLabel}</span>{' '}
+            {pu.transparencyNote}
+          </div>
+        )}
 
         {/* Category Filters */}
         <div

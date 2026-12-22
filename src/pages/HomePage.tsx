@@ -22,7 +22,7 @@ import { Reveal } from '../components/Reveal'
 import { Seo } from '../components/Seo'
 import { WindowDots } from '../components/WindowDots'
 import { useLanguage } from '../context/LanguageContext'
-import { PROJECTS } from '../data/projects'
+import { useProjects } from '../context/ProjectsContext'
 import {
   BENEFITS,
   FAQ_ITEMS,
@@ -53,7 +53,8 @@ function BenefitIcon({ type }: { type: BenefitItem['icon'] }) {
 
 export function HomePage() {
   const { lang, t, c } = useLanguage()
-  const featuredProjects = PROJECTS.slice(0, 6)
+  const { projects } = useProjects()
+  const featuredProjects = projects.slice(0, 6)
   const heroRef = useRef<HTMLElement | null>(null)
   const heroBgRef = useRef<HTMLDivElement | null>(null)
   const heroTextRef = useRef<HTMLDivElement | null>(null)
