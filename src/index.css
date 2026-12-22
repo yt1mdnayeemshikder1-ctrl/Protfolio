@@ -1,0 +1,763 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-primary: #050505;
+  --color-bg-surface: #0e0e0e;
+  --color-border-hairline: #222222;
+  --color-dot-muted: #242323;
+  --color-accent: #ff5602;
+  --color-accent-hover: #d94b04;
+  --color-text-primary: #eaeaea;
+  --color-text-secondary: #cccccc;
+  --color-text-muted: #888888;
+
+  --font-display: "Barlow Condensed", system-ui, -apple-system, sans-serif;
+  --font-condensed: "Barlow Condensed", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #050505;
+    color: #eaeaea;
+    font-family: var(--font-body);
+    overflow-x: clip;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    background-color: #050505;
+    color: #eaeaea;
+    overflow-x: clip;
+    min-height: 100vh;
+    font-feature-settings: "blwf" on, "cv09" on, "cv03" on, "cv04" on, "cv11" on;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    color: #eaeaea;
+    letter-spacing: -0.015em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #ff5602;
+    outline-offset: 2px;
+  }
+}
+
+/* Hero portrait smooth dark bottom fade */
+.hero-portrait-mask {
+  mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%);
+}
+
+/* Subtle hero starry dust texture matching editorial hero reference */
+.hero-stars {
+  background-image:
+    radial-gradient(1px 1px at 8% 18%, rgba(255, 255, 255, 0.55) 50%, transparent 100%),
+    radial-gradient(1px 1px at 19% 42%, rgba(255, 220, 195, 0.45) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 28% 14%, rgba(255, 255, 255, 0.5) 50%, transparent 100%),
+    radial-gradient(1px 1px at 36% 62%, rgba(255, 255, 255, 0.35) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 64% 16%, rgba(255, 255, 255, 0.48) 50%, transparent 100%),
+    radial-gradient(1px 1px at 74% 38%, rgba(255, 210, 180, 0.45) 50%, transparent 100%),
+    radial-gradient(1px 1px at 86% 24%, rgba(255, 255, 255, 0.55) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 92% 58%, rgba(255, 255, 255, 0.4) 50%, transparent 100%),
+    radial-gradient(1px 1px at 12% 76%, rgba(255, 225, 205, 0.35) 50%, transparent 100%),
+    radial-gradient(1px 1px at 78% 72%, rgba(255, 255, 255, 0.32) 50%, transparent 100%),
+    radial-gradient(1px 1px at 48% 10%, rgba(255, 255, 255, 0.4) 50%, transparent 100%),
+    radial-gradient(1px 1px at 22% 88%, rgba(255, 255, 255, 0.25) 50%, transparent 100%);
+  background-size: 420px 360px;
+}
+
+/* Continuous infinite luminous shimmer + gentle breath on Hero name */
+@keyframes hero-text-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes hero-word-float-left {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes hero-word-float-right {
+  0%, 100% {
+    transform: translate3d(0, -8px, 0);
+  }
+  50% {
+    transform: translate3d(0, 0px, 0);
+  }
+}
+
+/* Giant bold uppercase condensed name flanking the portrait */
+.hero-name-wordmark {
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 0.88;
+  letter-spacing: -0.025em;
+  background-image: linear-gradient(
+    110deg,
+    #ffffff 0%,
+    #f6f4f2 28%,
+    #ff9457 44%,
+    #fff3eb 50%,
+    #ff6f24 56%,
+    #f6f4f2 72%,
+    #ffffff 100%
+  );
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 8px 28px rgba(0, 0, 0, 0.25));
+  animation: hero-text-shimmer 6.5s ease-in-out infinite;
+  will-change: background-position, transform;
+}
+
+.hero-word-left {
+  animation:
+    hero-text-shimmer 6.5s ease-in-out infinite,
+    hero-word-float-left 5.2s ease-in-out infinite;
+}
+
+.hero-word-right {
+  animation:
+    hero-text-shimmer 6.5s ease-in-out infinite 0.9s,
+    hero-word-float-right 5.2s ease-in-out infinite;
+}
+
+.hero-word-interactive {
+  display: inline-block;
+  transition: filter 0.35s ease;
+  will-change: transform;
+  pointer-events: auto;
+}
+
+.hero-word-interactive:hover {
+  filter: drop-shadow(0 0 32px rgba(255, 86, 2, 0.55));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-name-wordmark,
+  .hero-word-left,
+  .hero-word-right,
+  .hero-word-interactive {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Full-page subtle architectural 24px grid matching reference */
+.bg-page-grid {
+  background-image:
+    linear-gradient(to right, rgba(136, 136, 136, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(136, 136, 136, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(50% 70% at 50% 8.2%, #000 0%, rgba(0, 0, 0, 0.45) 100%);
+  -webkit-mask-image: radial-gradient(50% 70% at 50% 8.2%, #000 0%, rgba(0, 0, 0, 0.45) 100%);
+}
+
+/* Subtle hero orange 20px grid overlay matching reference window */
+.bg-orange-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 86, 2, 0.24) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 86, 2, 0.24) 1px, transparent 1px);
+  background-size: 20px 20px;
+  mask-image: radial-gradient(68% 45% at 50% 35%, #000 0%, transparent 100%);
+  -webkit-mask-image: radial-gradient(68% 45% at 50% 35%, #000 0%, transparent 100%);
+}
+
+/* Typography scale unified with Hero font system (Barlow Condensed + Inter + JetBrains Mono) */
+.text-hero-h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  font-size: clamp(3rem, 5.8vw, 4.75rem);
+}
+
+.text-section-h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  font-size: clamp(2.35rem, 4.2vw, 3.25rem);
+}
+
+.text-case-h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+}
+
+.text-card-h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+}
+
+/* Giant stroked footer wordmark matching Hero condensed font */
+.footer-wordmark {
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  background: linear-gradient(0deg, rgba(255, 255, 255, 0.08) 0%, rgb(35, 35, 41) 79.47%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1px #222222;
+  mask-image: linear-gradient(360deg, transparent 0%, #000 77%);
+  -webkit-mask-image: linear-gradient(360deg, transparent 0%, #000 77%);
+  user-select: none;
+}
+
+/* Marquee animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Premium smooth scroll reveal — vertical glide + subtle scale + crisp focus */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0) scale(0.985);
+  filter: blur(4px);
+  transition:
+    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform, filter;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0px);
+}
+
+/* Staggered silky entrance for child cards inside any `.reveal-grid` */
+.reveal-grid > * {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0) scale(0.97);
+  filter: blur(3px);
+  transition:
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.82s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.reveal-grid.is-visible > * {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0px);
+}
+
+.reveal-grid.is-visible > *:nth-child(1) { transition-delay: 0.04s; }
+.reveal-grid.is-visible > *:nth-child(2) { transition-delay: 0.11s; }
+.reveal-grid.is-visible > *:nth-child(3) { transition-delay: 0.18s; }
+.reveal-grid.is-visible > *:nth-child(4) { transition-delay: 0.25s; }
+.reveal-grid.is-visible > *:nth-child(5) { transition-delay: 0.32s; }
+.reveal-grid.is-visible > *:nth-child(6) { transition-delay: 0.39s; }
+.reveal-grid.is-visible > *:nth-child(7) { transition-delay: 0.46s; }
+.reveal-grid.is-visible > *:nth-child(8) { transition-delay: 0.52s; }
+.reveal-grid.is-visible > *:nth-child(9) { transition-delay: 0.58s; }
+
+/* Keep interactive card hover tilt instant once reveal completes */
+.reveal-grid.is-visible > *:hover {
+  transition-delay: 0s !important;
+  transition-duration: 0.2s !important;
+}
+
+/* Smooth parallax GPU hint */
+[data-scroll-parallax] {
+  will-change: transform;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+  .reveal,
+  .reveal-grid > * {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+  [data-scroll-parallax] {
+    transform: none !important;
+  }
+}
+
+/* Theme Toggle subtle star twinkle */
+@keyframes theme-twinkle {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.theme-star {
+  animation: theme-twinkle 2.4s ease-in-out infinite;
+}
+
+.theme-star-delay {
+  animation-delay: 0.9s;
+}
+
+/* View Transition API circular sunrise / midnight wave */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* =========================================================
+   DAY MODE (html.theme-light) — Warm Alabaster Gallery Theme
+   Default remains Night Mode (#050505) exactly as built.
+   Hero section keeps its rich burnt-orange editorial glow.
+   ========================================================= */
+html.theme-light,
+html.theme-light body {
+  background-color: #f6f4f0;
+  color: #121212;
+}
+
+html.theme-light .bg-\[\#050505\] {
+  background-color: #f6f4f0;
+}
+
+html.theme-light .bg-\[\#050505\]\/95 {
+  background-color: rgba(246, 244, 240, 0.94);
+}
+
+html.theme-light .bg-\[\#0e0e0e\],
+html.theme-light .bg-\[\#0e0e0e\]\/95 {
+  background-color: #ffffff;
+}
+
+html.theme-light .bg-\[\#141110\]\/75,
+html.theme-light .bg-\[\#141110\]\/70 {
+  background-color: rgba(255, 255, 255, 0.88);
+}
+
+html.theme-light .border-\[\#222222\] {
+  border-color: #ddd7cf;
+}
+
+html.theme-light .border-white\/20 {
+  border-color: #d6cfc6;
+}
+
+html.theme-light .text-\[\#eaeaea\],
+html.theme-light h1,
+html.theme-light h2,
+html.theme-light h3,
+html.theme-light h4 {
+  color: #141414;
+}
+
+html.theme-light .text-\[\#cccccc\] {
+  color: #46423d;
+}
+
+html.theme-light .text-\[\#888888\] {
+  color: #6c665f;
+}
+
+html.theme-light .bg-page-grid {
+  background-image:
+    linear-gradient(to right, rgba(20, 20, 20, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 20, 20, 0.06) 1px, transparent 1px);
+}
+
+html.theme-light footer {
+  background: linear-gradient(to bottom, transparent, #ebe6de);
+}
+
+html.theme-light .footer-wordmark {
+  background: linear-gradient(0deg, rgba(20, 20, 20, 0.04) 0%, rgba(20, 20, 20, 0.24) 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1px #d4cdc3;
+}
+
+html.theme-light ::-webkit-scrollbar-track {
+  background: #f6f4f0;
+}
+
+html.theme-light ::-webkit-scrollbar-thumb {
+  background: #cfc7bc;
+}
+
+/* =========================================================
+   GLOBAL INTERACTIVE MOUSE-FOLLOW SPOTLIGHT CARDS
+   Works on every card/section across the whole website.
+   ========================================================= */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.spotlight-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--spot-opacity, 0);
+  background: radial-gradient(
+    340px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(255, 112, 34, 0.16) 0%,
+    rgba(255, 86, 2, 0.05) 42%,
+    transparent 72%
+  );
+  transition: opacity 0.28s ease;
+  z-index: 2;
+}
+
+.spotlight-card:hover {
+  border-color: rgba(255, 86, 2, 0.55);
+}
+
+html.theme-light .spotlight-card::after {
+  background: radial-gradient(
+    340px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(255, 102, 20, 0.14) 0%,
+    rgba(255, 130, 50, 0.05) 45%,
+    transparent 74%
+  );
+}
+
+/* Note: sticky stacking cards MUST keep position: sticky, not relative */
+.service-stack-card.spotlight-card {
+  position: sticky;
+}
+
+/* =========================================================
+   DAY MODE HERO — Full Bright Sunlit Editorial Theme
+   ========================================================= */
+html.theme-light [data-hero-surface="true"] {
+  background-color: #f6f4f0;
+}
+
+html.theme-light [data-hero-surface="true"] .hero-backdrop-glow {
+  background:
+    radial-gradient(ellipse 56% 66% at 6% 36%, rgba(255, 130, 54, 0.42) 0%, rgba(255, 168, 108, 0.18) 46%, transparent 78%),
+    radial-gradient(ellipse 56% 66% at 96% 34%, rgba(255, 118, 42, 0.36) 0%, rgba(255, 174, 118, 0.16) 46%, transparent 78%),
+    radial-gradient(ellipse 58% 54% at 50% 42%, rgba(255, 224, 198, 0.55) 0%, transparent 72%) !important;
+}
+
+html.theme-light [data-hero-surface="true"] .hero-stars {
+  background-image:
+    radial-gradient(1.2px 1.2px at 10% 22%, rgba(255, 86, 2, 0.25) 50%, transparent 100%),
+    radial-gradient(1px 1px at 26% 18%, rgba(20, 20, 20, 0.14) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 72% 20%, rgba(255, 86, 2, 0.22) 50%, transparent 100%),
+    radial-gradient(1px 1px at 88% 40%, rgba(20, 20, 20, 0.14) 50%, transparent 100%);
+  opacity: 0.85;
+}
+
+html.theme-light [data-hero-surface="true"] .hero-top-vignette {
+  background: linear-gradient(to bottom, rgba(246, 244, 240, 0.55) 0%, transparent 100%);
+}
+
+html.theme-light [data-hero-surface="true"] .hero-cta-scrim {
+  opacity: 0;
+}
+
+html.theme-light [data-hero-surface="true"] .hero-bottom-fade {
+  height: 170px;
+  background: linear-gradient(
+    to top,
+    #f6f4f0 0%,
+    rgba(246, 244, 240, 0.78) 42%,
+    rgba(246, 244, 240, 0.12) 76%,
+    transparent 100%
+  );
+}
+
+html.theme-light [data-hero-surface="true"] .hero-hi-label {
+  color: #24201c;
+}
+
+html.theme-light [data-hero-surface="true"] .hero-name-wordmark {
+  background-image: linear-gradient(
+    110deg,
+    #141414 0%,
+    #26211e 28%,
+    #ff5602 45%,
+    #d94b04 50%,
+    #ff6f24 55%,
+    #26211e 72%,
+    #141414 100%
+  );
+  background-size: 260% 100%;
+  filter: drop-shadow(0 8px 24px rgba(255, 86, 2, 0.12));
+}
+
+html.theme-light [data-hero-surface="true"] h1,
+html.theme-light [data-hero-surface="true"] .hero-role-label {
+  color: #141414;
+}
+
+html.theme-light [data-hero-surface="true"] .hero-glass-card {
+  border-color: #dfd6ca;
+  background-color: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 18px 42px rgba(28, 20, 14, 0.08);
+}
+
+html.theme-light [data-hero-surface="true"] .hero-glass-card p {
+  color: #2a2622;
+}
+
+html.theme-light [data-hero-surface="true"] .hero-glass-badge {
+  border-color: rgba(20, 20, 20, 0.16);
+  background-color: rgba(255, 255, 255, 0.72);
+  color: #1f1b18;
+}
+
+html.theme-light [data-hero-surface="true"] .hero-glass-chip {
+  border-color: #f6f4f0;
+  background-color: #1c1816;
+  color: #ffffff;
+}
+
+html.theme-light [data-hero-surface="true"] .hero-mobile-chip {
+  border-color: #f6f4f0;
+  background-color: #1c1816;
+  color: #ffffff;
+}
+
+html.theme-light [data-hero-surface="true"] .hero-glass-arrow {
+  border-color: #f6f4f0;
+  background-color: #141414;
+  color: #ffffff;
+}
+
+html.theme-light [data-hero-surface="true"] .hero-glass-glow {
+  background: radial-gradient(
+    ellipse 90% 95% at 50% 110%,
+    rgba(255, 118, 42, 0.34) 0%,
+    rgba(255, 168, 108, 0.14) 55%,
+    transparent 82%
+  ) !important;
+}
+
+html.theme-light [data-hero-surface="true"] .bg-\[\#141110\]\/75 {
+  background-color: rgba(255, 255, 255, 0.85);
+  border-color: rgba(20, 20, 20, 0.18);
+  color: #141414;
+}
+
+/* Transparent Header over bright Day Hero */
+html.theme-light header[data-transparent="true"] .header-logo-text {
+  color: #141414;
+}
+
+html.theme-light header[data-transparent="true"] .nav-pill-active {
+  background-color: #141414;
+  color: #ffffff;
+}
+
+html.theme-light header[data-transparent="true"] .nav-pill-inactive {
+  border-color: rgba(20, 20, 20, 0.16);
+  background-color: rgba(255, 255, 255, 0.68);
+  color: #1c1816;
+}
+
+html.theme-light header[data-transparent="true"] .nav-pill-inactive:hover {
+  border-color: rgba(255, 86, 2, 0.6);
+  background-color: rgba(255, 255, 255, 0.92);
+  color: #ff5602;
+}
+
+html.theme-light header[data-transparent="true"] .header-lang-btn {
+  border-color: rgba(20, 20, 20, 0.16);
+  background-color: rgba(255, 255, 255, 0.72);
+  color: #141414;
+}
+
+html.theme-light header[data-transparent="true"] .header-mobile-btn {
+  border-color: rgba(20, 20, 20, 0.18);
+  background-color: rgba(255, 255, 255, 0.72);
+  color: #141414;
+}
+
+/* =========================================================
+   UNIFIED BUTTON HOVER EFFECTS (Night & Day Mode)
+   - Smooth diagonal sheen sweep
+   - Subtle lift + orange glow + crisp border highlight
+   - Subtle arrow glide on outline buttons
+   ========================================================= */
+.btn-fx::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transform: translateX(-160%) skewX(-18deg);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.btn-fx:hover::before {
+  transform: translateX(280%) skewX(-18deg);
+}
+
+.btn-fx:hover {
+  transform: translateY(-2px);
+}
+
+.btn-fx:active {
+  transform: translateY(0);
+}
+
+.btn-fx-primary:hover {
+  box-shadow: 0 10px 26px rgba(255, 86, 2, 0.38);
+}
+
+.btn-fx-outline:hover {
+  border-color: #ff5602 !important;
+  box-shadow: 0 8px 22px rgba(255, 86, 2, 0.2);
+}
+
+.btn-fx-outline > svg {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-fx-outline:hover > svg {
+  transform: translateX(3px);
+}
+
+/* Day Mode Button Hover: crisp orange border, warm tint & subtle glow */
+html.theme-light .btn-fx-outline:hover {
+  border-color: #ff5602 !important;
+  background-color: rgba(255, 86, 2, 0.1) !important;
+  color: #d94800 !important;
+  box-shadow: 0 8px 22px rgba(255, 86, 2, 0.22);
+}
+
+html.theme-light .btn-fx-primary:hover {
+  border-color: #c84200 !important;
+  box-shadow: 0 10px 24px rgba(255, 86, 2, 0.34);
+}
+
+/* Subtle studio glow behind transparent cutout portrait cards (About & Home) */
+.portrait-studio-bg {
+  background:
+    radial-gradient(ellipse 72% 62% at 50% 34%, rgba(255, 86, 2, 0.42) 0%, rgba(120, 34, 6, 0.22) 48%, transparent 78%),
+    linear-gradient(180deg, #120d0a 0%, #090706 100%);
+}
+
+html.theme-light .portrait-studio-bg {
+  background:
+    radial-gradient(ellipse 72% 62% at 50% 34%, rgba(255, 134, 58, 0.32) 0%, rgba(255, 184, 132, 0.18) 52%, transparent 80%),
+    linear-gradient(180deg, #f8f2ec 0%, #ede6dd 100%);
+}
+
+/* Soft shadow adjustment on light mode Services stacked cards */
+html.theme-light .service-stack-card {
+  box-shadow: 0 -6px 18px rgba(20, 16, 12, 0.05) !important;
+}
+
+/* Keep orange primary buttons white text in Day mode */
+html.theme-light .hover\:bg-\[\#141414\]:hover {
+  background-color: #f3efe9;
+}
+
+html.theme-light input,
+html.theme-light select,
+html.theme-light textarea {
+  background-color: #faf8f5 !important;
+  color: #141414 !important;
+  border-color: #d8d1c7 !important;
+}
+
+html.theme-light select option {
+  background-color: #ffffff;
+  color: #141414;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+::-webkit-scrollbar-thumb {
+  background: #222222;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ff5602;
+}
