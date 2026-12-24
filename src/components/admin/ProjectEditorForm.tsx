@@ -483,10 +483,11 @@ export function ProjectEditorForm({
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="font-display text-[22px] font-semibold text-[#eaeaea]">
-                  Project Screenshots Gallery
+                  Project Screenshots (Full-Page Views)
                 </h2>
                 <p className="font-body text-[13px] text-[#888888]">
-                  Upload extra desktop/mobile screenshots shown inside the project detail page.
+                  Add a short Page Title (e.g. Home Page, About Page) and full-page screenshot (PNG,
+                  JPG, WebP · 1200–1440px wide · Max 8 MB).
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -505,7 +506,7 @@ export function ProjectEditorForm({
                   Upload Images
                   <input
                     type="file"
-                    accept="image/*"
+                    accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"
                     multiple
                     disabled={uploadingGallery || !isSupabaseConfigured}
                     onChange={handleGalleryUpload}
@@ -569,7 +570,7 @@ export function ProjectEditorForm({
                           type="text"
                           value={img.caption}
                           onChange={(e) => updateGalleryItem(idx, 'caption', e.target.value)}
-                          placeholder="Caption (optional)"
+                          placeholder="Page Title (e.g. Home Page, About Page)"
                           className="w-full rounded-[10px] border border-[#222222] bg-[#0e0e0e] px-3 py-2 font-body text-[12px] text-[#eaeaea] focus:border-[#ff5602] focus:outline-none"
                         />
                       </div>
@@ -662,21 +663,26 @@ export function ProjectEditorForm({
 
           {/* Cover Image Box */}
           <div className={sectionCardClass}>
-            <h2 className="font-display text-[22px] font-semibold text-[#eaeaea]">
-              Cover Image *
-            </h2>
+            <div>
+              <h2 className="font-display text-[22px] font-semibold text-[#eaeaea]">
+                Cover Image (Full-Page Home) *
+              </h2>
+              <p className="mt-1 font-mono text-[11px] text-[#888888]">
+                PNG, JPG, WebP · 1200–1440px wide, full height · Max 8 MB
+              </p>
+            </div>
 
             <div className="relative aspect-[1.82/1] w-full overflow-hidden rounded-[14px] border border-[#222222] bg-[#050505]">
               {coverImage ? (
                 <img
                   src={coverImage}
                   alt={coverAlt || title || 'Cover preview'}
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover object-top"
                 />
               ) : (
                 <div className="flex h-full flex-col items-center justify-center gap-2 text-[#666666]">
                   <ImagePlus className="h-8 w-8" />
-                  <span className="font-mono text-[11px] uppercase">1200×660 recommended</span>
+                  <span className="font-mono text-[11px] uppercase">1200–1440px wide · Full Page</span>
                 </div>
               )}
             </div>
@@ -696,7 +702,7 @@ export function ProjectEditorForm({
               {uploadingCover ? 'Uploading...' : 'Upload Cover Image'}
               <input
                 type="file"
-                accept="image/*"
+                accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"
                 disabled={uploadingCover || !isSupabaseConfigured}
                 onChange={handleCoverUpload}
                 className="sr-only"

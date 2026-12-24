@@ -40,9 +40,9 @@ export async function uploadProjectImage(file: File, folder = 'projects'): Promi
     throw new Error('Image is larger than 8 MB. Please compress it before uploading.')
   }
 
-  const allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif']
+  const allowedTypes = ['image/jpeg', 'image/png', 'image/webp']
   if (!allowedTypes.includes(file.type)) {
-    throw new Error('Only JPG, PNG, WebP, GIF, or AVIF images are supported.')
+    throw new Error('Only PNG, JPG, and WebP images are supported.')
   }
 
   const rawExt = file.name.split('.').pop()?.toLowerCase() ?? 'jpg'

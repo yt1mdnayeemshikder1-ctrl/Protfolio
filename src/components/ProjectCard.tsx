@@ -68,7 +68,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
           loading="lazy"
           width={1200}
           height={660}
-          className="h-full w-full object-cover opacity-90 transition-transform duration-500 ease-out group-hover:scale-[1.03] group-hover:opacity-100"
+          className="h-full w-full object-cover object-top opacity-95 transition-[object-position,opacity] duration-[3600ms] ease-in-out group-hover:object-bottom group-hover:opacity-100"
         />
         <div
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050505]/60 via-transparent to-transparent"

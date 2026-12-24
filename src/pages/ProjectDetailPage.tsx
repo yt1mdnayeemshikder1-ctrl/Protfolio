@@ -11,11 +11,58 @@ import { SITE_INFO } from '../data/siteData'
 import { NotFoundPage } from './NotFoundPage'
 
 export function ProjectDetailPage() {
-  const { t, c } = useLanguage()
+  const { lang, t, c } = useLanguage()
   const { loading, getProjectBySlug, getAdjacentProjects } = useProjects()
   const pu = c.projectsUi
   const { slug } = useParams<{ slug: string }>()
   const project = slug ? getProjectBySlug(slug) : undefined
+
+  const labels = {
+    en: {
+      liveWebsite: 'LIVE WEBSITE',
+      client: 'CLIENT',
+      role: 'ROLE',
+      year: 'YEAR',
+      stack: 'STACK',
+      status: 'STATUS',
+      placeholderPrefix: 'EDITABLE PLACEHOLDER:',
+      placeholderSuffix: 'Replace this slot from /admin with your real project details when ready.',
+      scrollHint: 'Scroll to view full page',
+    },
+    bn: {
+      liveWebsite: 'লাইভ ওয়েবসাইট',
+      client: 'ক্লায়েন্ট',
+      role: 'ভূমিকা',
+      year: 'সাল',
+      stack: 'প্রযুক্তি',
+      status: 'স্ট্যাটাস',
+      placeholderPrefix: 'এডিটেবল প্লেসহোল্ডার:',
+      placeholderSuffix: 'প্রস্তুত হলে /admin ড্যাশবোর্ড থেকে আপনার আসল প্রজেক্টের তথ্য দিয়ে পরিবর্তন করুন।',
+      scrollHint: 'পুরো পেজ দেখতে স্ক্রল করুন',
+    },
+    es: {
+      liveWebsite: 'SITIO EN VIVO',
+      client: 'CLIENTE',
+      role: 'ROL',
+      year: 'AÑO',
+      stack: 'TECNOLOGÍA',
+      status: 'ESTADO',
+      placeholderPrefix: 'PLANTILLA EDITABLE:',
+      placeholderSuffix: 'Reemplaza este espacio desde /admin con los datos reales de tu proyecto.',
+      scrollHint: 'Desplázate para ver la página completa',
+    },
+    fr: {
+      liveWebsite: 'SITE EN LIGNE',
+      client: 'CLIENT',
+      role: 'RÔLE',
+      year: 'ANNÉE',
+      stack: 'TECHNOLOGIE',
+      status: 'STATUT',
+      placeholderPrefix: 'MODÈLE MODIFIABLE :',
+      placeholderSuffix: 'Remplacez cet emplacement depuis /admin par les détails de votre vrai projet.',
+      scrollHint: 'Faites défiler pour voir toute la page',
+    },
+  }[lang]
 
   if (!project && loading) {
     return (
@@ -59,11 +106,11 @@ export function ProjectDetailPage() {
   }
 
   const metadataRows = [
-    { label: 'CLIENT', value: project.metadata.client },
-    { label: 'ROLE', value: project.metadata.role },
-    { label: 'YEAR', value: project.metadata.year },
-    { label: 'STACK', value: project.metadata.stack },
-    { label: 'STATUS', value: project.metadata.status },
+    { label: labels.client, value: project.metadata.client },
+    { label: labels.role, value: project.metadata.role },
+    { label: labels.year, value: project.metadata.year },
+    { label: labels.stack, value: project.metadata.stack },
+    { label: labels.status, value: project.metadata.status },
   ]
 
   return (
@@ -80,8 +127,8 @@ export function ProjectDetailPage() {
       <article className="mx-auto w-full max-w-[1360px] px-5 pt-[124px] pb-16 md:px-10 md:pt-[152px]">
         <Breadcrumb
           items={[
-            { label: 'Home', to: '/' },
-            { label: 'Projects', to: '/projects' },
+            { label: t.nav.home, to: '/' },
+            { label: t.nav.projects, to: '/projects' },
             { label: project.title },
           ]}
         />
@@ -96,13 +143,13 @@ export function ProjectDetailPage() {
             <div className="flex flex-wrap gap-3 pt-2">
               {project.liveUrl && (
                 <ButtonLink to={project.liveUrl} variant="primary" external>
-                  LIVE WEBSITE
+                  {labels.liveWebsite}
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </ButtonLink>
               )}
               <ButtonLink to="/projects" variant="outline">
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                BACK TO ALL PROJECTS
+                {t.common.backToProjects}
               </ButtonLink>
             </div>
           </div>
@@ -121,40 +168,44 @@ export function ProjectDetailPage() {
           </dl>
         </div>
 
-        {/* Large Cover Showcase Image */}
+        {/* Large Scrollable Full-Page Cover Showcase */}
         <div
           data-scroll-parallax="-22"
           className="mb-14 overflow-hidden rounded-[20px] border border-[#222222] bg-[#0e0e0e] md:mb-20"
         >
-          <img
-            src={project.coverImage}
-            alt={project.coverAlt}
-            width={1200}
-            height={700}
-            className="aspect-[1.72/1] w-full object-cover"
-          />
+          <div className="flex items-center justify-between border-b border-[#222222] px-5 py-2.5 font-mono text-[11px] text-[#888888] uppercase">
+            <span>// {project.title}</span>
+            <span className="text-[#ff5602]">{labels.scrollHint}</span>
+          </div>
+          <div className="max-h-[520px] w-full overflow-y-auto bg-[#050505] md:max-h-[680px]">
+            <img
+              src={project.coverImage}
+              alt={project.coverAlt}
+              width={1200}
+              height={700}
+              className="block h-auto w-full"
+            />
+          </div>
         </div>
 
         {/* Narrow Centered Editorial Column (800px matching reference) */}
         <div className="mx-auto max-w-[800px] space-y-12">
           {project.isPlaceholder && (
             <div className="rounded-[14px] border border-[#ff5602]/50 bg-[#ff5602]/10 p-5 font-mono text-[12px] leading-[1.6] text-[#eaeaea]">
-              <span className="font-bold text-[#ff5602]">EDITABLE PLACEHOLDER:</span> Replace the
-              sections below with real project details from your{' '}
-              <code className="text-[#ff5602]">/admin</code> dashboard or{' '}
-              <code className="text-[#ff5602]">src/data/projects.ts</code> when ready.
+              <span className="font-bold text-[#ff5602]">{labels.placeholderPrefix}</span>{' '}
+              {labels.placeholderSuffix}
             </div>
           )}
 
           <section className="space-y-4">
-            <h2 className="text-case-h3">Project Overview</h2>
+            <h2 className="text-case-h3">{pu.overviewHeading}</h2>
             <p className="font-body text-[16px] leading-[1.75] tracking-[-0.01em] text-[#cccccc]">
               {project.overview}
             </p>
           </section>
 
           <section className="space-y-4">
-            <h2 className="text-case-h3">Project Goals</h2>
+            <h2 className="text-case-h3">{pu.goalsHeading}</h2>
             <ul className="spotlight-card no-spotlight-tilt space-y-3 rounded-[16px] border border-[#222222] bg-[#0e0e0e] p-6 font-body text-[15px] leading-[1.65] text-[#cccccc]">
               {project.goals.map((goal) => (
                 <li key={goal} className="flex items-start gap-3">
@@ -168,7 +219,7 @@ export function ProjectDetailPage() {
           </section>
 
           <section className="space-y-4">
-            <h2 className="text-case-h3">Challenges &amp; Requirements</h2>
+            <h2 className="text-case-h3">{pu.challengesHeading}</h2>
             <ul className="space-y-3 font-body text-[16px] leading-[1.7] text-[#cccccc]">
               {project.challenges.map((ch) => (
                 <li key={ch} className="flex items-start gap-3">
@@ -180,7 +231,7 @@ export function ProjectDetailPage() {
           </section>
 
           <section className="space-y-4">
-            <h2 className="text-case-h3">My Role &amp; Contributions</h2>
+            <h2 className="text-case-h3">{pu.roleHeading}</h2>
             <ul className="space-y-3 font-body text-[16px] leading-[1.7] text-[#cccccc]">
               {project.contributions.map((item) => (
                 <li key={item} className="flex items-start gap-3">
@@ -194,7 +245,7 @@ export function ProjectDetailPage() {
           </section>
 
           <section className="space-y-6">
-            <h2 className="text-case-h3">Development Approach</h2>
+            <h2 className="text-case-h3">{pu.approachHeading}</h2>
             <p className="font-body text-[16px] leading-[1.75] text-[#cccccc]">
               {project.approach}
             </p>
@@ -208,24 +259,32 @@ export function ProjectDetailPage() {
             </blockquote>
           </section>
 
-          {/* Gallery Screenshots */}
+          {/* Gallery Screenshots — Side-by-Side Scrollable Full-Page Previews */}
           {project.galleryImages.length > 0 && (
             <section className="space-y-6">
-              <h2 className="text-case-h3">Project Screenshots</h2>
-              <div className="space-y-6">
-                {project.galleryImages.map((img) => (
-                  <figure key={img.url} className="overflow-hidden rounded-[20px] border border-[#222222] bg-[#0e0e0e]">
-                    <img
-                      src={img.url}
-                      alt={img.alt}
-                      loading="lazy"
-                      width={1200}
-                      height={680}
-                      className="aspect-[16/9] w-full object-cover"
-                    />
-                    <figcaption className="border-t border-[#222222] px-5 py-3 font-mono text-[11px] text-[#888888]">
-                      {img.caption}
+              <h2 className="text-case-h3">{pu.screenshotsHeading}</h2>
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                {project.galleryImages.map((img, idx) => (
+                  <figure
+                    key={`${img.url}-${idx}`}
+                    className="group overflow-hidden rounded-[20px] border border-[#222222] bg-[#0e0e0e] transition-colors hover:border-[#ff5602]/60"
+                  >
+                    <figcaption className="flex items-center justify-between gap-2 border-b border-[#222222] px-4 py-3 font-mono text-[11px] uppercase">
+                      <span className="truncate font-semibold text-[#eaeaea]">
+                        {img.caption || img.alt || `Page ${idx + 1}`}
+                      </span>
+                      <span className="shrink-0 text-[#ff5602]">{labels.scrollHint}</span>
                     </figcaption>
+                    <div className="h-[360px] w-full overflow-y-auto bg-[#050505] md:h-[420px]">
+                      <img
+                        src={img.url}
+                        alt={img.alt}
+                        loading="lazy"
+                        width={1200}
+                        height={680}
+                        className="block h-auto w-full"
+                      />
+                    </div>
                   </figure>
                 ))}
               </div>
@@ -233,7 +292,7 @@ export function ProjectDetailPage() {
           )}
 
           <section className="space-y-4">
-            <h2 className="text-case-h3">Key Features</h2>
+            <h2 className="text-case-h3">{pu.featuresHeading}</h2>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {project.keyFeatures.map((feature) => (
                 <div
@@ -248,7 +307,7 @@ export function ProjectDetailPage() {
           </section>
 
           <section className="space-y-4">
-            <h2 className="text-case-h3">Final Outcome</h2>
+            <h2 className="text-case-h3">{pu.outcomeHeading}</h2>
             <p className="font-body text-[16px] leading-[1.75] text-[#cccccc]">
               {project.outcome}
             </p>
@@ -263,7 +322,7 @@ export function ProjectDetailPage() {
               >
                 <span className="mb-2 inline-flex items-center gap-1.5 font-mono text-[11px] text-[#888888] uppercase">
                   <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                  Previous Project
+                  {pu.prevProject}
                 </span>
                 <p className="font-display text-[17px] font-medium text-[#eaeaea] group-hover:text-[#ff5602]">
                   {prev.title}
@@ -276,7 +335,7 @@ export function ProjectDetailPage() {
                 className="spotlight-card group rounded-[16px] border border-[#222222] bg-[#0e0e0e] p-5 text-left transition-colors hover:border-[#ff5602] sm:text-right"
               >
                 <span className="mb-2 inline-flex items-center gap-1.5 font-mono text-[11px] text-[#888888] uppercase">
-                  Next Project
+                  {pu.nextProject}
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
                 <p className="font-display text-[17px] font-medium text-[#eaeaea] group-hover:text-[#ff5602]">
