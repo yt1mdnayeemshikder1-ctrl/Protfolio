@@ -266,88 +266,125 @@ export function ProjectScreenshotsShowcase({
         </button>
       </div>
 
-      {/* PC & Laptop (lg+): Horizontal Side-by-Side Carousel with auto-advance + scroll chaining */}
-      <div className="hidden lg:block">
-        <div className="overflow-hidden rounded-[20px] border border-[#222222] bg-[#0e0e0e]">
-          <div className="flex items-center justify-between gap-3 border-b border-[#222222] px-5 py-3 font-mono text-[11px] uppercase">
-            <span className="truncate font-semibold text-[#eaeaea]">
-              {screenshots[carouselIndex]?.caption ||
-                screenshots[carouselIndex]?.alt ||
-                `Page ${carouselIndex + 1}`}
-            </span>
-            <div className="flex shrink-0 items-center gap-3">
-              <span className="text-[#888888]">
-                {copy.pageOf(carouselIndex + 1, screenshots.length)}
-              </span>
-              <span className="text-[#ff5602]">{scrollHint}</span>
-            </div>
-          </div>
-          <div
-            ref={carouselScrollRef}
-            onWheel={handleCarouselWheel}
-            className="h-[460px] w-full overflow-y-auto overscroll-auto bg-[#050505]"
-          >
-            <img
-              key={`car-${screenshots[carouselIndex]?.url}-${carouselIndex}`}
-              src={screenshots[carouselIndex]?.url}
-              alt={screenshots[carouselIndex]?.alt}
-              width={1200}
-              height={680}
-              className="block h-auto w-full"
-            />
-          </div>
+      {/* PC & Laptop (lg+): Wide 3D Side-Peek Carousel with Orange Side Arrows + Scroll Chaining */}
+      <div className="hidden lg:block lg:-mx-[180px] xl:-mx-[240px]">
+        <div className="relative flex h-[500px] items-center justify-center">
+          {/* Left Orange Floating Arrow */}
+          {screenshots.length > 1 && (
+            <button
+              type="button"
+              aria-label={copy.prev}
+              disabled={carouselIndex === 0}
+              onClick={() => {
+                setCarouselIndex((p) => Math.max(0, p - 1))
+                if (carouselScrollRef.current) carouselScrollRef.current.scrollTop = 0
+              }}
+              className="absolute top-1/2 left-4 z-40 inline-flex h-[50px] w-[50px] -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-[#ff5602] text-white shadow-[0_10px_30px_rgba(255,86,2,0.45)] transition-transform duration-200 hover:scale-110 hover:bg-[#e04b00] disabled:cursor-not-allowed disabled:opacity-35 xl:left-6"
+            >
+              <ChevronLeft className="h-6 w-6" strokeWidth={2.6} />
+            </button>
+          )}
+
+          {/* Cards Stage: Active Center Sharp + Prev/Next Blurred on Sides */}
+          {screenshots.map((img, idx) => {
+            const diff = idx - carouselIndex
+            const isCurrent = diff === 0
+            const clampedDiff = Math.max(-2, Math.min(2, diff))
+            const translateX = clampedDiff * 36
+            const scale = isCurrent ? 1 : Math.max(0.76, 0.86 - Math.abs(diff) * 0.05)
+            const zIndex = isCurrent ? 30 : 20 - Math.abs(diff)
+            const opacity = isCurrent ? 1 : Math.abs(diff) === 1 ? 0.52 : 0.22
+
+            return (
+              <div
+                key={`inline-car-${img.url}-${idx}`}
+                onClick={() => {
+                  if (!isCurrent) {
+                    setCarouselIndex(idx)
+                    if (carouselScrollRef.current) carouselScrollRef.current.scrollTop = 0
+                  }
+                }}
+                style={{
+                  transform: `translate3d(${translateX}%, 0, 0) scale(${scale})`,
+                  zIndex,
+                  opacity,
+                }}
+                className={`absolute flex h-full w-full max-w-[780px] flex-col overflow-hidden rounded-[22px] border bg-[#0e0e0e] transition-[transform,opacity,border-color] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[transform,opacity] ${
+                  isCurrent
+                    ? 'border-[#ff5602]/80 shadow-[0_20px_60px_rgba(255,86,2,0.18)]'
+                    : 'cursor-pointer border-[#222222] blur-[2.5px]'
+                }`}
+              >
+                <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[#222222] bg-[#0e0e0e] px-5 py-3 font-mono text-[11px] uppercase">
+                  <span className="truncate font-bold text-[#eaeaea]">
+                    {img.caption || img.alt || `Page ${idx + 1}`}
+                  </span>
+                  <div className="flex shrink-0 items-center gap-3">
+                    <span className="text-[#888888]">
+                      {copy.pageOf(idx + 1, screenshots.length)}
+                    </span>
+                    {isCurrent && <span className="text-[#ff5602]">{scrollHint}</span>}
+                  </div>
+                </div>
+                <div
+                  ref={isCurrent ? carouselScrollRef : undefined}
+                  onWheel={isCurrent ? handleCarouselWheel : undefined}
+                  className={`flex-1 bg-[#050505] ${
+                    isCurrent ? 'overflow-y-auto overscroll-auto' : 'overflow-hidden'
+                  }`}
+                >
+                  <img
+                    src={img.url}
+                    alt={img.alt}
+                    width={1200}
+                    height={680}
+                    className="block h-auto w-full"
+                  />
+                </div>
+              </div>
+            )
+          })}
+
+          {/* Right Orange Floating Arrow */}
+          {screenshots.length > 1 && (
+            <button
+              type="button"
+              aria-label={copy.next}
+              disabled={carouselIndex === screenshots.length - 1}
+              onClick={() => {
+                setCarouselIndex((p) => Math.min(screenshots.length - 1, p + 1))
+                if (carouselScrollRef.current) carouselScrollRef.current.scrollTop = 0
+              }}
+              className="absolute top-1/2 right-4 z-40 inline-flex h-[50px] w-[50px] -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-[#ff5602] text-white shadow-[0_10px_30px_rgba(255,86,2,0.45)] transition-transform duration-200 hover:scale-110 hover:bg-[#e04b00] disabled:cursor-not-allowed disabled:opacity-35 xl:right-6"
+            >
+              <ChevronRight className="h-6 w-6" strokeWidth={2.6} />
+            </button>
+          )}
         </div>
 
+        {/* Clean Centered Page Pills Underneath */}
         {screenshots.length > 1 && (
-          <div className="mt-4 flex items-center justify-between gap-4">
-            <div className="flex flex-wrap gap-2">
-              {screenshots.map((img, idx) => {
-                const isCurrent = idx === carouselIndex
-                return (
-                  <button
-                    key={`tab-${idx}`}
-                    type="button"
-                    onClick={() => {
-                      setCarouselIndex(idx)
-                      if (carouselScrollRef.current) carouselScrollRef.current.scrollTop = 0
-                    }}
-                    className={`cursor-pointer rounded-full border px-3 py-1 font-mono text-[10px] uppercase transition-colors ${
-                      isCurrent
-                        ? 'border-[#ff5602] bg-[#ff5602] font-bold text-white'
-                        : 'border-[#222222] bg-[#0e0e0e] text-[#888888] hover:border-[#ff5602] hover:text-[#eaeaea]'
-                    }`}
-                  >
-                    {idx + 1}. {(img.caption || img.alt || `Page ${idx + 1}`).slice(0, 18)}
-                  </button>
-                )
-              })}
-            </div>
-            <div className="flex shrink-0 items-center gap-2">
-              <button
-                type="button"
-                aria-label={copy.prev}
-                disabled={carouselIndex === 0}
-                onClick={() => {
-                  setCarouselIndex((p) => Math.max(0, p - 1))
-                  if (carouselScrollRef.current) carouselScrollRef.current.scrollTop = 0
-                }}
-                className="inline-flex h-[36px] w-[36px] cursor-pointer items-center justify-center rounded-full border border-[#222222] bg-[#0e0e0e] text-[#eaeaea] transition-colors hover:border-[#ff5602] disabled:cursor-not-allowed disabled:opacity-35"
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                aria-label={copy.next}
-                disabled={carouselIndex === screenshots.length - 1}
-                onClick={() => {
-                  setCarouselIndex((p) => Math.min(screenshots.length - 1, p + 1))
-                  if (carouselScrollRef.current) carouselScrollRef.current.scrollTop = 0
-                }}
-                className="inline-flex h-[36px] w-[36px] cursor-pointer items-center justify-center rounded-full border border-[#222222] bg-[#0e0e0e] text-[#eaeaea] transition-colors hover:border-[#ff5602] disabled:cursor-not-allowed disabled:opacity-35"
-              >
-                <ChevronRight className="h-4 w-4" />
-              </button>
-            </div>
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+            {screenshots.map((img, idx) => {
+              const isCurrent = idx === carouselIndex
+              return (
+                <button
+                  key={`tab-${idx}`}
+                  type="button"
+                  onClick={() => {
+                    setCarouselIndex(idx)
+                    if (carouselScrollRef.current) carouselScrollRef.current.scrollTop = 0
+                  }}
+                  className={`cursor-pointer rounded-full border px-3.5 py-1.5 font-mono text-[10px] uppercase transition-colors ${
+                    isCurrent
+                      ? 'border-[#ff5602] bg-[#ff5602] font-bold text-white'
+                      : 'border-[#222222] bg-[#0e0e0e] text-[#888888] hover:border-[#ff5602] hover:text-[#eaeaea]'
+                  }`}
+                >
+                  {idx + 1}. {(img.caption || img.alt || `Page ${idx + 1}`).slice(0, 18)}
+                </button>
+              )
+            })}
           </div>
         )}
       </div>
