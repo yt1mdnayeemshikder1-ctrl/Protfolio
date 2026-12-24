@@ -57,8 +57,9 @@ export function sanitizeUrl(raw: string | null | undefined): string {
   const value = (raw ?? '').trim()
   if (!value) return ''
   if (value.startsWith('/')) return value
+  const candidate = /^[a-zA-Z][a-zA-Z\d+\-.]*:/.test(value) ? value : `https://${value}`
   try {
-    const parsed = new URL(value)
+    const parsed = new URL(candidate)
     return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.href : ''
   } catch {
     return ''

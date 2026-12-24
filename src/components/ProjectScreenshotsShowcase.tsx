@@ -91,7 +91,10 @@ export function ProjectScreenshotsShowcase({
 
   const [open, setOpen] = useState(false)
   const [activeIndex, setActiveIndex] = useState(0)
+  const [carouselIndex, setCarouselIndex] = useState(0)
   const [showThankYou, setShowThankYou] = useState(false)
+  const carouselSwitchLockRef = useRef(0)
+  const carouselScrollRef = useRef<HTMLDivElement | null>(null)
 
   const clearTimers = useCallback(() => {
     if (advanceTimerRef.current) {
@@ -208,6 +211,47 @@ export function ProjectScreenshotsShowcase({
     }
   }
 
+  // Desktop/laptop inline carousel: scroll image down -> auto-advance -> last bottom chains to website
+  const handleCarouselWheel = (e: WheelEvent<HTMLDivElement>) => {
+    const el = e.currentTarget
+    const maxScroll = el.scrollHeight - el.clientHeight
+    const scrollingDown = e.deltaY > 0
+    const atBottom = maxScroll <= 2 || el.scrollTop >= maxScroll - 2
+    const atTop = el.scrollTop <= 2
+
+    if ((scrollingDown && !atBottom) || (!scrollingDown && !atTop)) {
+      e.stopPropagation()
+      return
+    }
+
+    const now = Date.now()
+    if (scrollingDown && atBottom && carouselIndex < screenshots.length - 1) {
+      e.stopPropagation()
+      e.preventDefault()
+      if (now - carouselSwitchLockRef.current > 450) {
+        carouselSwitchLockRef.current = now
+        setCarouselIndex((prev) => Math.min(prev + 1, screenshots.length - 1))
+        requestAnimationFrame(() => {
+          if (carouselScrollRef.current) carouselScrollRef.current.scrollTop = 0
+        })
+      }
+      return
+    }
+
+    if (!scrollingDown && atTop && carouselIndex > 0) {
+      e.stopPropagation()
+      e.preventDefault()
+      if (now - carouselSwitchLockRef.current > 450) {
+        carouselSwitchLockRef.current = now
+        setCarouselIndex((prev) => Math.max(prev - 1, 0))
+        requestAnimationFrame(() => {
+          if (carouselScrollRef.current) carouselScrollRef.current.scrollTop = 0
+        })
+      }
+    }
+    // At last page bottom (down) or first page top (up): let event bubble to website scroll
+  }
+
   return (
     <section ref={sectionRef} className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -222,8 +266,94 @@ export function ProjectScreenshotsShowcase({
         </button>
       </div>
 
-      {/* Normal Side-by-Side Scrollable Grid */}
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+      {/* PC & Laptop (lg+): Horizontal Side-by-Side Carousel with auto-advance + scroll chaining */}
+      <div className="hidden lg:block">
+        <div className="overflow-hidden rounded-[20px] border border-[#222222] bg-[#0e0e0e]">
+          <div className="flex items-center justify-between gap-3 border-b border-[#222222] px-5 py-3 font-mono text-[11px] uppercase">
+            <span className="truncate font-semibold text-[#eaeaea]">
+              {screenshots[carouselIndex]?.caption ||
+                screenshots[carouselIndex]?.alt ||
+                `Page ${carouselIndex + 1}`}
+            </span>
+            <div className="flex shrink-0 items-center gap-3">
+              <span className="text-[#888888]">
+                {copy.pageOf(carouselIndex + 1, screenshots.length)}
+              </span>
+              <span className="text-[#ff5602]">{scrollHint}</span>
+            </div>
+          </div>
+          <div
+            ref={carouselScrollRef}
+            onWheel={handleCarouselWheel}
+            className="h-[460px] w-full overflow-y-auto overscroll-auto bg-[#050505]"
+          >
+            <img
+              key={`car-${screenshots[carouselIndex]?.url}-${carouselIndex}`}
+              src={screenshots[carouselIndex]?.url}
+              alt={screenshots[carouselIndex]?.alt}
+              width={1200}
+              height={680}
+              className="block h-auto w-full"
+            />
+          </div>
+        </div>
+
+        {screenshots.length > 1 && (
+          <div className="mt-4 flex items-center justify-between gap-4">
+            <div className="flex flex-wrap gap-2">
+              {screenshots.map((img, idx) => {
+                const isCurrent = idx === carouselIndex
+                return (
+                  <button
+                    key={`tab-${idx}`}
+                    type="button"
+                    onClick={() => {
+                      setCarouselIndex(idx)
+                      if (carouselScrollRef.current) carouselScrollRef.current.scrollTop = 0
+                    }}
+                    className={`cursor-pointer rounded-full border px-3 py-1 font-mono text-[10px] uppercase transition-colors ${
+                      isCurrent
+                        ? 'border-[#ff5602] bg-[#ff5602] font-bold text-white'
+                        : 'border-[#222222] bg-[#0e0e0e] text-[#888888] hover:border-[#ff5602] hover:text-[#eaeaea]'
+                    }`}
+                  >
+                    {idx + 1}. {(img.caption || img.alt || `Page ${idx + 1}`).slice(0, 18)}
+                  </button>
+                )
+              })}
+            </div>
+            <div className="flex shrink-0 items-center gap-2">
+              <button
+                type="button"
+                aria-label={copy.prev}
+                disabled={carouselIndex === 0}
+                onClick={() => {
+                  setCarouselIndex((p) => Math.max(0, p - 1))
+                  if (carouselScrollRef.current) carouselScrollRef.current.scrollTop = 0
+                }}
+                className="inline-flex h-[36px] w-[36px] cursor-pointer items-center justify-center rounded-full border border-[#222222] bg-[#0e0e0e] text-[#eaeaea] transition-colors hover:border-[#ff5602] disabled:cursor-not-allowed disabled:opacity-35"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                aria-label={copy.next}
+                disabled={carouselIndex === screenshots.length - 1}
+                onClick={() => {
+                  setCarouselIndex((p) => Math.min(screenshots.length - 1, p + 1))
+                  if (carouselScrollRef.current) carouselScrollRef.current.scrollTop = 0
+                }}
+                className="inline-flex h-[36px] w-[36px] cursor-pointer items-center justify-center rounded-full border border-[#222222] bg-[#0e0e0e] text-[#eaeaea] transition-colors hover:border-[#ff5602] disabled:cursor-not-allowed disabled:opacity-35"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Phone & Tablet (< lg): Existing Side-by-Side / Stacked Scrollable Grid */}
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:hidden">
         {screenshots.map((img, idx) => (
           <figure
             key={`${img.url}-${idx}`}
@@ -323,7 +453,7 @@ export function ProjectScreenshotsShowcase({
               <div className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#ff5602]/15 text-[#ff5602]">
                 <Sparkles className="h-7 w-7" />
               </div>
-              <h3 className="font-display text-[34px] font-bold leading-tight text-white">
+              <h3 className="font-display text-[34px] font-bold leading-tight text-[#eaeaea]">
                 {copy.thankYouTitle}
               </h3>
               <p className="font-body text-[15px] leading-[1.6] text-[#cccccc]">
@@ -379,7 +509,7 @@ export function ProjectScreenshotsShowcase({
                     }`}
                   >
                     <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#222222] bg-[#0e0e0e] px-5 py-3 font-mono text-[11px] uppercase">
-                      <span className="truncate font-bold text-white">
+                      <span className="truncate font-bold text-[#eaeaea]">
                         {img.caption || img.alt || `Page ${idx + 1}`}
                       </span>
                       {isActive && <span className="shrink-0 text-[#ff5602]">{copy.scrollHint}</span>}

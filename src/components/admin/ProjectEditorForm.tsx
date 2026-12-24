@@ -324,14 +324,15 @@ export function ProjectEditorForm({
 
               <div>
                 <label htmlFor="proj-live-url" className={labelClass}>
-                  Live Website URL
+                  Live Website URL (opens in new tab)
                 </label>
                 <input
                   id="proj-live-url"
-                  type="url"
+                  type="text"
+                  inputMode="url"
                   value={liveUrl}
                   onChange={(e) => setLiveUrl(e.target.value)}
-                  placeholder="https://example.com"
+                  placeholder="https://example.com or example.com"
                   className={inputClass}
                 />
               </div>
