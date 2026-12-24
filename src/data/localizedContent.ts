@@ -908,184 +908,822 @@ export const LOCALIZED_CONTENT: Record<SupportedLang, LocalizedContent> = {
       optimization: 'অপ্টিমাইজেশন',
     },
   },
-} as unknown as Record<SupportedLang, LocalizedContent>
 
-// Fill remaining languages with concise, accurate localized entries (falling back cleanly to English only for long detail paragraphs where needed)
-const en = LOCALIZED_CONTENT.en
-
-const extras: Partial<Record<SupportedLang, Partial<LocalizedContent>>> = {
   es: {
-    marquee: ['Arquitectura Limpia', 'Diseño Responsivo', 'Flexibilidad CMS', 'Alto Rendimiento', 'Soluciones Web'],
+    marquee: [
+      'Arquitectura Limpia',
+      'Diseño Responsivo',
+      'Flexibilidad CMS',
+      'Alto Rendimiento',
+      'Soluciones Web Modernas',
+    ],
     focusPillars: [
       { code: 'CMS', label: 'DOMINIO MULTIPLATAFORMA' },
       { code: 'UI', label: 'DISEÑO RESPONSIVO' },
-      { code: 'DEV', label: 'CÓDIGO LIMPIO' },
+      { code: 'DEV', label: 'CÓDIGO LIMPIO Y ESCALABLE' },
+    ],
+    homeServices: [
+      {
+        number: '01 /',
+        title: 'Desarrollo CMS y Sitios Web',
+        description:
+          'Sitios web modernos y fáciles de gestionar en WordPress, Shopify, Webflow, Wix, Squarespace y Framer según lo que mejor se adapte a tus objetivos.',
+        bullets: [
+          'Sitios en WordPress y Webflow',
+          'Shopify, Wix y Squarespace',
+          'Sitios interactivos en Framer',
+          'Asesoría en elección de plataforma',
+        ],
+      },
+      {
+        number: '02 /',
+        title: 'Desarrollo E-commerce',
+        description:
+          'Tiendas online diseñadas para una navegación sencilla de productos, categorías claras y procesos de compra confiables.',
+        bullets: [
+          'Desarrollo de tiendas WooCommerce',
+          'Desarrollo de tiendas Shopify',
+          'Configuración de productos y categorías',
+          'Personalización y mejoras de tienda',
+        ],
+      },
+      {
+        number: '03 /',
+        title: 'Desarrollo Web a Medida',
+        description:
+          'Sitios diseñados a medida para empresas, startups, portafolios, reservas, educación, bienes raíces y marcas de servicios.',
+        bullets: [
+          'Sitios empresariales y corporativos',
+          'Landing pages y portafolios',
+          'Reservas, LMS y bienes raíces',
+          'Blogs, noticias y sitios de servicios',
+        ],
+      },
+      {
+        number: '04 /',
+        title: 'Rediseño y Personalización Web',
+        description:
+          'Renovación de diseños antiguos, mejora de la usabilidad móvil y personalización de temas o secciones acordes a tu marca.',
+        bullets: [
+          'Modernización de UI y diseño',
+          'Correcciones de diseño responsivo',
+          'Personalización de temas y secciones',
+          'Actualización de identidad visual',
+        ],
+      },
+      {
+        number: '05 /',
+        title: 'Optimización y Mantenimiento Web',
+        description:
+          'Soporte técnico continuo: velocidad de carga, SEO básico on-page, corrección de errores, migración e integraciones.',
+        bullets: [
+          'Optimización de velocidad y rendimiento',
+          'Configuración básica de SEO on-page',
+          'Corrección de errores y soporte',
+          'Migración, hosting y mantenimiento',
+        ],
+      },
     ],
     benefits: [
-      { title: 'Soluciones Orientadas a Objetivos', description: 'Cada sitio comienza comprendiendo tus metas comerciales.' },
-      { title: 'Flexibilidad de Plataformas', description: 'WordPress, Shopify, Webflow, Wix, Squarespace, Framer y código a medida.' },
-      { title: 'Experiencias Responsivas', description: 'Diseño fluido en escritorio, tableta y móvil.' },
-      { title: 'Diseño Limpio y Moderno', description: 'Usabilidad, coherencia visual y presentación profesional.' },
-      { title: 'Atención al Rendimiento', description: 'Cuidado de la velocidad, optimización y calidad técnica.' },
-      { title: 'Comunicación Clara', description: 'Comunicación transparente durante todo el proyecto.' },
-      { title: 'Soporte Continuo', description: 'Asistencia con mantenimiento, mejoras y resolución de problemas.' },
+      {
+        title: 'Soluciones Orientadas a Objetivos',
+        description:
+          'Cada sitio web comienza comprendiendo a fondo los objetivos y requisitos de tu negocio.',
+      },
+      {
+        title: 'Flexibilidad de Plataformas',
+        description:
+          'Soluciones con WordPress, Shopify, Webflow, Wix, Squarespace, Framer y desarrollo a medida.',
+      },
+      {
+        title: 'Experiencias Responsivas',
+        description:
+          'Sitios diseñados para funcionar con fluidez en escritorio, tableta y dispositivos móviles.',
+      },
+      {
+        title: 'Diseño Limpio y Moderno',
+        description: 'Enfoque en usabilidad, coherencia visual y presentación profesional.',
+      },
+      {
+        title: 'Atención al Rendimiento',
+        description: 'Cuidado constante de la velocidad, optimización y calidad técnica.',
+      },
+      {
+        title: 'Comunicación Clara',
+        description: 'Comunicación transparente durante todas las etapas del desarrollo.',
+      },
+      {
+        title: 'Soporte Continuo',
+        description: 'Asistencia con mantenimiento, solución de problemas y mejoras futuras.',
+      },
     ],
     faq: [
-      { question: '¿Quién es MD. Nayeem Shikder?', answer: 'Desarrollador Web y Especialista en Soluciones Web enfocado en sitios modernos, responsivos y fáciles de usar.' },
-      { question: '¿Con qué plataformas trabaja?', answer: 'WordPress, Shopify, Webflow, Wix, Squarespace, Framer y desarrollo web a medida.' },
-      { question: '¿Qué servicios ofrece?', answer: 'Desarrollo CMS, tiendas e-commerce, sitios personalizados, rediseño, velocidad, SEO básico y mantenimiento.' },
-      { question: '¿Cómo contactar?', answer: 'Por correo en mdnayeemshikder1419@gmail.com o WhatsApp +8801630380805.' },
+      {
+        question: '¿Quién es MD. Nayeem Shikder?',
+        answer:
+          'MD. Nayeem Shikder es un Desarrollador Web y Especialista en Soluciones Web enfocado en crear sitios modernos, responsivos y fáciles de usar para empresas, startups, emprendedores y particulares.',
+      },
+      {
+        question: '¿Con qué plataformas y tecnologías trabaja?',
+        answer:
+          'Trabaja con WordPress, Shopify, Webflow, Wix, Squarespace y Framer, además de desarrollo web a medida adaptado a los objetivos de cada proyecto.',
+      },
+      {
+        question: '¿Qué servicios de desarrollo web ofrece?',
+        answer:
+          'Desarrollo CMS y sitios web, tiendas e-commerce (WooCommerce y Shopify), desarrollo personalizado, rediseño y personalización, optimización de velocidad, SEO básico on-page, migración y hosting, corrección de errores, mantenimiento e integraciones.',
+      },
+      {
+        question: '¿Qué tipos de sitios web se pueden crear?',
+        answer:
+          'Sitios empresariales y corporativos, landing pages, portafolios, blogs y noticias, plataformas educativas y LMS, bienes raíces, sistemas de reservas, sitios de servicios y tiendas online.',
+      },
+      {
+        question: '¿Cómo es el proceso de trabajo?',
+        answer:
+          'Cada proyecto sigue cinco pasos claros: Descubrimiento y Comprensión, Planificación y Estrategia, Diseño y Desarrollo, Pruebas y Optimización, y Entrega y Soporte.',
+      },
+      {
+        question: '¿Cómo puedo ponerme en contacto para un proyecto?',
+        answer:
+          'Puedes escribir directamente a mdnayeemshikder1419@gmail.com, por WhatsApp al +8801630380805 o mediante el formulario de la página de Contacto.',
+      },
     ],
-    footerServices: { cms: 'CMS y Web', ecommerce: 'E-commerce', custom: 'A Medida', optimization: 'Optimización' },
+    projectsUi: {
+      allProjects: 'Todos los Proyectos',
+      editableSlot: 'ESPACIO EDITABLE',
+      placeholderSuffix: '[Plantilla]',
+      transparencyNoteLabel: 'NOTA DE TRANSPARENCIA:',
+      transparencyNote:
+        'No se muestran proyectos ni métricas inventadas. Cada tarjeta es una plantilla editable lista para reemplazarse con tus proyectos, capturas y enlaces reales.',
+      noItemsTag: '[ SIN PROYECTOS EN ESTA CATEGORÍA ]',
+      noItemsDesc: 'Actualmente no hay proyectos asignados a esta categoría.',
+      startCategoryPrefix: 'Iniciar Proyecto',
+      moreWorks: 'Más Trabajos',
+      prevProject: 'Proyecto Anterior',
+      nextProject: 'Siguiente Proyecto',
+      overviewHeading: 'Resumen del Proyecto',
+      goalsHeading: 'Objetivos del Proyecto',
+      challengesHeading: 'Retos y Requisitos',
+      roleHeading: 'Mi Rol y Aportes',
+      approachHeading: 'Enfoque de Desarrollo',
+      screenshotsHeading: 'Capturas del Proyecto',
+      featuresHeading: 'Funciones Clave',
+      outcomeHeading: 'Resultado Final',
+    },
+    projectCards: {
+      'wordpress-business-placeholder': {
+        title: 'Sitio Web Empresarial en WordPress [Plantilla]',
+        description:
+          'Espacio editable preparado para un proyecto real de sitio empresarial o corporativo en WordPress.',
+        badge: 'WORDPRESS · PLANTILLA',
+      },
+      'shopify-store-placeholder': {
+        title: 'Tienda E-commerce en Shopify [Plantilla]',
+        description:
+          'Espacio editable preparado para una tienda online real y catálogo de productos en Shopify.',
+        badge: 'SHOPIFY · PLANTILLA',
+      },
+      'webflow-brand-placeholder': {
+        title: 'Sitio de Marketing en Webflow [Plantilla]',
+        description:
+          'Espacio editable preparado para un sitio responsivo con CMS en Webflow.',
+        badge: 'WEBFLOW · PLANTILLA',
+      },
+      'framer-portfolio-placeholder': {
+        title: 'Landing Page en Framer [Plantilla]',
+        description:
+          'Espacio editable preparado para un sitio web, landing page o portafolio real en Framer.',
+        badge: 'FRAMER · PLANTILLA',
+      },
+      'custom-web-app-placeholder': {
+        title: 'Solución Web a Medida [Plantilla]',
+        description:
+          'Espacio editable preparado para un proyecto web personalizado con React, TypeScript o HTML/CSS/JS.',
+        badge: 'DESARROLLO A MEDIDA · PLANTILLA',
+      },
+      'wix-service-site-placeholder': {
+        title: 'Sitio de Servicios en Wix / Squarespace [Plantilla]',
+        description:
+          'Espacio editable preparado para un sitio web real de servicios en Wix o Squarespace.',
+        badge: 'WIX · PLANTILLA',
+      },
+    },
+    aboutPage: {
+      badge: 'SOBRE MÍ',
+      paragraphs: [
+        'Soy MD. Nayeem Shikder, Desarrollador Web enfocado en construir sitios modernos, responsivos y fáciles de usar.',
+        'Ayudo a empresas, startups y particulares a crear una presencia online sólida con las soluciones web adecuadas.',
+        'Trabajo con plataformas y tecnologías como WordPress, Shopify, Webflow, Wix, Squarespace y Framer, además de desarrollo web a medida.',
+        'Mi enfoque consiste en comprender los objetivos de cada cliente y recomendar la mejor estrategia para sus necesidades.',
+        'Valoro el diseño limpio, la funcionalidad útil, la adaptabilidad móvil, una experiencia fluida, la comunicación clara y las entregas confiables.',
+      ],
+      exploreServices: 'Ver Servicios',
+      contactMe: 'Contáctame',
+      approachTag: '01 / ENFOQUE',
+      approachTitle: 'Enfoque de Desarrollo Web',
+      approachBody:
+        'Cada proyecto comienza con claridad. Antes de elegir un tema, constructor o tecnología, me tomo el tiempo de entender qué desea lograr tu negocio, quiénes son tus visitantes y cómo gestionarás el sitio en el futuro.',
+      philosophyTag: '02 / FILOSOFÍA',
+      philosophyTitle: 'Filosofía de Desarrollo',
+      philosophyBody:
+        'Un buen desarrollo web equilibra estética, usabilidad, adaptabilidad y confiabilidad. Ya sea en WordPress, Shopify, Webflow, Wix, Squarespace, Framer o código personalizado, el sitio debe ser fácil de navegar en cualquier dispositivo.',
+      platformsBadge: 'PLATAFORMAS Y TECH',
+      platformsTitle: 'Plataformas y Tecnologías Disponibles',
+      platformsSubtitle:
+        'Trabajar con múltiples herramientas me permite recomendar la plataforma que realmente conviene a tu proyecto en lugar de forzar una sola opción.',
+      processBadge: 'PROCESO',
+      processTitle: 'Mi Proceso de Trabajo',
+      processSubtitle:
+        'Un flujo claro de cinco pasos que mantiene cada proyecto organizado y transparente de principio a fin.',
+      processSteps: [
+        {
+          title: 'Descubrimiento y Comprensión',
+          description:
+            'Entender el negocio del cliente, objetivos, audiencia y requisitos del sitio web.',
+        },
+        {
+          title: 'Planificación y Estrategia',
+          description:
+            'Seleccionar la plataforma, estructura, funcionalidades y enfoque adecuados.',
+        },
+        {
+          title: 'Diseño y Desarrollo',
+          description: 'Construir un sitio web moderno, responsivo y fácil de usar.',
+        },
+        {
+          title: 'Pruebas y Optimización',
+          description: 'Revisar funcionalidad, diseño responsivo, rendimiento y usabilidad.',
+        },
+        {
+          title: 'Entrega y Soporte',
+          description: 'Entregar el sitio finalizado y brindar el soporte necesario.',
+        },
+      ],
+      valuesBadge: 'VALORES',
+      valuesTitle: 'Valores Profesionales',
+      viewProjects: 'Ver Proyectos',
+      values: [
+        {
+          title: 'Diseño Limpio',
+          description:
+            'Estructuras ordenadas, jerarquía visual clara y presentación coherente con tu marca.',
+        },
+        {
+          title: 'Funcionalidad Útil',
+          description:
+            'Cada sección, formulario y función cumple un objetivo práctico para tus usuarios.',
+        },
+        {
+          title: 'Diseños Responsivos',
+          description:
+            'Interfaces adaptadas con fluidez a escritorio, laptop, tableta y teléfono móvil.',
+        },
+        {
+          title: 'Experiencia Fluida',
+          description:
+            'Navegación intuitiva y tipografía legible que facilitan encontrar información.',
+        },
+        {
+          title: 'Comunicación Clara',
+          description:
+            'Actualizaciones transparentes, recomendaciones directas y colaboración ágil.',
+        },
+        {
+          title: 'Entrega Confiable',
+          description:
+            'Procesos organizados enfocados en cumplir requisitos con calidad y detalle.',
+        },
+      ],
+    },
+    servicesPage: {
+      badge: 'SERVICIOS Y SOLUCIONES',
+      title: 'Servicios de Desarrollo Web',
+      subtitle:
+        'Cada sitio tiene objetivos distintos. Trabajo con las principales plataformas CMS, herramientas e-commerce y desarrollo a medida para ofrecer soluciones limpias y confiables.',
+      includedLabel: '[ CAPACIDADES INCLUIDAS ]',
+      discussBtn: 'Consultar Este Servicio',
+      items: [
+        {
+          title: 'Desarrollo CMS y Sitios Web',
+          shortDescription:
+            'Sitios flexibles y fáciles de gestionar en el CMS ideal para tu flujo de trabajo.',
+          detailedDescription:
+            'No todas las empresas necesitan la misma plataforma. Evalúo tus contenidos, edición, escalabilidad y presupuesto antes de construir tu sitio.',
+          features: [
+            'Desarrollo Web en WordPress',
+            'Desarrollo Web en Shopify',
+            'Desarrollo Web en Webflow',
+            'Desarrollo Web en Wix',
+            'Desarrollo Web en Squarespace',
+            'Desarrollo Web en Framer',
+          ],
+        },
+        {
+          title: 'Desarrollo E-commerce',
+          shortDescription:
+            'Tiendas online estructuradas para mostrar productos con claridad y facilitar la gestión.',
+          detailedDescription:
+            'Desde lanzar tu primera tienda hasta optimizar un catálogo existente, creo sitios de comercio electrónico claros y fáciles de administrar.',
+          features: [
+            'Desarrollo de Tiendas WooCommerce',
+            'Desarrollo de Tiendas Shopify',
+            'Configuración de Productos y Categorías',
+            'Personalización de Tiendas Online',
+            'Mejoras de Funcionalidad E-commerce',
+          ],
+        },
+        {
+          title: 'Desarrollo Web a Medida',
+          shortDescription:
+            'Sitios creados específicamente para modelos de negocio y funciones personalizadas.',
+          detailedDescription:
+            'Cuando las plantillas estándar no bastan, el desarrollo a medida ofrece control total sobre diseño, rendimiento y experiencia interactiva.',
+          features: [
+            'Sitios Web Empresariales',
+            'Sitios Web Corporativos',
+            'Landing Pages',
+            'Portafolios Profesionales',
+            'Blogs y Sitios de Noticias',
+            'Educación y Plataformas LMS',
+            'Sitios de Bienes Raíces',
+            'Sitios de Reservas',
+            'Sitios de Servicios',
+          ],
+        },
+        {
+          title: 'Servicios Adicionales',
+          shortDescription:
+            'Mejoras prácticas, mantenimiento y soporte técnico para mantener tu web rápida y confiable.',
+          detailedDescription:
+            'Además de crear sitios nuevos, modernizo sitios existentes, resuelvo fallos técnicos, refuerzo el SEO básico on-page e integro herramientas externas.',
+          features: [
+            'Rediseño y Personalización Web',
+            'Optimización de Velocidad Web',
+            'SEO Básico On-Page',
+            'Mantenimiento y Soporte Web',
+            'Migración y Configuración de Hosting',
+            'Corrección de Errores',
+            'Integraciones de Terceros',
+          ],
+        },
+      ],
+    },
+    contactPage: {
+      directTag: '[ CONTACTO DIRECTO ]',
+      nameLabel: 'Nombre',
+      emailLabel: 'Correo',
+      portfolioLabel: 'Portafolio',
+      socialTag: '[ REDES SOCIALES ]',
+      formTag: '[ FORMULARIO DE PROYECTO ]',
+      setupReady: 'LISTO PARA ENVIAR',
+      fullName: 'Nombre Completo *',
+      fullNamePlaceholder: 'Tu nombre',
+      emailAddress: 'Correo Electrónico *',
+      subject: 'Asunto *',
+      subjectPlaceholder: 'Ej.: Nuevo Sitio Web Empresarial',
+      projectType: 'Tipo de Proyecto',
+      projectDetails: 'Detalles del Proyecto *',
+      projectDetailsPlaceholder:
+        'Comparte tus objetivos, plataforma preferida (si tienes) y requisitos del sitio...',
+      errName: 'Por favor ingresa tu nombre completo.',
+      errEmailReq: 'Por favor ingresa tu correo electrónico.',
+      errEmailInvalid: 'Por favor ingresa un correo electrónico válido.',
+      errSubject: 'Por favor agrega un asunto breve.',
+      errDetails: 'Por favor describe tu proyecto (mínimo 10 caracteres).',
+      validatedTag: '[ FORMULARIO VALIDADO — ENVÍO DIRECTO ]',
+      validatedBody:
+        'Aún no hay un servidor de correo conectado, así que el mensaje no se envió automáticamente. Usa cualquiera de estos botones para enviarlo por Correo o WhatsApp:',
+      sendEmailBtn: 'Enviar por Correo',
+      sendWhatsappBtn: 'Enviar por WhatsApp',
+      formNote:
+        'Nota: Este formulario está validado en el frontend y listo para conectarse a Formspree, EmailJS o una API personalizada.',
+      projectTypes: [
+        'Desarrollo Web en WordPress',
+        'Desarrollo de Tienda Shopify',
+        'Desarrollo Web en Webflow',
+        'Sitio Web Wix / Squarespace',
+        'Desarrollo Web en Framer',
+        'Desarrollo Web a Medida',
+        'Rediseño y Personalización Web',
+        'Optimización / SEO Básico / Mantenimiento',
+        'Otra Solución Web',
+      ],
+    },
+    footerServices: {
+      cms: 'CMS y Web',
+      ecommerce: 'E-commerce',
+      custom: 'A Medida',
+      optimization: 'Optimización',
+    },
   },
+
   fr: {
-    marquee: ['Architecture Propre', 'Design Responsive', 'Multi-Plateformes', 'Performance Web', 'Solutions Modernes'],
+    marquee: [
+      'Architecture Propre',
+      'Design Responsive',
+      'Multi-Plateformes',
+      'Performance Web',
+      'Solutions Modernes',
+    ],
     focusPillars: [
       { code: 'CMS', label: 'EXPERTISE MULTI-PLATEFORME' },
       { code: 'UI', label: 'APPROCHE RESPONSIVE' },
       { code: 'DEV', label: 'CODE PROPRE & ÉVOLUTIF' },
     ],
-    benefits: [
-      { title: 'Solutions Orientées Objectifs', description: 'Chaque projet démarre par la compréhension de vos besoins.' },
-      { title: 'Flexibilité des Plateformes', description: 'WordPress, Shopify, Webflow, Wix, Squarespace, Framer et sur mesure.' },
-      { title: 'Expériences Responsives', description: 'Navigation fluide sur ordinateur, tablette et mobile.' },
-      { title: 'Design Épuré & Moderne', description: 'Ergonomie, cohérence visuelle et présentation soignée.' },
-      { title: 'Souci de Performance', description: 'Attention portée à la vitesse et à la qualité technique.' },
-      { title: 'Communication Claire', description: 'Suivi transparent tout au long du développement.' },
-      { title: 'Support Continu', description: 'Aide à la maintenance, aux corrections et aux évolutions.' },
-    ],
-    faq: [
-      { question: 'Qui est MD. Nayeem Shikder ?', answer: 'Développeur Web spécialisé dans la création de sites modernes, responsives et intuitifs.' },
-      { question: 'Quelles plateformes utilise-t-il ?', answer: 'WordPress, Shopify, Webflow, Wix, Squarespace, Framer et code personnalisé.' },
-      { question: 'Comment le contacter ?', answer: 'Par email (mdnayeemshikder1419@gmail.com) ou WhatsApp (+8801630380805).' },
-    ],
-    footerServices: { cms: 'CMS & Sites', ecommerce: 'E-commerce', custom: 'Sur Mesure', optimization: 'Optimisation' },
-  },
-  de: {
-    marquee: ['Klare Architektur', 'Responsives Design', 'Plattformvielfalt', 'Schnelle Ladezeiten', 'Moderne Weblösungen'],
-    focusPillars: [
-      { code: 'CMS', label: 'MULTI-PLATTFORM EXPERTISE' },
-      { code: 'UI', label: 'RESPONSIVE-FIRST DESIGN' },
-      { code: 'DEV', label: 'SAUBERER CODE' },
-    ],
-    benefits: [
-      { title: 'Zielorientierte Lösungen', description: 'Jede Website beginnt mit dem Verständnis Ihrer Geschäftsziele.' },
-      { title: 'Plattform-Flexibilität', description: 'WordPress, Shopify, Webflow, Wix, Squarespace, Framer & Custom Code.' },
-      { title: 'Responsive Erlebnisse', description: 'Optimal bedienbar auf Desktop, Tablet und Smartphone.' },
-      { title: 'Klares & Modernes Design', description: 'Fokus auf Benutzerfreundlichkeit und professionellen Auftritt.' },
-      { title: 'Performance-Bewusstsein', description: 'Sorgfalt bei Ladezeit, Optimierung und technischer Qualität.' },
-      { title: 'Klare Kommunikation', description: 'Transparente Abstimmung im gesamten Projektverlauf.' },
-      { title: 'Laufender Support', description: 'Unterstützung bei Wartung, Fehlerbehebung und Erweiterungen.' },
-    ],
-    faq: [
-      { question: 'Wer ist MD. Nayeem Shikder?', answer: 'Webentwickler & Web-Solutions-Spezialist für moderne, responsive Websites.' },
-      { question: 'Welche Plattformen werden unterstützt?', answer: 'WordPress, Shopify, Webflow, Wix, Squarespace, Framer und individuelle Webentwicklung.' },
-      { question: 'Wie kann man Kontakt aufnehmen?', answer: 'Per E-Mail (mdnayeemshikder1419@gmail.com) oder WhatsApp (+8801630380805).' },
-    ],
-    footerServices: { cms: 'CMS & Websites', ecommerce: 'E-Commerce', custom: 'Individuell', optimization: 'Optimierung' },
-  },
-  ar: {
-    marquee: ['بنية نظيفة', 'تصميم متجاوب', 'مرونة المنصات', 'أداء سريع', 'حلول ويب حديثة'],
-    focusPillars: [
-      { code: 'CMS', label: 'خبرة متعددة المنصات' },
-      { code: 'UI', label: 'تصميم متجاوب أولاً' },
-      { code: 'DEV', label: 'كود نظيف وقابل للتطوير' },
-    ],
-    homeServices: en.homeServices.map((s, i) => ({
-      ...s,
-      title: [
-        'تطوير CMS والمواقع',
-        'تطوير المتاجر الإلكترونية',
-        'تطوير المواقع المخصصة',
-        'إعادة التصميم والتخصيص',
-        'تحسين وصيانة المواقع',
-      ][i],
-      description: [
-        'مواقع حديثة وسهلة الإدارة باستخدام WordPress و Shopify و Webflow و Wix و Squarespace و Framer.',
-        'متاجر إلكترونية منظمة تسهل تصفح المنتجات وإتمام الطلب بسلاسة.',
-        'مواقع مخصصة للأعمال والشركات والمعارض والحجوزات والعقارات والمنصات التعليمية.',
-        'تحديث التصاميم القديمة وتحسين التوافق مع الهواتف وتخصيص القوالب.',
-        'متابعة السرعة وتحسين SEO الأساسي وإصلاح الأخطاء والصيانة الدورية.',
-      ][i],
-    })),
-    benefits: [
-      { title: 'حلول موجهة للأهداف', description: 'يبدأ كل موقع بفهم أهداف عملك ومتطلباتك بدقة.' },
-      { title: 'مرونة المنصات', description: 'WordPress و Shopify و Webflow و Wix و Squarespace و Framer والتطوير المخصص.' },
-      { title: 'تجارب متجاوبة', description: 'مواقع تعمل بسلاسة على الحاسوب والأجهزة اللوحية والهواتف.' },
-      { title: 'تصميم نظيف وحديث', description: 'تركيز على سهولة الاستخدام والتناسق البصري الاحترافي.' },
-      { title: 'وعي بالأداء', description: 'اهتمام بسرعة الموقع والتحسين وجودة التنفيذ التقني.' },
-      { title: 'تواصل واضح', description: 'تواصل شفاف ومباشر طوال مراحل التطوير.' },
-      { title: 'دعم مستمر', description: 'مساعدة في الصيانة وحل المشكلات وتطوير الموقع.' },
-    ],
-    faq: [
-      { question: 'من هو MD. Nayeem Shikder؟', answer: 'مطور ويب وأخصائي حلول ويب متخصص في بناء مواقع حديثة ومتجاوبة وسهلة الاستخدام.' },
-      { question: 'ما هي المنصات التي يعمل عليها؟', answer: 'WordPress و Shopify و Webflow و Wix و Squarespace و Framer بالإضافة إلى التطوير المخصص.' },
-      { question: 'ما هي الخدمات المتاحة؟', answer: 'تطوير المواقع والمتاجر الإلكترونية وإعادة التصميم وتحسين السرعة و SEO الأساسي والصيانة.' },
-      { question: 'كيف يمكن التواصل لبدء مشروع؟', answer: 'عبر البريد mdnayeemshikder1419@gmail.com أو WhatsApp على الرقم +8801630380805.' },
-    ],
-    footerServices: { cms: 'CMS والمواقع', ecommerce: 'المتاجر', custom: 'مخصص', optimization: 'التحسين' },
-  },
-  hi: {
-    marquee: ['साफ़ आर्किटेक्चर', 'रिस्पॉन्सिव डिज़ाइन', 'प्लेटफॉर्म लचीलापन', 'तेज़ परफॉर्मेंस', 'आधुनिक वेब समाधान'],
-    focusPillars: [
-      { code: 'CMS', label: 'मल्टी-प्लेटफॉर्म विशेषज्ञता' },
-      { code: 'UI', label: 'रिस्पॉन्सिव डिज़ाइन' },
-      { code: 'DEV', label: 'साफ़ और स्केलेबल कोड' },
+    homeServices: [
+      {
+        number: '01 /',
+        title: 'Développement CMS & Sites Web',
+        description:
+          'Sites web modernes et faciles à gérer sur WordPress, Shopify, Webflow, Wix, Squarespace et Framer selon vos objectifs.',
+        bullets: [
+          'Sites WordPress & Webflow',
+          'Shopify, Wix & Squarespace',
+          'Sites interactifs Framer',
+          'Conseil sur le choix de plateforme',
+        ],
+      },
+      {
+        number: '02 /',
+        title: 'Développement E-commerce',
+        description:
+          'Boutiques en ligne conçues pour une découverte produit fluide, des catégories structurées et un paiement fiable.',
+        bullets: [
+          'Boutiques WooCommerce',
+          'Boutiques Shopify',
+          'Configuration produits & catégories',
+          'Personnalisation & améliorations',
+        ],
+      },
+      {
+        number: '03 /',
+        title: 'Développement Web Sur Mesure',
+        description:
+          'Sites pensés pour les entreprises, startups, portfolios, réservations, formations, immobilier et services.',
+        bullets: [
+          'Sites vitrines & corporate',
+          'Landing pages & portfolios',
+          'Réservation, LMS & immobilier',
+          'Blogs, actualités & services',
+        ],
+      },
+      {
+        number: '04 /',
+        title: 'Refonte & Personnalisation Web',
+        description:
+          'Modernisation de designs existants, amélioration mobile et personnalisation de thèmes ou sections à votre image.',
+        bullets: [
+          'Modernisation UI & mise en page',
+          'Corrections responsive mobile',
+          'Personnalisation thème & sections',
+          'Harmonie de l’identité visuelle',
+        ],
+      },
+      {
+        number: '05 /',
+        title: 'Optimisation & Maintenance Web',
+        description:
+          'Accompagnement technique : vitesse de chargement, SEO on-page de base, corrections de bugs, migration et intégrations.',
+        bullets: [
+          'Optimisation vitesse & performance',
+          'Bases SEO on-page',
+          'Correction de bugs & dépannage',
+          'Migration, hébergement & support',
+        ],
+      },
     ],
     benefits: [
-      { title: 'लक्ष्य-केंद्रित समाधान', description: 'हर वेबसाइट आपके बिज़नेस लक्ष्यों को समझकर बनाई जाती है।' },
-      { title: 'प्लेटफॉर्म लचीलापन', description: 'WordPress, Shopify, Webflow, Wix, Squarespace, Framer और कस्टम कोडिंग।' },
-      { title: 'रिस्पॉन्सिव अनुभव', description: 'डेस्कटॉप, टैबलेट और मोबाइल पर स्मूथ अनुभव।' },
-      { title: 'साफ़ और आधुनिक डिज़ाइन', description: 'उपयोगिता और पेशेवर प्रस्तुति पर विशेष ध्यान।' },
-      { title: 'परफॉर्मेंस जागरूकता', description: 'वेबसाइट की गति और तकनीकी गुणवत्ता पर ध्यान।' },
-      { title: 'स्पष्ट संवाद', description: 'प्रोजेक्ट के हर चरण में पारदर्शी अपडेट।' },
-      { title: 'निरंतर सहायता', description: 'मेंटेनेंस, सुधार और तकनीकी मदद।' },
+      {
+        title: 'Solutions Orientées Objectifs',
+        description:
+          'Chaque site débute par la compréhension claire de vos objectifs et besoins business.',
+      },
+      {
+        title: 'Flexibilité des Plateformes',
+        description:
+          'Solutions sur WordPress, Shopify, Webflow, Wix, Squarespace, Framer et sur mesure.',
+      },
+      {
+        title: 'Expériences Responsives',
+        description:
+          'Sites fluides et agréables sur ordinateur, tablette et smartphone.',
+      },
+      {
+        title: 'Design Épuré & Moderne',
+        description: 'Priorité à l’ergonomie, à la cohérence visuelle et au soin professionnel.',
+      },
+      {
+        title: 'Souci de Performance',
+        description: 'Attention portée à la vitesse, à l’optimisation et à la qualité technique.',
+      },
+      {
+        title: 'Communication Claire',
+        description: 'Échanges transparents et réguliers tout au long du développement.',
+      },
+      {
+        title: 'Support Continu',
+        description: 'Assistance pour la maintenance, les corrections et les évolutions.',
+      },
     ],
     faq: [
-      { question: 'MD. Nayeem Shikder कौन हैं?', answer: 'एक वेब डेवलपर जो आधुनिक, रिस्पॉन्सिव और यूज़र-फ्रेंडली वेबसाइट्स बनाते हैं।' },
-      { question: 'किन प्लेटफॉर्म पर काम होता है?', answer: 'WordPress, Shopify, Webflow, Wix, Squarespace, Framer और कस्टम डेवलपमेंट।' },
-      { question: 'संपर्क कैसे करें?', answer: 'ईमेल mdnayeemshikder1419@gmail.com या WhatsApp +8801630380805 पर।' },
+      {
+        question: 'Qui est MD. Nayeem Shikder ?',
+        answer:
+          'MD. Nayeem Shikder est Développeur Web & Spécialiste Solutions Web dédié à la création de sites modernes, responsives et intuitifs pour entreprises, startups, entrepreneurs et particuliers.',
+      },
+      {
+        question: 'Quelles plateformes et technologies utilise-t-il ?',
+        answer:
+          'Il travaille avec WordPress, Shopify, Webflow, Wix, Squarespace et Framer, ainsi qu’en développement sur mesure adapté aux besoins de chaque projet.',
+      },
+      {
+        question: 'Quels services de développement web sont proposés ?',
+        answer:
+          'Création de sites CMS, boutiques e-commerce (WooCommerce et Shopify), sites sur mesure, refonte et personnalisation, optimisation de vitesse, SEO on-page de base, migration et hébergement, correction de bugs, maintenance et intégrations.',
+      },
+      {
+        question: 'Quels types de sites peuvent être réalisés ?',
+        answer:
+          'Sites vitrines, corporate, landing pages, portfolios, blogs et sites d’actualité, plateformes éducatives et LMS, immobilier, sites de réservation, services et boutiques en ligne.',
+      },
+      {
+        question: 'Comment se déroule le processus de travail ?',
+        answer:
+          'Chaque projet suit cinq étapes claires : Découverte & Compréhension, Planification & Stratégie, Design & Développement, Tests & Optimisation, puis Livraison & Support.',
+      },
+      {
+        question: 'Comment le contacter pour un projet ?',
+        answer:
+          'Directement par email à mdnayeemshikder1419@gmail.com, sur WhatsApp au +8801630380805 ou via le formulaire de la page Contact.',
+      },
     ],
-    footerServices: { cms: 'CMS और वेबसाइट', ecommerce: 'ई-कॉमर्स', custom: 'कस्टम', optimization: 'ऑप्टिमाइज़ेशन' },
-  },
-  pt: {
-    marquee: ['Arquitetura Limpa', 'Design Responsivo', 'Flexibilidade CMS', 'Alta Performance', 'Soluções Web'],
-    focusPillars: [
-      { code: 'CMS', label: 'MÚLTIPLAS PLATAFORMAS' },
-      { code: 'UI', label: 'DESIGN RESPONSIVO' },
-      { code: 'DEV', label: 'CÓDIGO LIMPO' },
-    ],
-    footerServices: { cms: 'CMS e Sites', ecommerce: 'E-commerce', custom: 'Sob Medida', optimization: 'Otimização' },
-  },
-  zh: {
-    marquee: ['清晰架构', '响应式设计', '多平台灵活', '性能优先', '现代网站方案'],
-    focusPillars: [
-      { code: 'CMS', label: '多平台开发经验' },
-      { code: 'UI', label: '响应式优先设计' },
-      { code: 'DEV', label: '清晰可扩展代码' },
-    ],
-    footerServices: { cms: 'CMS 建站', ecommerce: '电商开发', custom: '定制开发', optimization: '性能优化' },
-  },
-  ja: {
-    marquee: ['クリーン設計', 'レスポンシブ', '柔軟なCMS対応', '高速表示', 'モダンWeb制作'],
-    focusPillars: [
-      { code: 'CMS', label: 'マルチプラットフォーム対応' },
-      { code: 'UI', label: 'レスポンシブ設計' },
-      { code: 'DEV', label: 'クリーンなコード' },
-    ],
-    footerServices: { cms: 'CMS制作', ecommerce: 'EC制作', custom: 'カスタム', optimization: '最適化' },
+    projectsUi: {
+      allProjects: 'Tous les Projets',
+      editableSlot: 'MODÈLE MODIFIABLE',
+      placeholderSuffix: '[Modèle]',
+      transparencyNoteLabel: 'NOTE DE TRANSPARENCE :',
+      transparencyNote:
+        'Aucun faux projet client ni chiffre inventé n’est affiché ici. Chaque carte est un modèle modifiable prêt à être remplacé par vos vrais projets et captures.',
+      noItemsTag: '[ AUCUN PROJET DANS CETTE CATÉGORIE ]',
+      noItemsDesc: 'Aucun projet n’est actuellement assigné à cette catégorie.',
+      startCategoryPrefix: 'Lancer un Projet',
+      moreWorks: 'Autres Projets',
+      prevProject: 'Projet Précédent',
+      nextProject: 'Projet Suivant',
+      overviewHeading: 'Présentation du Projet',
+      goalsHeading: 'Objectifs du Projet',
+      challengesHeading: 'Défis & Exigences',
+      roleHeading: 'Mon Rôle & Contributions',
+      approachHeading: 'Approche Technique',
+      screenshotsHeading: 'Captures du Projet',
+      featuresHeading: 'Fonctionnalités Clés',
+      outcomeHeading: 'Résultat Final',
+    },
+    projectCards: {
+      'wordpress-business-placeholder': {
+        title: 'Site Web Entreprise WordPress [Modèle]',
+        description:
+          'Emplacement modifiable préparé pour un vrai site vitrine ou corporate sous WordPress.',
+        badge: 'WORDPRESS · MODÈLE',
+      },
+      'shopify-store-placeholder': {
+        title: 'Boutique E-commerce Shopify [Modèle]',
+        description:
+          'Emplacement modifiable préparé pour une vraie boutique en ligne et catalogue Shopify.',
+        badge: 'SHOPIFY · MODÈLE',
+      },
+      'webflow-brand-placeholder': {
+        title: 'Site Marketing Webflow [Modèle]',
+        description:
+          'Emplacement modifiable préparé pour un site marketing responsive avec CMS Webflow.',
+        badge: 'WEBFLOW · MODÈLE',
+      },
+      'framer-portfolio-placeholder': {
+        title: 'Landing Page Framer [Modèle]',
+        description:
+          'Emplacement modifiable préparé pour un vrai site web, landing page ou portfolio Framer.',
+        badge: 'FRAMER · MODÈLE',
+      },
+      'custom-web-app-placeholder': {
+        title: 'Solution Web Sur Mesure [Modèle]',
+        description:
+          'Emplacement modifiable préparé pour un projet web personnalisé React, TypeScript ou HTML/CSS/JS.',
+        badge: 'SUR MESURE · MODÈLE',
+      },
+      'wix-service-site-placeholder': {
+        title: 'Site de Services Wix / Squarespace [Modèle]',
+        description:
+          'Emplacement modifiable préparé pour un vrai site de services sous Wix ou Squarespace.',
+        badge: 'WIX · MODÈLE',
+      },
+    },
+    aboutPage: {
+      badge: 'À PROPOS',
+      paragraphs: [
+        'Je suis MD. Nayeem Shikder, développeur web dédié à la création de sites modernes, responsives et intuitifs.',
+        'J’aide les entreprises, startups et indépendants à bâtir une présence en ligne solide grâce aux bonnes solutions web.',
+        'Je travaille avec WordPress, Shopify, Webflow, Wix, Squarespace et Framer, ainsi qu’en développement sur mesure.',
+        'Mon objectif est de comprendre les attentes de chaque client afin de recommander l’approche la plus adaptée.',
+        'Je valorise un design propre, des fonctionnalités utiles, des mises en page responsives, une expérience fluide, une communication claire et une livraison fiable.',
+      ],
+      exploreServices: 'Voir les Services',
+      contactMe: 'Me Contacter',
+      approachTag: '01 / APPROCHE',
+      approachTitle: 'Mon Approche du Développement Web',
+      approachBody:
+        'Chaque projet commence par la clarté. Avant de choisir un thème ou une stack technique, je prends le temps de comprendre vos objectifs, votre audience et la façon dont vous gérerez votre site.',
+      philosophyTag: '02 / PHILOSOPHIE',
+      philosophyTitle: 'Philosophie de Développement',
+      philosophyBody:
+        'Un bon site équilibre esthétique, ergonomie, adaptabilité mobile et fiabilité. Quelle que soit la plateforme choisie, la navigation doit rester intuitive sur chaque appareil.',
+      platformsBadge: 'PLATEFORMES & TECH',
+      platformsTitle: 'Plateformes & Technologies Disponibles',
+      platformsSubtitle:
+        'La maîtrise de plusieurs outils permet de recommander la solution qui correspond réellement à votre besoin.',
+      processBadge: 'PROCESSUS',
+      processTitle: 'Ma Méthode de Travail',
+      processSubtitle:
+        'Un parcours structuré en cinq étapes pour garder chaque projet clair et transparent du début à la mise en ligne.',
+      processSteps: [
+        {
+          title: 'Découverte & Compréhension',
+          description:
+            'Comprendre l’activité, les objectifs, la cible et les besoins du site web.',
+        },
+        {
+          title: 'Planification & Stratégie',
+          description:
+            'Choisir la plateforme, la structure, les fonctionnalités et l’approche technique.',
+        },
+        {
+          title: 'Design & Développement',
+          description: 'Concevoir un site moderne, responsive et agréable à utiliser.',
+        },
+        {
+          title: 'Tests & Optimisation',
+          description: 'Vérifier les fonctionnalités, le responsive, la vitesse et l’ergonomie.',
+        },
+        {
+          title: 'Livraison & Support',
+          description: 'Livrer le site finalisé et assurer le suivi nécessaire.',
+        },
+      ],
+      valuesBadge: 'VALEURS',
+      valuesTitle: 'Valeurs Professionnelles',
+      viewProjects: 'Voir les Projets',
+      values: [
+        {
+          title: 'Design Propre',
+          description:
+            'Mises en page structurées, hiérarchie visuelle nette et identité cohérente.',
+        },
+        {
+          title: 'Fonctionnalités Utiles',
+          description:
+            'Chaque section, formulaire et action répond à un besoin concret des utilisateurs.',
+        },
+        {
+          title: 'Design Responsive',
+          description:
+            'Interfaces adaptées avec fluidité aux écrans desktop, tablettes et mobiles.',
+        },
+        {
+          title: 'Expérience Fluide',
+          description:
+            'Navigation intuitive et typographie lisible pour accéder rapidement à l’essentiel.',
+        },
+        {
+          title: 'Communication Claire',
+          description:
+            'Suivi transparent, conseils directs et collaboration réactive à chaque étape.',
+        },
+        {
+          title: 'Livraison Fiable',
+          description:
+            'Méthode organisée axée sur la qualité, la rigueur et le confort d’utilisation.',
+        },
+      ],
+    },
+    servicesPage: {
+      badge: 'SERVICES & SOLUTIONS',
+      title: 'Services de Développement Web',
+      subtitle:
+        'Chaque site a des objectifs uniques. J’interviens sur les plateformes CMS majeures, les outils e-commerce et le développement sur mesure.',
+      includedLabel: '[ PRESTATIONS INCLUSES ]',
+      discussBtn: 'Discuter de ce Service',
+      items: [
+        {
+          title: 'Développement CMS & Sites Web',
+          shortDescription:
+            'Des sites flexibles et simples à administrer sur le CMS adapté à votre quotidien.',
+          detailedDescription:
+            'Chaque entreprise a ses propres besoins. J’évalue vos contenus, votre autonomie d’édition et votre budget avant de bâtir votre site.',
+          features: [
+            'Développement Web WordPress',
+            'Développement Web Shopify',
+            'Développement Web Webflow',
+            'Développement Web Wix',
+            'Développement Web Squarespace',
+            'Développement Web Framer',
+          ],
+        },
+        {
+          title: 'Développement E-commerce',
+          shortDescription:
+            'Des boutiques en ligne structurées pour valoriser vos produits et simplifier la gestion.',
+          detailedDescription:
+            'Du lancement de votre première boutique à l’amélioration d’un catalogue existant, je conçois des boutiques claires et pratiques.',
+          features: [
+            'Boutiques WooCommerce',
+            'Boutiques Shopify',
+            'Configuration Produits & Catégories',
+            'Personnalisation E-commerce',
+            'Améliorations Fonctionnelles',
+          ],
+        },
+        {
+          title: 'Développement Web Sur Mesure',
+          shortDescription:
+            'Des sites conçus spécifiquement pour vos modèles métiers et besoins avancés.',
+          detailedDescription:
+            'Lorsque les modèles standards ne suffisent plus, le sur-mesure offre un contrôle total sur le design, la performance et les interactions.',
+          features: [
+            'Sites Vitrine Entreprise',
+            'Sites Corporate',
+            'Landing Pages',
+            'Portfolios Professionnels',
+            'Blogs & Sites d’Actualités',
+            'Éducation & Plateformes LMS',
+            'Sites Immobiliers',
+            'Sites de Réservation',
+            'Sites de Services',
+          ],
+        },
+        {
+          title: 'Services Complémentaires',
+          shortDescription:
+            'Améliorations pratiques, maintenance et support pour garder un site rapide et fiable.',
+          detailedDescription:
+            'Au-delà des créations, je modernise vos sites existants, corrige les bugs, renforce les bases SEO on-page et connecte vos outils tiers.',
+          features: [
+            'Refonte & Personnalisation Web',
+            'Optimisation de Vitesse',
+            'SEO On-Page de Base',
+            'Maintenance & Support Web',
+            'Migration & Hébergement',
+            'Correction de Bugs',
+            'Intégrations Tierces',
+          ],
+        },
+      ],
+    },
+    contactPage: {
+      directTag: '[ CONTACT DIRECT ]',
+      nameLabel: 'Nom',
+      emailLabel: 'Email',
+      portfolioLabel: 'Portfolio',
+      socialTag: '[ RÉSEAUX SOCIAUX ]',
+      formTag: '[ FORMULAIRE DE PROJET ]',
+      setupReady: 'PRÊT À ENVOYER',
+      fullName: 'Nom Complet *',
+      fullNamePlaceholder: 'Votre nom',
+      emailAddress: 'Adresse Email *',
+      subject: 'Sujet *',
+      subjectPlaceholder: 'Ex. : Nouveau Site Vitrine',
+      projectType: 'Type de Projet',
+      projectDetails: 'Détails du Projet *',
+      projectDetailsPlaceholder:
+        'Partagez vos objectifs, votre plateforme souhaitée et vos besoins...',
+      errName: 'Veuillez saisir votre nom complet.',
+      errEmailReq: 'Veuillez saisir votre adresse email.',
+      errEmailInvalid: 'Veuillez saisir une adresse email valide.',
+      errSubject: 'Veuillez ajouter un court sujet.',
+      errDetails: 'Veuillez décrire votre projet (au moins 10 caractères).',
+      validatedTag: '[ FORMULAIRE VALIDÉ — ENVOI DIRECT ]',
+      validatedBody:
+        'Aucun serveur email n’est encore connecté ; le message n’a donc pas été envoyé automatiquement. Utilisez l’un des boutons ci-dessous pour l’envoyer via Email ou WhatsApp :',
+      sendEmailBtn: 'Envoyer par Email',
+      sendWhatsappBtn: 'Envoyer sur WhatsApp',
+      formNote:
+        'Note : Ce formulaire est validé côté client et prêt à être connecté à Formspree, EmailJS ou une API personnalisée.',
+      projectTypes: [
+        'Développement Web WordPress',
+        'Boutique E-commerce Shopify',
+        'Développement Web Webflow',
+        'Site Web Wix / Squarespace',
+        'Développement Web Framer',
+        'Développement Web Sur Mesure',
+        'Refonte & Personnalisation Web',
+        'Optimisation / SEO de Base / Maintenance',
+        'Autre Solution Web',
+      ],
+    },
+    footerServices: {
+      cms: 'CMS & Sites',
+      ecommerce: 'E-commerce',
+      custom: 'Sur Mesure',
+      optimization: 'Optimisation',
+    },
   },
 }
-
-;(['es', 'fr', 'de', 'ar', 'hi', 'pt', 'zh', 'ja'] as SupportedLang[]).forEach((code) => {
-  const ex = extras[code] || {}
-  LOCALIZED_CONTENT[code] = {
-    ...en,
-    ...ex,
-    projectsUi: { ...en.projectsUi, ...(ex.projectsUi || {}) },
-    aboutPage: { ...en.aboutPage, ...(ex.aboutPage || {}) },
-    servicesPage: { ...en.servicesPage, ...(ex.servicesPage || {}) },
-    contactPage: { ...en.contactPage, ...(ex.contactPage || {}) },
-    footerServices: { ...en.footerServices, ...(ex.footerServices || {}) },
-  }
-})

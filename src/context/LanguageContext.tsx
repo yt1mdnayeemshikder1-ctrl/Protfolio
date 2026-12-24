@@ -12,18 +12,7 @@ interface LanguageContextValue {
 const LanguageContext = createContext<LanguageContextValue | null>(null)
 const STORAGE_KEY = 'ns-portfolio-lang'
 
-const SUPPORTED_SET = new Set<SupportedLang>([
-  'en',
-  'bn',
-  'es',
-  'fr',
-  'de',
-  'ar',
-  'hi',
-  'pt',
-  'zh',
-  'ja',
-])
+const SUPPORTED_SET = new Set<SupportedLang>(['en', 'bn', 'es', 'fr'])
 
 function detectInitialLang(): SupportedLang {
   if (typeof window === 'undefined') return 'en'
@@ -55,7 +44,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = lang
-    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'
+    document.documentElement.dir = 'ltr'
   }, [lang])
 
   const setLang = (next: SupportedLang) => {
