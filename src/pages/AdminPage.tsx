@@ -3,6 +3,7 @@ import type { Session } from '@supabase/supabase-js'
 import {
   AlertTriangle,
   CheckCircle2,
+  ChevronDown,
   Copy,
   Database,
   Download,
@@ -63,6 +64,13 @@ export function AdminPage() {
 
   // Dashboard state
   const [activeTab, setActiveTab] = useState<AdminTab>('projects')
+  const [openGroups, setOpenGroups] = useState<Record<'projects' | 'inbox' | 'settings', boolean>>({
+    projects: true,
+    inbox: false,
+    settings: false,
+  })
+  const toggleGroup = (key: 'projects' | 'inbox' | 'settings') =>
+    setOpenGroups((prev) => ({ ...prev, [key]: !prev[key] }))
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [projects, setProjects] = useState<ManagedProject[]>([])
   const [dbLoading, setDbLoading] = useState(false)
@@ -528,91 +536,135 @@ export function AdminPage() {
         </div>
 
         <nav className="space-y-3" aria-label="Admin navigation">
-          {/* Topic Group: Projects */}
-          <div className="space-y-1 rounded-[16px] border border-[#222222] bg-[#050505]/70 p-2">
-            <p className="px-2.5 pt-1 pb-1 font-mono text-[10px] font-bold tracking-[0.06em] text-[#888888] uppercase">
-              Projects
-            </p>
+          {/* Collapsible Group: Projects */}
+          <div className="rounded-[16px] border border-[#222222] bg-[#050505]/70 p-2">
             <button
               type="button"
-              onClick={() => {
-                setActiveTab('projects')
-                setEditingProject(null)
-                setSidebarOpen(false)
-              }}
-              className={`flex w-full cursor-pointer items-center gap-2.5 rounded-[10px] px-3 py-2.5 font-mono text-[11px] uppercase transition-colors ${
-                activeTab === 'projects'
-                  ? 'bg-[#ff5602] font-bold text-white'
-                  : 'text-[#cccccc] hover:bg-[#1a1a1a] hover:text-white'
-              }`}
+              onClick={() => toggleGroup('projects')}
+              aria-expanded={openGroups.projects}
+              className="flex w-full cursor-pointer items-center justify-between rounded-[10px] px-2.5 py-2 font-mono text-[10px] font-bold tracking-[0.06em] text-[#eaeaea] uppercase transition-colors hover:bg-[#1a1a1a]"
             >
-              <FolderKanban className="h-4 w-4 shrink-0" />
-              All Projects
-              <span
-                className={`ml-auto rounded-full px-2 py-0.5 text-[10px] ${
-                  activeTab === 'projects' ? 'bg-white/20 text-white' : 'bg-[#222222] text-[#888888]'
+              <span>Projects</span>
+              <ChevronDown
+                className={`h-4 w-4 text-[#ff5602] transition-transform duration-200 ${
+                  openGroups.projects ? 'rotate-180' : ''
                 }`}
-              >
-                {stats.total}
-              </span>
+              />
             </button>
+            {openGroups.projects && (
+              <div className="mt-1 space-y-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveTab('projects')
+                    setEditingProject(null)
+                    setSidebarOpen(false)
+                  }}
+                  className={`flex w-full cursor-pointer items-center gap-2.5 rounded-[10px] px-3 py-2.5 font-mono text-[11px] uppercase transition-colors ${
+                    activeTab === 'projects'
+                      ? 'bg-[#ff5602] font-bold text-white'
+                      : 'text-[#cccccc] hover:bg-[#1a1a1a] hover:text-white'
+                  }`}
+                >
+                  <FolderKanban className="h-4 w-4 shrink-0" />
+                  All Projects
+                  <span
+                    className={`ml-auto rounded-full px-2 py-0.5 text-[10px] ${
+                      activeTab === 'projects'
+                        ? 'bg-white/20 text-white'
+                        : 'bg-[#222222] text-[#888888]'
+                    }`}
+                  >
+                    {stats.total}
+                  </span>
+                </button>
 
-            <button
-              type="button"
-              onClick={openNewProject}
-              className={`flex w-full cursor-pointer items-center gap-2.5 rounded-[10px] px-3 py-2.5 font-mono text-[11px] uppercase transition-colors ${
-                activeTab === 'editor'
-                  ? 'bg-[#ff5602] font-bold text-white'
-                  : 'text-[#cccccc] hover:bg-[#1a1a1a] hover:text-white'
-              }`}
-            >
-              <Plus className="h-4 w-4 shrink-0" />
-              {editingProject?.id ? 'Edit Project' : 'Add New Project'}
-            </button>
+                <button
+                  type="button"
+                  onClick={openNewProject}
+                  className={`flex w-full cursor-pointer items-center gap-2.5 rounded-[10px] px-3 py-2.5 font-mono text-[11px] uppercase transition-colors ${
+                    activeTab === 'editor'
+                      ? 'bg-[#ff5602] font-bold text-white'
+                      : 'text-[#cccccc] hover:bg-[#1a1a1a] hover:text-white'
+                  }`}
+                >
+                  <Plus className="h-4 w-4 shrink-0" />
+                  {editingProject?.id ? 'Edit Project' : 'Add New Project'}
+                </button>
+              </div>
+            )}
           </div>
 
-          {/* Topic Group: Form & Inbox */}
-          <div className="space-y-1 rounded-[16px] border border-[#222222] bg-[#050505]/70 p-2">
-            <p className="px-2.5 pt-1 pb-1 font-mono text-[10px] font-bold tracking-[0.06em] text-[#888888] uppercase">
-              Form &amp; Inbox
-            </p>
+          {/* Collapsible Group: Form & Inbox */}
+          <div className="rounded-[16px] border border-[#222222] bg-[#050505]/70 p-2">
             <button
               type="button"
-              onClick={() => {
-                setActiveTab('inbox')
-                setSidebarOpen(false)
-              }}
-              className={`flex w-full cursor-pointer items-center gap-2.5 rounded-[10px] px-3 py-2.5 font-mono text-[11px] uppercase transition-colors ${
-                activeTab === 'inbox'
-                  ? 'bg-[#ff5602] font-bold text-white'
-                  : 'text-[#cccccc] hover:bg-[#1a1a1a] hover:text-white'
-              }`}
+              onClick={() => toggleGroup('inbox')}
+              aria-expanded={openGroups.inbox}
+              className="flex w-full cursor-pointer items-center justify-between rounded-[10px] px-2.5 py-2 font-mono text-[10px] font-bold tracking-[0.06em] text-[#eaeaea] uppercase transition-colors hover:bg-[#1a1a1a]"
             >
-              <MessageSquare className="h-4 w-4 shrink-0" />
-              Inbox &amp; Auto-Reply
+              <span>Form &amp; Inbox</span>
+              <ChevronDown
+                className={`h-4 w-4 text-[#ff5602] transition-transform duration-200 ${
+                  openGroups.inbox ? 'rotate-180' : ''
+                }`}
+              />
             </button>
+            {openGroups.inbox && (
+              <div className="mt-1 space-y-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveTab('inbox')
+                    setSidebarOpen(false)
+                  }}
+                  className={`flex w-full cursor-pointer items-center gap-2.5 rounded-[10px] px-3 py-2.5 font-mono text-[11px] uppercase transition-colors ${
+                    activeTab === 'inbox'
+                      ? 'bg-[#ff5602] font-bold text-white'
+                      : 'text-[#cccccc] hover:bg-[#1a1a1a] hover:text-white'
+                  }`}
+                >
+                  <MessageSquare className="h-4 w-4 shrink-0" />
+                  Inbox &amp; Auto-Reply
+                </button>
+              </div>
+            )}
           </div>
 
-          {/* Topic Group: Settings */}
-          <div className="space-y-1 rounded-[16px] border border-[#222222] bg-[#050505]/70 p-2">
-            <p className="px-2.5 pt-1 pb-1 font-mono text-[10px] font-bold tracking-[0.06em] text-[#888888] uppercase">
-              Settings
-            </p>
+          {/* Collapsible Group: Settings */}
+          <div className="rounded-[16px] border border-[#222222] bg-[#050505]/70 p-2">
             <button
               type="button"
-              onClick={() => {
-                setActiveTab('settings')
-                setSidebarOpen(false)
-              }}
-              className={`flex w-full cursor-pointer items-center gap-2.5 rounded-[10px] px-3 py-2.5 font-mono text-[11px] uppercase transition-colors ${
-                activeTab === 'settings'
-                  ? 'bg-[#ff5602] font-bold text-white'
-                  : 'text-[#cccccc] hover:bg-[#1a1a1a] hover:text-white'
-              }`}
+              onClick={() => toggleGroup('settings')}
+              aria-expanded={openGroups.settings}
+              className="flex w-full cursor-pointer items-center justify-between rounded-[10px] px-2.5 py-2 font-mono text-[10px] font-bold tracking-[0.06em] text-[#eaeaea] uppercase transition-colors hover:bg-[#1a1a1a]"
             >
-              <Settings className="h-4 w-4 shrink-0" />
-              Settings &amp; Backup
+              <span>Settings</span>
+              <ChevronDown
+                className={`h-4 w-4 text-[#ff5602] transition-transform duration-200 ${
+                  openGroups.settings ? 'rotate-180' : ''
+                }`}
+              />
             </button>
+            {openGroups.settings && (
+              <div className="mt-1 space-y-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveTab('settings')
+                    setSidebarOpen(false)
+                  }}
+                  className={`flex w-full cursor-pointer items-center gap-2.5 rounded-[10px] px-3 py-2.5 font-mono text-[11px] uppercase transition-colors ${
+                    activeTab === 'settings'
+                      ? 'bg-[#ff5602] font-bold text-white'
+                      : 'text-[#cccccc] hover:bg-[#1a1a1a] hover:text-white'
+                  }`}
+                >
+                  <Settings className="h-4 w-4 shrink-0" />
+                  Settings &amp; Backup
+                </button>
+              </div>
+            )}
           </div>
         </nav>
       </div>
