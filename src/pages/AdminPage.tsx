@@ -527,75 +527,93 @@ export function AdminPage() {
           </p>
         </div>
 
-        <nav className="space-y-1.5" aria-label="Admin navigation">
-          <button
-            type="button"
-            onClick={() => {
-              setActiveTab('projects')
-              setEditingProject(null)
-              setSidebarOpen(false)
-            }}
-            className={`flex w-full cursor-pointer items-center gap-3 rounded-[12px] px-4 py-3 font-mono text-[12px] uppercase transition-colors ${
-              activeTab === 'projects'
-                ? 'bg-[#ff5602] font-bold text-white'
-                : 'text-[#cccccc] hover:bg-[#1a1a1a] hover:text-white'
-            }`}
-          >
-            <FolderKanban className="h-4 w-4" />
-            All Projects
-            <span
-              className={`ml-auto rounded-full px-2 py-0.5 text-[10px] ${
-                activeTab === 'projects' ? 'bg-white/20 text-white' : 'bg-[#222222] text-[#888888]'
+        <nav className="space-y-3" aria-label="Admin navigation">
+          {/* Topic Group: Projects */}
+          <div className="space-y-1 rounded-[16px] border border-[#222222] bg-[#050505]/70 p-2">
+            <p className="px-2.5 pt-1 pb-1 font-mono text-[10px] font-bold tracking-[0.06em] text-[#888888] uppercase">
+              Projects
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab('projects')
+                setEditingProject(null)
+                setSidebarOpen(false)
+              }}
+              className={`flex w-full cursor-pointer items-center gap-2.5 rounded-[10px] px-3 py-2.5 font-mono text-[11px] uppercase transition-colors ${
+                activeTab === 'projects'
+                  ? 'bg-[#ff5602] font-bold text-white'
+                  : 'text-[#cccccc] hover:bg-[#1a1a1a] hover:text-white'
               }`}
             >
-              {stats.total}
-            </span>
-          </button>
+              <FolderKanban className="h-4 w-4 shrink-0" />
+              All Projects
+              <span
+                className={`ml-auto rounded-full px-2 py-0.5 text-[10px] ${
+                  activeTab === 'projects' ? 'bg-white/20 text-white' : 'bg-[#222222] text-[#888888]'
+                }`}
+              >
+                {stats.total}
+              </span>
+            </button>
 
-          <button
-            type="button"
-            onClick={openNewProject}
-            className={`flex w-full cursor-pointer items-center gap-3 rounded-[12px] px-4 py-3 font-mono text-[12px] uppercase transition-colors ${
-              activeTab === 'editor'
-                ? 'bg-[#ff5602] font-bold text-white'
-                : 'text-[#cccccc] hover:bg-[#1a1a1a] hover:text-white'
-            }`}
-          >
-            <Plus className="h-4 w-4" />
-            {editingProject?.id ? 'Edit Project' : 'Add New Project'}
-          </button>
+            <button
+              type="button"
+              onClick={openNewProject}
+              className={`flex w-full cursor-pointer items-center gap-2.5 rounded-[10px] px-3 py-2.5 font-mono text-[11px] uppercase transition-colors ${
+                activeTab === 'editor'
+                  ? 'bg-[#ff5602] font-bold text-white'
+                  : 'text-[#cccccc] hover:bg-[#1a1a1a] hover:text-white'
+              }`}
+            >
+              <Plus className="h-4 w-4 shrink-0" />
+              {editingProject?.id ? 'Edit Project' : 'Add New Project'}
+            </button>
+          </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              setActiveTab('inbox')
-              setSidebarOpen(false)
-            }}
-            className={`flex w-full cursor-pointer items-center gap-3 rounded-[12px] px-4 py-3 font-mono text-[12px] uppercase transition-colors ${
-              activeTab === 'inbox'
-                ? 'bg-[#ff5602] font-bold text-white'
-                : 'text-[#cccccc] hover:bg-[#1a1a1a] hover:text-white'
-            }`}
-          >
-            <MessageSquare className="h-4 w-4" />
-            Inbox &amp; Auto-Reply
-          </button>
+          {/* Topic Group: Form & Inbox */}
+          <div className="space-y-1 rounded-[16px] border border-[#222222] bg-[#050505]/70 p-2">
+            <p className="px-2.5 pt-1 pb-1 font-mono text-[10px] font-bold tracking-[0.06em] text-[#888888] uppercase">
+              Form &amp; Inbox
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab('inbox')
+                setSidebarOpen(false)
+              }}
+              className={`flex w-full cursor-pointer items-center gap-2.5 rounded-[10px] px-3 py-2.5 font-mono text-[11px] uppercase transition-colors ${
+                activeTab === 'inbox'
+                  ? 'bg-[#ff5602] font-bold text-white'
+                  : 'text-[#cccccc] hover:bg-[#1a1a1a] hover:text-white'
+              }`}
+            >
+              <MessageSquare className="h-4 w-4 shrink-0" />
+              Inbox &amp; Auto-Reply
+            </button>
+          </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              setActiveTab('settings')
-              setSidebarOpen(false)
-            }}
-            className={`flex w-full cursor-pointer items-center gap-3 rounded-[12px] px-4 py-3 font-mono text-[12px] uppercase transition-colors ${
-              activeTab === 'settings'
-                ? 'bg-[#ff5602] font-bold text-white'
-                : 'text-[#cccccc] hover:bg-[#1a1a1a] hover:text-white'
-            }`}
-          >
-            <Settings className="h-4 w-4" />
-            Settings &amp; Backup
-          </button>
+          {/* Topic Group: Settings */}
+          <div className="space-y-1 rounded-[16px] border border-[#222222] bg-[#050505]/70 p-2">
+            <p className="px-2.5 pt-1 pb-1 font-mono text-[10px] font-bold tracking-[0.06em] text-[#888888] uppercase">
+              Settings
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab('settings')
+                setSidebarOpen(false)
+              }}
+              className={`flex w-full cursor-pointer items-center gap-2.5 rounded-[10px] px-3 py-2.5 font-mono text-[11px] uppercase transition-colors ${
+                activeTab === 'settings'
+                  ? 'bg-[#ff5602] font-bold text-white'
+                  : 'text-[#cccccc] hover:bg-[#1a1a1a] hover:text-white'
+              }`}
+            >
+              <Settings className="h-4 w-4 shrink-0" />
+              Settings &amp; Backup
+            </button>
+          </div>
         </nav>
       </div>
 
