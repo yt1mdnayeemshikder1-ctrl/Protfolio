@@ -17,6 +17,31 @@ export function ProjectCard({ project }: ProjectCardProps) {
   const displayBadge = localized?.badge ?? project.badgeLabel
   const cardRef = useRef<HTMLAnchorElement | null>(null)
   const glareRef = useRef<HTMLDivElement | null>(null)
+  const imgWrapRef = useRef<HTMLDivElement | null>(null)
+  const imgRef = useRef<HTMLImageElement | null>(null)
+
+  const handleImageHoverStart = () => {
+    const wrap = imgWrapRef.current
+    const img = imgRef.current
+    if (!wrap || !img) return
+    const maxScroll = Math.max(0, img.offsetHeight - wrap.clientHeight)
+    if (maxScroll > 12) {
+      // Constant comfortable reading speed (~130px/sec) regardless of page height
+      const durationSec = Math.max(2.4, maxScroll / 130)
+      img.style.transition = `transform ${durationSec.toFixed(2)}s linear, opacity 0.3s ease`
+      img.style.transform = `translate3d(0, -${maxScroll}px, 0)`
+    } else {
+      img.style.transition = 'transform 0.55s ease-out, opacity 0.3s ease'
+      img.style.transform = 'scale(1.03)'
+    }
+  }
+
+  const handleImageHoverEnd = () => {
+    const img = imgRef.current
+    if (!img) return
+    img.style.transition = 'transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease'
+    img.style.transform = 'translate3d(0, 0, 0)'
+  }
 
   const handleMouseMove = (e: MouseEvent<HTMLAnchorElement>) => {
     const card = cardRef.current
@@ -46,8 +71,12 @@ export function ProjectCard({ project }: ProjectCardProps) {
     <Link
       ref={cardRef}
       to={`/projects/${project.slug}`}
+      onMouseEnter={handleImageHoverStart}
       onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
+      onMouseLeave={() => {
+        handleMouseLeave()
+        handleImageHoverEnd()
+      }}
       className="group relative flex h-full flex-col overflow-hidden rounded-[20px] border border-[#222222] bg-[#0e0e0e] transition-[border-color,transform] duration-200 ease-out will-change-transform hover:border-[#ff5602]/70"
     >
       <div
@@ -61,17 +90,21 @@ export function ProjectCard({ project }: ProjectCardProps) {
         label={project.isPlaceholder ? c.projectsUi.editableSlot : project.category}
       />
 
-      <div className="relative aspect-[1.82/1] w-full overflow-hidden border-b border-[#222222] bg-[#050505]">
+      <div
+        ref={imgWrapRef}
+        className="relative aspect-[1.82/1] w-full overflow-hidden border-b border-[#222222] bg-[#050505]"
+      >
         <img
+          ref={imgRef}
           src={project.coverImage}
           alt={project.coverAlt}
           loading="lazy"
           width={1200}
           height={660}
-          className="h-full w-full object-cover object-top opacity-95 transition-[object-position,opacity] duration-[3600ms] ease-in-out group-hover:object-bottom group-hover:opacity-100"
+          className="block h-auto min-h-full w-full opacity-95 will-change-transform group-hover:opacity-100"
         />
         <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050505]/60 via-transparent to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050505]/50 via-transparent to-transparent"
           aria-hidden="true"
         />
       </div>

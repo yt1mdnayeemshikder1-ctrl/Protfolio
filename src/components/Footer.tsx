@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext'
+import { LOCALIZED_AUTHOR_NAME } from '../data/projectDetailTranslations'
 import { SITE_INFO } from '../data/siteData'
 import { ButtonLink } from './Button'
 
@@ -8,7 +9,8 @@ const CURRENT_YEAR = new Date().getFullYear()
 
 export function Footer() {
   const currentYear = CURRENT_YEAR
-  const { t, c } = useLanguage()
+  const { lang, t, c } = useLanguage()
+  const displayName = LOCALIZED_AUTHOR_NAME[lang]
 
   return (
     <footer className="relative mt-8 w-full bg-gradient-to-b from-transparent to-black pt-12 md:pt-[80px]">
@@ -61,7 +63,7 @@ export function Footer() {
               //&nbsp;&nbsp;{SITE_INFO.logoText}
             </Link>
             <p className="mb-2 font-display text-[18px] font-medium text-[#eaeaea]">
-              {SITE_INFO.fullName}
+              {displayName}
             </p>
             <p className="mb-4 font-mono text-[12px] text-[#888888] uppercase">{t.hero.role}</p>
             <p className="max-w-[380px] font-body text-[14px] leading-[1.6] text-[#cccccc]">
@@ -166,7 +168,7 @@ export function Footer() {
                 </a>
               </li>
               <li className="pt-2 text-[12px] text-[#888888]">
-                © {currentYear} {SITE_INFO.fullName}. {t.footer.rights}
+                © {currentYear} {displayName}. {t.footer.rights}
               </li>
             </ul>
           </div>

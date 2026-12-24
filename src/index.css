@@ -257,6 +257,75 @@
   user-select: none;
 }
 
+/* Periodic aesthetic orange lightning flash for Project Screenshots Showcase */
+@keyframes orange-lightning-a {
+  0%, 84%, 100% {
+    opacity: 0;
+  }
+  86% {
+    opacity: 0.72;
+  }
+  88% {
+    opacity: 0.14;
+  }
+  90% {
+    opacity: 0.9;
+  }
+  93% {
+    opacity: 0;
+  }
+}
+
+@keyframes orange-lightning-b {
+  0%, 42%, 100% {
+    opacity: 0;
+  }
+  44% {
+    opacity: 0.55;
+  }
+  46% {
+    opacity: 0.08;
+  }
+  48% {
+    opacity: 0.78;
+  }
+  51% {
+    opacity: 0;
+  }
+}
+
+@keyframes showcase-glow-pulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.06);
+  }
+}
+
+.showcase-lightning-a {
+  animation: orange-lightning-a 6.5s ease-in-out infinite;
+}
+
+.showcase-lightning-b {
+  animation: orange-lightning-b 8.2s ease-in-out infinite;
+}
+
+.showcase-glow-orb {
+  animation: showcase-glow-pulse 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase-lightning-a,
+  .showcase-lightning-b,
+  .showcase-glow-orb {
+    animation: none;
+    opacity: 0.15;
+  }
+}
+
 /* Marquee animation */
 @keyframes marquee-scroll {
   0% {

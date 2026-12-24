@@ -23,6 +23,7 @@ import { Seo } from '../components/Seo'
 import { WindowDots } from '../components/WindowDots'
 import { useLanguage } from '../context/LanguageContext'
 import { useProjects } from '../context/ProjectsContext'
+import { LOCALIZED_AUTHOR_NAME } from '../data/projectDetailTranslations'
 import {
   BENEFITS,
   FAQ_ITEMS,
@@ -565,7 +566,7 @@ export function HomePage() {
                   </div>
                   <div className="text-right font-mono text-[11px] text-[#888888] uppercase">
                     <p>{t.about.roleShort}</p>
-                    <p className="text-[#cccccc]">Nayeem Shikder</p>
+                    <p className="text-[#cccccc]">{LOCALIZED_AUTHOR_NAME[lang]}</p>
                   </div>
                 </div>
               </div>

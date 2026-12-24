@@ -1,12 +1,15 @@
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import { Badge } from '../components/Badge'
 import { Breadcrumb } from '../components/Breadcrumb'
 import { ButtonLink } from '../components/Button'
 import { ProjectCard } from '../components/ProjectCard'
+import { ProjectScreenshotsShowcase } from '../components/ProjectScreenshotsShowcase'
 import { Seo } from '../components/Seo'
 import { useLanguage } from '../context/LanguageContext'
 import { useProjects } from '../context/ProjectsContext'
+import { PROJECT_DETAIL_TRANSLATIONS } from '../data/projectDetailTranslations'
 import { SITE_INFO } from '../data/siteData'
 import { NotFoundPage } from './NotFoundPage'
 
@@ -16,6 +19,21 @@ export function ProjectDetailPage() {
   const pu = c.projectsUi
   const { slug } = useParams<{ slug: string }>()
   const project = slug ? getProjectBySlug(slug) : undefined
+
+  // Floating "Scroll Now" cursor badge state for main cover image
+  const coverBoxRef = useRef<HTMLDivElement | null>(null)
+  const scrollIdleTimerRef = useRef<number | null>(null)
+  const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 })
+  const [cursorInside, setCursorInside] = useState(false)
+  const [isScrollingCover, setIsScrollingCover] = useState(false)
+
+  useEffect(() => {
+    return () => {
+      if (scrollIdleTimerRef.current) {
+        window.clearTimeout(scrollIdleTimerRef.current)
+      }
+    }
+  }, [])
 
   const labels = {
     en: {
@@ -28,6 +46,7 @@ export function ProjectDetailPage() {
       placeholderPrefix: 'EDITABLE PLACEHOLDER:',
       placeholderSuffix: 'Replace this slot from /admin with your real project details when ready.',
       scrollHint: 'Scroll to view full page',
+      scrollNow: 'Scroll Now ↓',
     },
     bn: {
       liveWebsite: 'লাইভ ওয়েবসাইট',
@@ -39,6 +58,7 @@ export function ProjectDetailPage() {
       placeholderPrefix: 'এডিটেবল প্লেসহোল্ডার:',
       placeholderSuffix: 'প্রস্তুত হলে /admin ড্যাশবোর্ড থেকে আপনার আসল প্রজেক্টের তথ্য দিয়ে পরিবর্তন করুন।',
       scrollHint: 'পুরো পেজ দেখতে স্ক্রল করুন',
+      scrollNow: 'স্ক্রল করুন ↓',
     },
     es: {
       liveWebsite: 'SITIO EN VIVO',
@@ -50,6 +70,7 @@ export function ProjectDetailPage() {
       placeholderPrefix: 'PLANTILLA EDITABLE:',
       placeholderSuffix: 'Reemplaza este espacio desde /admin con los datos reales de tu proyecto.',
       scrollHint: 'Desplázate para ver la página completa',
+      scrollNow: 'Desliza Ahora ↓',
     },
     fr: {
       liveWebsite: 'SITE EN LIGNE',
@@ -61,6 +82,7 @@ export function ProjectDetailPage() {
       placeholderPrefix: 'MODÈLE MODIFIABLE :',
       placeholderSuffix: 'Remplacez cet emplacement depuis /admin par les détails de votre vrai projet.',
       scrollHint: 'Faites défiler pour voir toute la page',
+      scrollNow: 'Faites Défiler ↓',
     },
   }[lang]
 
@@ -68,7 +90,7 @@ export function ProjectDetailPage() {
     return (
       <section className="mx-auto flex min-h-[60vh] w-full max-w-[1360px] items-center justify-center px-5 pt-[124px] pb-20 md:px-10">
         <p className="font-mono text-[13px] tracking-[-0.02em] text-[#888888] uppercase">
-          Loading project...
+          {t.common.loading}...
         </p>
       </section>
     )
@@ -78,7 +100,53 @@ export function ProjectDetailPage() {
     return <NotFoundPage />
   }
 
+  const localizedDetail =
+    project.isPlaceholder && lang !== 'en'
+      ? PROJECT_DETAIL_TRANSLATIONS[lang]?.[project.slug]
+      : undefined
+
+  const view = {
+    title: localizedDetail?.title ?? project.title,
+    badgeLabel: localizedDetail?.badgeLabel ?? project.badgeLabel,
+    shortDescription: localizedDetail?.shortDescription ?? project.shortDescription,
+    metadata: localizedDetail?.metadata ?? project.metadata,
+    overview: localizedDetail?.overview ?? project.overview,
+    goals: localizedDetail?.goals ?? project.goals,
+    challenges: localizedDetail?.challenges ?? project.challenges,
+    contributions: localizedDetail?.contributions ?? project.contributions,
+    approach: localizedDetail?.approach ?? project.approach,
+    approachQuote: localizedDetail?.approachQuote ?? project.approachQuote,
+    keyFeatures: localizedDetail?.keyFeatures ?? project.keyFeatures,
+    outcome: localizedDetail?.outcome ?? project.outcome,
+    galleryImages: project.galleryImages.map((img, idx) => ({
+      ...img,
+      caption: localizedDetail?.galleryCaptions[idx] ?? img.caption,
+    })),
+  }
+
   const { prev, next, more } = getAdjacentProjects(project.slug)
+  const getAdjacentTitle = (item: { slug: string; title: string; isPlaceholder: boolean }) =>
+    item.isPlaceholder && lang !== 'en'
+      ? PROJECT_DETAIL_TRANSLATIONS[lang]?.[item.slug]?.title ??
+        c.projectCards[item.slug]?.title ??
+        item.title
+      : item.title
+
+  const handleCoverMouseMove = (e: MouseEvent<HTMLDivElement>) => {
+    const rect = coverBoxRef.current?.getBoundingClientRect()
+    if (!rect) return
+    setCursorPos({ x: e.clientX - rect.left, y: e.clientY - rect.top })
+  }
+
+  const handleCoverScroll = () => {
+    setIsScrollingCover(true)
+    if (scrollIdleTimerRef.current) {
+      window.clearTimeout(scrollIdleTimerRef.current)
+    }
+    scrollIdleTimerRef.current = window.setTimeout(() => {
+      setIsScrollingCover(false)
+    }, 850)
+  }
 
   const breadcrumbSchema = {
     '@type': 'BreadcrumbList',
@@ -88,7 +156,7 @@ export function ProjectDetailPage() {
       {
         '@type': 'ListItem',
         position: 3,
-        name: project.title,
+        name: view.title,
         item: `${SITE_INFO.portfolioUrl}/projects/${project.slug}`,
       },
     ],
@@ -96,8 +164,8 @@ export function ProjectDetailPage() {
 
   const workSchema = {
     '@type': 'CreativeWork',
-    name: project.title,
-    description: project.shortDescription,
+    name: view.title,
+    description: view.shortDescription,
     url: `${SITE_INFO.portfolioUrl}/projects/${project.slug}`,
     author: {
       '@type': 'Person',
@@ -106,18 +174,18 @@ export function ProjectDetailPage() {
   }
 
   const metadataRows = [
-    { label: labels.client, value: project.metadata.client },
-    { label: labels.role, value: project.metadata.role },
-    { label: labels.year, value: project.metadata.year },
-    { label: labels.stack, value: project.metadata.stack },
-    { label: labels.status, value: project.metadata.status },
+    { label: labels.client, value: view.metadata.client },
+    { label: labels.role, value: view.metadata.role },
+    { label: labels.year, value: view.metadata.year },
+    { label: labels.stack, value: view.metadata.stack },
+    { label: labels.status, value: view.metadata.status },
   ]
 
   return (
     <>
       <Seo
-        title={`${project.title} | ${SITE_INFO.fullName}`}
-        description={project.shortDescription}
+        title={`${view.title} | ${SITE_INFO.fullName}`}
+        description={view.shortDescription}
         path={`/projects/${project.slug}`}
         type="article"
         schema={[breadcrumbSchema, workSchema]}
@@ -129,16 +197,16 @@ export function ProjectDetailPage() {
           items={[
             { label: t.nav.home, to: '/' },
             { label: t.nav.projects, to: '/projects' },
-            { label: project.title },
+            { label: view.title },
           ]}
         />
 
         <div className="mb-10 flex flex-col justify-between gap-10 lg:mb-14 lg:flex-row lg:items-end">
           <div className="max-w-[700px] space-y-5">
-            <Badge>{project.badgeLabel}</Badge>
-            <h1 className="text-hero-h1">{project.title}</h1>
+            <Badge>{view.badgeLabel}</Badge>
+            <h1 className="text-hero-h1">{view.title}</h1>
             <p className="font-body text-[17px] leading-[1.6] tracking-[-0.02em] text-[#cccccc]">
-              {project.shortDescription}
+              {view.shortDescription}
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               {project.liveUrl && (
@@ -168,23 +236,65 @@ export function ProjectDetailPage() {
           </dl>
         </div>
 
-        {/* Large Scrollable Full-Page Cover Showcase */}
+        {/* Large Isolated-Scroll Full-Page Cover Showcase with floating "Scroll Now" cursor badge */}
         <div
           data-scroll-parallax="-22"
           className="mb-14 overflow-hidden rounded-[20px] border border-[#222222] bg-[#0e0e0e] md:mb-20"
         >
-          <div className="flex items-center justify-between border-b border-[#222222] px-5 py-2.5 font-mono text-[11px] text-[#888888] uppercase">
-            <span>// {project.title}</span>
-            <span className="text-[#ff5602]">{labels.scrollHint}</span>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#222222] px-5 py-2.5 font-mono text-[11px] text-[#888888] uppercase">
+            <span className="truncate">// {view.title}</span>
+            <div className="flex items-center gap-4">
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 font-bold text-[#eaeaea] transition-colors hover:text-[#ff5602]"
+                >
+                  {labels.liveWebsite}
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              )}
+              <span className="text-[#ff5602]">{labels.scrollHint}</span>
+            </div>
           </div>
-          <div className="max-h-[520px] w-full overflow-y-auto bg-[#050505] md:max-h-[680px]">
-            <img
-              src={project.coverImage}
-              alt={project.coverAlt}
-              width={1200}
-              height={700}
-              className="block h-auto w-full"
-            />
+
+          <div
+            ref={coverBoxRef}
+            onMouseEnter={() => setCursorInside(true)}
+            onMouseLeave={() => {
+              setCursorInside(false)
+              setIsScrollingCover(false)
+            }}
+            onMouseMove={handleCoverMouseMove}
+            className="relative"
+          >
+            {/* Floating Mouse-Follower "Scroll Now" Badge (hidden while actively scrolling) */}
+            {cursorInside && !isScrollingCover && (
+              <div
+                aria-hidden="true"
+                style={{
+                  transform: `translate3d(${cursorPos.x + 14}px, ${cursorPos.y - 36}px, 0)`,
+                }}
+                className="pointer-events-none absolute top-0 left-0 z-20 hidden rounded-full border border-[#ff5602]/70 bg-[#0e0e0e]/90 px-3.5 py-1.5 font-mono text-[11px] font-bold tracking-[0.02em] text-[#ff5602] uppercase shadow-[0_8px_24px_rgba(0,0,0,0.45)] backdrop-blur-md md:block"
+              >
+                {labels.scrollNow}
+              </div>
+            )}
+
+            <div
+              data-lenis-prevent
+              onScroll={handleCoverScroll}
+              className="max-h-[520px] w-full overflow-y-auto overscroll-contain bg-[#050505] md:max-h-[680px]"
+            >
+              <img
+                src={project.coverImage}
+                alt={project.coverAlt}
+                width={1200}
+                height={700}
+                className="block h-auto w-full"
+              />
+            </div>
           </div>
         </div>
 
@@ -200,14 +310,14 @@ export function ProjectDetailPage() {
           <section className="space-y-4">
             <h2 className="text-case-h3">{pu.overviewHeading}</h2>
             <p className="font-body text-[16px] leading-[1.75] tracking-[-0.01em] text-[#cccccc]">
-              {project.overview}
+              {view.overview}
             </p>
           </section>
 
           <section className="space-y-4">
             <h2 className="text-case-h3">{pu.goalsHeading}</h2>
             <ul className="spotlight-card no-spotlight-tilt space-y-3 rounded-[16px] border border-[#222222] bg-[#0e0e0e] p-6 font-body text-[15px] leading-[1.65] text-[#cccccc]">
-              {project.goals.map((goal) => (
+              {view.goals.map((goal) => (
                 <li key={goal} className="flex items-start gap-3">
                   <span className="font-mono text-[#ff5602]" aria-hidden="true">
                     —
@@ -221,7 +331,7 @@ export function ProjectDetailPage() {
           <section className="space-y-4">
             <h2 className="text-case-h3">{pu.challengesHeading}</h2>
             <ul className="space-y-3 font-body text-[16px] leading-[1.7] text-[#cccccc]">
-              {project.challenges.map((ch) => (
+              {view.challenges.map((ch) => (
                 <li key={ch} className="flex items-start gap-3">
                   <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff5602]" aria-hidden="true" />
                   <span>{ch}</span>
@@ -233,7 +343,7 @@ export function ProjectDetailPage() {
           <section className="space-y-4">
             <h2 className="text-case-h3">{pu.roleHeading}</h2>
             <ul className="space-y-3 font-body text-[16px] leading-[1.7] text-[#cccccc]">
-              {project.contributions.map((item) => (
+              {view.contributions.map((item) => (
                 <li key={item} className="flex items-start gap-3">
                   <span className="font-mono text-[#ff5602]" aria-hidden="true">
                     /
@@ -247,54 +357,31 @@ export function ProjectDetailPage() {
           <section className="space-y-6">
             <h2 className="text-case-h3">{pu.approachHeading}</h2>
             <p className="font-body text-[16px] leading-[1.75] text-[#cccccc]">
-              {project.approach}
+              {view.approach}
             </p>
-            {/* Exact Framer Blockquote Callout */}
             <blockquote className="relative pl-6 font-display text-[17px] leading-[1.7] text-[#ff5602]">
               <span
                 className="absolute top-0 bottom-0 left-0 w-[2px] rounded-[1px] bg-[#dddddd]"
                 aria-hidden="true"
               />
-              {project.approachQuote}
+              {view.approachQuote}
             </blockquote>
           </section>
 
-          {/* Gallery Screenshots — Side-by-Side Scrollable Full-Page Previews */}
-          {project.galleryImages.length > 0 && (
-            <section className="space-y-6">
-              <h2 className="text-case-h3">{pu.screenshotsHeading}</h2>
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                {project.galleryImages.map((img, idx) => (
-                  <figure
-                    key={`${img.url}-${idx}`}
-                    className="group overflow-hidden rounded-[20px] border border-[#222222] bg-[#0e0e0e] transition-colors hover:border-[#ff5602]/60"
-                  >
-                    <figcaption className="flex items-center justify-between gap-2 border-b border-[#222222] px-4 py-3 font-mono text-[11px] uppercase">
-                      <span className="truncate font-semibold text-[#eaeaea]">
-                        {img.caption || img.alt || `Page ${idx + 1}`}
-                      </span>
-                      <span className="shrink-0 text-[#ff5602]">{labels.scrollHint}</span>
-                    </figcaption>
-                    <div className="h-[360px] w-full overflow-y-auto bg-[#050505] md:h-[420px]">
-                      <img
-                        src={img.url}
-                        alt={img.alt}
-                        loading="lazy"
-                        width={1200}
-                        height={680}
-                        className="block h-auto w-full"
-                      />
-                    </div>
-                  </figure>
-                ))}
-              </div>
-            </section>
+          {/* Cinematic Project Screenshots Showcase + Side-by-Side Scrollable Grid */}
+          {view.galleryImages.length > 0 && (
+            <ProjectScreenshotsShowcase
+              heading={pu.screenshotsHeading}
+              screenshots={view.galleryImages}
+              lang={lang}
+              scrollHint={labels.scrollHint}
+            />
           )}
 
           <section className="space-y-4">
             <h2 className="text-case-h3">{pu.featuresHeading}</h2>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {project.keyFeatures.map((feature) => (
+              {view.keyFeatures.map((feature) => (
                 <div
                   key={feature}
                   className="spotlight-card rounded-[14px] border border-[#222222] bg-[#0e0e0e] px-5 py-4 font-mono text-[12px] text-[#eaeaea]"
@@ -309,7 +396,7 @@ export function ProjectDetailPage() {
           <section className="space-y-4">
             <h2 className="text-case-h3">{pu.outcomeHeading}</h2>
             <p className="font-body text-[16px] leading-[1.75] text-[#cccccc]">
-              {project.outcome}
+              {view.outcome}
             </p>
           </section>
 
@@ -325,7 +412,7 @@ export function ProjectDetailPage() {
                   {pu.prevProject}
                 </span>
                 <p className="font-display text-[17px] font-medium text-[#eaeaea] group-hover:text-[#ff5602]">
-                  {prev.title}
+                  {getAdjacentTitle(prev)}
                 </p>
               </Link>
             )}
@@ -339,14 +426,14 @@ export function ProjectDetailPage() {
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
                 <p className="font-display text-[17px] font-medium text-[#eaeaea] group-hover:text-[#ff5602]">
-                  {next.title}
+                  {getAdjacentTitle(next)}
                 </p>
               </Link>
             )}
           </div>
         </div>
 
-        {/* More Works (matching reference project detail bottom section) */}
+        {/* More Works */}
         <section className="mt-20 border-t border-[#222222] pt-16">
           <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <h2 className="text-section-h2">{pu.moreWorks}</h2>

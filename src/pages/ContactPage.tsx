@@ -5,6 +5,7 @@ import { Breadcrumb } from '../components/Breadcrumb'
 import { Button } from '../components/Button'
 import { Seo } from '../components/Seo'
 import { useLanguage } from '../context/LanguageContext'
+import { LOCALIZED_AUTHOR_NAME } from '../data/projectDetailTranslations'
 import { SITE_INFO } from '../data/siteData'
 
 interface FormState {
@@ -16,7 +17,7 @@ interface FormState {
 }
 
 export function ContactPage() {
-  const { t, c } = useLanguage()
+  const { lang, t, c } = useLanguage()
   const cp = c.contactPage
   const [form, setForm] = useState<FormState>({
     fullName: '',
@@ -105,7 +106,7 @@ export function ContactPage() {
                     {cp.nameLabel}
                   </p>
                   <p className="font-display text-[20px] font-medium text-[#eaeaea]">
-                    {SITE_INFO.fullName}
+                    {LOCALIZED_AUTHOR_NAME[lang]}
                   </p>
                 </div>
 
