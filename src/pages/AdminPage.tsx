@@ -590,7 +590,7 @@ export function AdminPage() {
         <Link
           to="/projects"
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className="flex w-full items-center justify-between rounded-[12px] border border-[#222222] px-4 py-2.5 font-mono text-[11px] text-[#cccccc] uppercase transition-colors hover:border-[#ff5602] hover:text-white"
         >
           View Live Site
@@ -877,7 +877,7 @@ export function AdminPage() {
                         <Link
                           to={`/projects/${project.slug}`}
                           target="_blank"
-                          rel="noreferrer"
+                          rel="noopener noreferrer"
                           title="View on live site"
                           className="inline-flex h-[38px] w-[38px] items-center justify-center rounded-full border border-[#222222] text-[#cccccc] transition-colors hover:border-[#ff5602] hover:text-white"
                         >

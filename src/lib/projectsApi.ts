@@ -53,6 +53,18 @@ export function slugifyProjectTitle(input: string): string {
     .replace(/^-|-$/g, '')
 }
 
+export function sanitizeUrl(raw: string | null | undefined): string {
+  const value = (raw ?? '').trim()
+  if (!value) return ''
+  if (value.startsWith('/')) return value
+  try {
+    const parsed = new URL(value)
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.href : ''
+  } catch {
+    return ''
+  }
+}
+
 function rowToProject(row: SupabaseProjectRow): ManagedProject {
   const category = VALID_CATEGORIES.has(row.category) ? row.category : 'Custom Development'
   return {
@@ -63,9 +75,13 @@ function rowToProject(row: SupabaseProjectRow): ManagedProject {
     badgeLabel: row.badge_label || category.toUpperCase(),
     isPlaceholder: Boolean(row.is_placeholder),
     shortDescription: row.short_description || '',
-    coverImage: row.cover_image || '',
+    coverImage: sanitizeUrl(row.cover_image),
     coverAlt: row.cover_alt || row.title,
-    galleryImages: Array.isArray(row.gallery_images) ? row.gallery_images : [],
+    galleryImages: Array.isArray(row.gallery_images)
+      ? row.gallery_images
+          .map((g) => ({ ...g, url: sanitizeUrl(g.url) }))
+          .filter((g) => g.url.length > 0)
+      : [],
     metadata: {
       client: row.metadata?.client ?? '',
       role: row.metadata?.role ?? '',
@@ -81,7 +97,7 @@ function rowToProject(row: SupabaseProjectRow): ManagedProject {
     approachQuote: row.approach_quote || '',
     keyFeatures: Array.isArray(row.key_features) ? row.key_features : [],
     outcome: row.outcome || '',
-    liveUrl: row.live_url?.trim() || undefined,
+    liveUrl: sanitizeUrl(row.live_url) || undefined,
     sortOrder: row.sort_order ?? 0,
     updatedAt: row.updated_at,
   }
@@ -95,9 +111,15 @@ function projectToRowPayload(project: ManagedProject, sortOrder: number) {
     badge_label: project.badgeLabel.trim() || project.category.toUpperCase(),
     is_placeholder: Boolean(project.isPlaceholder),
     short_description: project.shortDescription.trim(),
-    cover_image: project.coverImage.trim(),
+    cover_image: sanitizeUrl(project.coverImage),
     cover_alt: project.coverAlt.trim() || project.title.trim(),
-    gallery_images: project.galleryImages.filter((g) => g.url.trim().length > 0),
+    gallery_images: project.galleryImages
+      .map((g) => ({
+        url: sanitizeUrl(g.url),
+        alt: (g.alt ?? '').trim(),
+        caption: (g.caption ?? '').trim(),
+      }))
+      .filter((g) => g.url.length > 0),
     metadata: {
       client: project.metadata.client.trim(),
       role: project.metadata.role.trim(),
@@ -113,7 +135,7 @@ function projectToRowPayload(project: ManagedProject, sortOrder: number) {
     approach_quote: project.approachQuote.trim(),
     key_features: project.keyFeatures.map((s) => s.trim()).filter(Boolean),
     outcome: project.outcome.trim(),
-    live_url: project.liveUrl?.trim() || null,
+    live_url: sanitizeUrl(project.liveUrl) || null,
     sort_order: sortOrder,
   }
 }

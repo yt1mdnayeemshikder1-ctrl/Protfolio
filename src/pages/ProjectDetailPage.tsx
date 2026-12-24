@@ -248,7 +248,7 @@ export function ProjectDetailPage() {
                 <a
                   href={project.liveUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 font-bold text-[#eaeaea] transition-colors hover:text-[#ff5602]"
                 >
                   {labels.liveWebsite}
