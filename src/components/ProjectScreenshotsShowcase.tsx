@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type WheelEvent } from 'react'
 import { ChevronLeft, ChevronRight, Play, Sparkles, X } from 'lucide-react'
 import { getLenisInstance } from '../lib/lenis'
 import type { SupportedLang } from '../data/translations'
@@ -117,7 +117,20 @@ export function ProjectScreenshotsShowcase({
     setOpen(true)
   }, [clearTimers])
 
-  // Auto-open once when user scrolls into Project Screenshots section
+  const handleWheelChain = (e: WheelEvent<HTMLDivElement>) => {
+    const el = e.currentTarget
+    const maxScroll = el.scrollHeight - el.clientHeight
+    if (maxScroll <= 2) return
+    const scrollingDown = e.deltaY > 0
+    const atBottom = el.scrollTop >= maxScroll - 2
+    const atTop = el.scrollTop <= 2
+    // Stop Lenis only while the inner image can still scroll in this direction
+    if ((scrollingDown && !atBottom) || (!scrollingDown && !atTop)) {
+      e.stopPropagation()
+    }
+  }
+
+  // Auto-open immediately when user scrolls into Project Screenshots section
   useEffect(() => {
     const el = sectionRef.current
     if (!el || screenshots.length === 0) return
@@ -129,7 +142,7 @@ export function ProjectScreenshotsShowcase({
           openShowcase()
         }
       },
-      { threshold: 0.35 }
+      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
     )
     observer.observe(el)
     return () => observer.disconnect()
@@ -223,8 +236,8 @@ export function ProjectScreenshotsShowcase({
               <span className="shrink-0 text-[#ff5602]">{scrollHint}</span>
             </figcaption>
             <div
-              data-lenis-prevent
-              className="h-[360px] w-full overflow-y-auto overscroll-contain bg-[#050505] md:h-[420px]"
+              onWheel={handleWheelChain}
+              className="h-[360px] w-full overflow-y-auto overscroll-auto bg-[#050505] md:h-[420px]"
             >
               <img
                 src={img.url}
@@ -245,7 +258,7 @@ export function ProjectScreenshotsShowcase({
           role="dialog"
           aria-modal="true"
           aria-label={heading}
-          className="fixed inset-0 z-[120] flex flex-col items-center justify-center overflow-hidden bg-[#050505]/96 px-4 py-6 backdrop-blur-md"
+          className="fixed inset-0 z-[120] flex flex-col items-center justify-center overflow-hidden bg-[#050505]/97 px-4 py-6"
         >
           {/* Ambient Orange Glow */}
           <div
@@ -325,14 +338,24 @@ export function ProjectScreenshotsShowcase({
               </button>
             </div>
           ) : (
-            <div className="relative z-30 flex h-[64vh] w-full max-w-[1100px] items-center justify-center">
+            <div className="relative z-30 flex h-[64vh] w-full max-w-[1100px] items-center justify-center sm:h-[68vh]">
               {screenshots.map((img, idx) => {
                 const diff = idx - activeIndex
                 const isActive = diff === 0
+                const stepPx =
+                  typeof window !== 'undefined' && window.innerWidth < 640
+                    ? 62
+                    : typeof window !== 'undefined' && window.innerWidth < 1024
+                      ? 125
+                      : 205
                 const offsetX =
-                  diff === 0 ? 0 : diff < 0 ? -Math.min(Math.abs(diff), 2) * 210 : Math.min(diff, 2) * 210
-                const scale = isActive ? 1 : Math.max(0.72, 0.86 - Math.abs(diff) * 0.06)
-                const rotateY = diff === 0 ? 0 : diff < 0 ? 18 : -18
+                  diff === 0
+                    ? 0
+                    : diff < 0
+                      ? -Math.min(Math.abs(diff), 2) * stepPx
+                      : Math.min(diff, 2) * stepPx
+                const scale = isActive ? 1 : Math.max(0.76, 0.88 - Math.abs(diff) * 0.06)
+                const rotateY = diff === 0 ? 0 : diff < 0 ? 14 : -14
                 const zIndex = isActive ? 30 : 20 - Math.abs(diff)
 
                 return (
@@ -345,15 +368,14 @@ export function ProjectScreenshotsShowcase({
                       }
                     }}
                     style={{
-                      transform: `perspective(1200px) translate3d(${offsetX}px, ${isActive ? 0 : 12}px, 0) scale(${scale}) rotateY(${rotateY}deg)`,
+                      transform: `perspective(1100px) translate3d(${offsetX}px, ${isActive ? 0 : 10}px, 0) scale(${scale}) rotateY(${rotateY}deg)`,
                       zIndex,
-                      opacity: isActive ? 1 : Math.max(0.28, 0.55 - Math.abs(diff) * 0.14),
-                      filter: isActive ? 'none' : 'blur(4px)',
+                      opacity: isActive ? 1 : Math.max(0.26, 0.54 - Math.abs(diff) * 0.14),
                     }}
-                    className={`absolute flex h-full w-full max-w-[780px] flex-col overflow-hidden rounded-[22px] border bg-[#0e0e0e] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    className={`absolute flex h-full w-full max-w-[780px] flex-col overflow-hidden rounded-[22px] border bg-[#0e0e0e] transition-[transform,opacity,border-color] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[transform,opacity] ${
                       isActive
-                        ? 'border-[#ff5602]/80 shadow-[0_24px_90px_rgba(255,86,2,0.22)]'
-                        : 'cursor-pointer border-white/15'
+                        ? 'border-[#ff5602]/80 shadow-[0_20px_70px_rgba(255,86,2,0.22)]'
+                        : 'cursor-pointer border-white/15 md:blur-[2px]'
                     }`}
                   >
                     <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#222222] bg-[#0e0e0e] px-5 py-3 font-mono text-[11px] uppercase">

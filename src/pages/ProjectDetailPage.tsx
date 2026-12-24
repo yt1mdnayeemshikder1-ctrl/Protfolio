@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type MouseEvent } from 'react'
+import { useEffect, useRef, useState, type MouseEvent, type WheelEvent } from 'react'
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import { Badge } from '../components/Badge'
@@ -136,6 +136,19 @@ export function ProjectDetailPage() {
     const rect = coverBoxRef.current?.getBoundingClientRect()
     if (!rect) return
     setCursorPos({ x: e.clientX - rect.left, y: e.clientY - rect.top })
+  }
+
+  const handleCoverWheel = (e: WheelEvent<HTMLDivElement>) => {
+    const el = e.currentTarget
+    const maxScroll = el.scrollHeight - el.clientHeight
+    if (maxScroll <= 2) return
+    const scrollingDown = e.deltaY > 0
+    const atBottom = el.scrollTop >= maxScroll - 2
+    const atTop = el.scrollTop <= 2
+    // Keep scroll inside cover image only while it can still scroll in that direction
+    if ((scrollingDown && !atBottom) || (!scrollingDown && !atTop)) {
+      e.stopPropagation()
+    }
   }
 
   const handleCoverScroll = () => {
@@ -283,9 +296,9 @@ export function ProjectDetailPage() {
             )}
 
             <div
-              data-lenis-prevent
+              onWheel={handleCoverWheel}
               onScroll={handleCoverScroll}
-              className="max-h-[520px] w-full overflow-y-auto overscroll-contain bg-[#050505] md:max-h-[680px]"
+              className="max-h-[520px] w-full overflow-y-auto overscroll-auto bg-[#050505] md:max-h-[680px]"
             >
               <img
                 src={project.coverImage}
