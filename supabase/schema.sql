@@ -137,3 +137,100 @@ create policy "Authenticated delete project images"
   for delete
   to authenticated
   using (bucket_id = 'project-images');
+
+-- =====================================================================
+-- 4. Contact Inquiries Inbox + Admin Auto-Reply & Contact Settings
+-- =====================================================================
+
+create table if not exists public.inquiries (
+  id uuid primary key default gen_random_uuid(),
+  full_name text not null,
+  email text not null,
+  subject text not null,
+  project_type text not null default '',
+  details text not null,
+  status text not null default 'new' check (status in ('new', 'read', 'replied')),
+  created_at timestamptz not null default now()
+);
+
+create index if not exists inquiries_created_at_idx
+  on public.inquiries (created_at desc);
+
+grant insert on table public.inquiries to anon, authenticated;
+grant select, update, delete on table public.inquiries to authenticated;
+
+alter table public.inquiries enable row level security;
+
+-- Anyone visiting the portfolio can submit an inquiry
+drop policy if exists "Public submit inquiry" on public.inquiries;
+create policy "Public submit inquiry"
+  on public.inquiries
+  for insert
+  to anon, authenticated
+  with check (
+    length(trim(full_name)) > 0
+    and length(trim(email)) > 3
+    and length(trim(details)) >= 10
+  );
+
+-- Only authenticated admin can read, update status, or delete inquiries
+drop policy if exists "Authenticated read inquiries" on public.inquiries;
+create policy "Authenticated read inquiries"
+  on public.inquiries
+  for select
+  to authenticated
+  using (true);
+
+drop policy if exists "Authenticated update inquiries" on public.inquiries;
+create policy "Authenticated update inquiries"
+  on public.inquiries
+  for update
+  to authenticated
+  using (true)
+  with check (true);
+
+drop policy if exists "Authenticated delete inquiries" on public.inquiries;
+create policy "Authenticated delete inquiries"
+  on public.inquiries
+  for delete
+  to authenticated
+  using (true);
+
+-- Single-row site settings for contact Email, WhatsApp, and Auto-Reply message
+create table if not exists public.site_settings (
+  id integer primary key check (id = 1),
+  contact_email text not null default 'mdnayeemshikder1419@gmail.com',
+  contact_whatsapp text not null default '8801630380805',
+  auto_reply_message text not null default 'Thank you for reaching out! I have received your project inquiry and will review it shortly. I typically reply via Email or WhatsApp within 24 hours.',
+  updated_at timestamptz not null default now()
+);
+
+grant select on table public.site_settings to anon, authenticated;
+grant insert, update on table public.site_settings to authenticated;
+
+alter table public.site_settings enable row level security;
+
+drop policy if exists "Public read site settings" on public.site_settings;
+create policy "Public read site settings"
+  on public.site_settings
+  for select
+  using (true);
+
+drop policy if exists "Authenticated upsert site settings" on public.site_settings;
+create policy "Authenticated upsert site settings"
+  on public.site_settings
+  for insert
+  to authenticated
+  with check (id = 1);
+
+drop policy if exists "Authenticated update site settings" on public.site_settings;
+create policy "Authenticated update site settings"
+  on public.site_settings
+  for update
+  to authenticated
+  using (id = 1)
+  with check (id = 1);
+
+insert into public.site_settings (id)
+values (1)
+on conflict (id) do nothing;

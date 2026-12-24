@@ -13,6 +13,7 @@ import {
   Lock,
   LogOut,
   Menu,
+  MessageSquare,
   Pencil,
   Plus,
   RefreshCw,
@@ -24,6 +25,7 @@ import {
   X,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { InboxPanel } from '../components/admin/InboxPanel'
 import { ProjectEditorForm } from '../components/admin/ProjectEditorForm'
 import { ThemeToggle } from '../components/ThemeToggle'
 import { useProjects } from '../context/ProjectsContext'
@@ -40,7 +42,7 @@ import {
 } from '../lib/projectsApi'
 import { getSupabaseHostLabel, isSupabaseConfigured, supabase } from '../lib/supabase'
 
-type AdminTab = 'projects' | 'editor' | 'settings'
+type AdminTab = 'projects' | 'editor' | 'inbox' | 'settings'
 
 interface ToastState {
   type: 'success' | 'error'
@@ -566,6 +568,22 @@ export function AdminPage() {
           <button
             type="button"
             onClick={() => {
+              setActiveTab('inbox')
+              setSidebarOpen(false)
+            }}
+            className={`flex w-full cursor-pointer items-center gap-3 rounded-[12px] px-4 py-3 font-mono text-[12px] uppercase transition-colors ${
+              activeTab === 'inbox'
+                ? 'bg-[#ff5602] font-bold text-white'
+                : 'text-[#cccccc] hover:bg-[#1a1a1a] hover:text-white'
+            }`}
+          >
+            <MessageSquare className="h-4 w-4" />
+            Inbox &amp; Auto-Reply
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
               setActiveTab('settings')
               setSidebarOpen(false)
             }}
@@ -929,6 +947,9 @@ export function AdminPage() {
               onToast={showToast}
             />
           )}
+
+          {/* TAB: INBOX & AUTO-REPLY */}
+          {activeTab === 'inbox' && <InboxPanel onToast={showToast} />}
 
           {/* TAB: SETTINGS & BACKUP */}
           {activeTab === 'settings' && (

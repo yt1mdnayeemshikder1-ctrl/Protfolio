@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { ArrowUpRight, Globe, Mail, MessageCircle, Send } from 'lucide-react'
 import { Badge } from '../components/Badge'
 import { Breadcrumb } from '../components/Breadcrumb'
@@ -7,6 +7,13 @@ import { Seo } from '../components/Seo'
 import { useLanguage } from '../context/LanguageContext'
 import { LOCALIZED_AUTHOR_NAME } from '../data/projectDetailTranslations'
 import { SITE_INFO } from '../data/siteData'
+import {
+  buildWhatsappUrl,
+  DEFAULT_SITE_SETTINGS,
+  fetchSiteSettings,
+  submitInquiry,
+  type SiteSettings,
+} from '../lib/inquiriesApi'
 
 interface FormState {
   fullName: string
@@ -28,6 +35,19 @@ export function ContactPage() {
   })
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({})
   const [submittedNotice, setSubmittedNotice] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [savedToInbox, setSavedToInbox] = useState(false)
+  const [settings, setSettings] = useState<SiteSettings>(DEFAULT_SITE_SETTINGS)
+
+  useEffect(() => {
+    let active = true
+    fetchSiteSettings().then((loaded) => {
+      if (active) setSettings(loaded)
+    })
+    return () => {
+      active = false
+    }
+  }, [])
 
   const validate = () => {
     const next: Partial<Record<keyof FormState, string>> = {}
@@ -45,22 +65,26 @@ export function ContactPage() {
     return Object.keys(next).length === 0
   }
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
     if (!validate()) {
       setSubmittedNotice(false)
       return
     }
+    setSubmitting(true)
+    const result = await submitInquiry(form)
+    setSubmitting(false)
+    setSavedToInbox(result.savedToDb)
     setSubmittedNotice(true)
   }
 
-  const mailtoDraft = `mailto:${SITE_INFO.email}?subject=${encodeURIComponent(
+  const mailtoDraft = `mailto:${settings.contactEmail}?subject=${encodeURIComponent(
     form.subject || `Project Inquiry: ${form.projectType}`
   )}&body=${encodeURIComponent(
     `Name: ${form.fullName}\nEmail: ${form.email}\nProject Type: ${form.projectType}\n\nProject Details:\n${form.details}`
   )}`
 
-  const whatsappDraft = `${SITE_INFO.whatsappUrl}?text=${encodeURIComponent(
+  const whatsappDraft = `${buildWhatsappUrl(settings.contactWhatsapp)}?text=${encodeURIComponent(
     `Hi ${SITE_INFO.fullName},\nName: ${form.fullName}\nProject Type: ${form.projectType}\nSubject: ${form.subject}\n\nDetails: ${form.details}`
   )}`
 
@@ -298,9 +322,9 @@ export function ContactPage() {
                 )}
               </div>
 
-              <Button type="submit" variant="primary" fullWidth>
+              <Button type="submit" variant="primary" fullWidth disabled={submitting}>
                 <Send className="h-4 w-4" aria-hidden="true" />
-                {t.common.sendInquiry}
+                {submitting ? 'Sending...' : t.common.sendInquiry}
               </Button>
             </form>
 
@@ -310,10 +334,10 @@ export function ContactPage() {
                 className="mt-6 space-y-4 rounded-[16px] border border-[#ff5602] bg-[#ff5602]/10 p-5"
               >
                 <p className="font-mono text-[12px] font-bold text-[#ff5602] uppercase">
-                  {cp.validatedTag}
+                  {savedToInbox ? '[ INQUIRY RECEIVED — AUTO-REPLY ]' : cp.validatedTag}
                 </p>
                 <p className="font-body text-[14px] leading-[1.6] text-[#eaeaea]">
-                  {cp.validatedBody}
+                  {savedToInbox ? settings.autoReplyMessage : cp.validatedBody}
                 </p>
                 <div className="flex flex-col gap-3 sm:flex-row">
                   <a
