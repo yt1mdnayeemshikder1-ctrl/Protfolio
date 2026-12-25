@@ -466,12 +466,17 @@ html.theme-light body {
   color: #121212;
 }
 
-html.theme-light .bg-\[\#050505\] {
+html.theme-light .bg-\[\#050505\],
+html.theme-light .bg-\[\#050505\]\/70 {
   background-color: #f6f4f0;
 }
 
 html.theme-light .bg-\[\#050505\]\/95 {
   background-color: rgba(246, 244, 240, 0.94);
+}
+
+html.theme-light .bg-\[\#050505\]\/97 {
+  background-color: rgba(20, 16, 13, 0.95);
 }
 
 html.theme-light .bg-\[\#0e0e0e\],
@@ -484,10 +489,29 @@ html.theme-light .bg-\[\#141110\]\/70 {
   background-color: rgba(255, 255, 255, 0.88);
 }
 
+html.theme-light .bg-\[\#222222\] {
+  background-color: #e6e0d8;
+}
+
+html.theme-light .hover\:bg-\[\#1a1a1a\]:hover {
+  background-color: #ede7df;
+}
+
+html.theme-light .hover\:text-white:hover {
+  color: #141414;
+}
+
+html.theme-light .hover\:bg-\[\#ff5602\].hover\:text-white:hover,
+html.theme-light .hover\:bg-emerald-600.hover\:text-white:hover,
+html.theme-light .hover\:bg-red-600.hover\:text-white:hover {
+  color: #ffffff;
+}
+
 html.theme-light .border-\[\#222222\] {
   border-color: #ddd7cf;
 }
 
+html.theme-light .border-white\/15,
 html.theme-light .border-white\/20 {
   border-color: #d6cfc6;
 }
@@ -506,6 +530,43 @@ html.theme-light .text-\[\#cccccc\] {
 
 html.theme-light .text-\[\#888888\] {
   color: #6c665f;
+}
+
+html.theme-light .text-\[\#666666\] {
+  color: #777068;
+}
+
+/* Crisp Day Mode status/alert badge contrast */
+html.theme-light .text-emerald-200,
+html.theme-light .text-emerald-300,
+html.theme-light .text-emerald-400 {
+  color: #047857;
+}
+
+html.theme-light .text-amber-300 {
+  color: #b45309;
+}
+
+html.theme-light .text-red-200,
+html.theme-light .text-red-300 {
+  color: #b91c1c;
+}
+
+html.theme-light .bg-\[\#0e1f16\] {
+  background-color: #ecfdf5;
+}
+
+html.theme-light .bg-\[\#261010\] {
+  background-color: #fef2f2;
+}
+
+/* Keep fullscreen showcase modal crisp dark text-on-dark in Day Mode too */
+html.theme-light [role="dialog"] .bg-\[\#0e0e0e\] {
+  background-color: #ffffff;
+}
+
+html.theme-light [role="dialog"] .text-\[\#eaeaea\] {
+  color: #141414;
 }
 
 html.theme-light .bg-page-grid {
