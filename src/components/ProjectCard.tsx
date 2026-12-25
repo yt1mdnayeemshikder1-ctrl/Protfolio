@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext'
 import type { ProjectItem } from '../data/projects'
+import { useTranslatedStrings } from '../lib/autoTranslate'
 import { WindowDots } from './WindowDots'
 
 interface ProjectCardProps {
@@ -10,11 +11,19 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project }: ProjectCardProps) {
-  const { t, c } = useLanguage()
+  const { lang, t, c } = useLanguage()
   const localized = project.isPlaceholder ? c.projectCards[project.slug] : undefined
-  const displayTitle = localized?.title ?? project.title
-  const displayDesc = localized?.description ?? project.shortDescription
-  const displayBadge = localized?.badge ?? project.badgeLabel
+  const autoTranslated = useTranslatedStrings(
+    [project.title, project.shortDescription, project.badgeLabel, project.metadata.stack],
+    lang,
+    !project.isPlaceholder
+  )
+  const displayTitle = localized?.title ?? autoTranslated[0] ?? project.title
+  const displayDesc = localized?.description ?? autoTranslated[1] ?? project.shortDescription
+  const displayBadge = localized?.badge ?? autoTranslated[2] ?? project.badgeLabel
+  const displayStack = project.isPlaceholder
+    ? project.metadata.stack
+    : autoTranslated[3] ?? project.metadata.stack
   const cardRef = useRef<HTMLAnchorElement | null>(null)
   const glareRef = useRef<HTMLDivElement | null>(null)
   const imgWrapRef = useRef<HTMLDivElement | null>(null)
@@ -118,7 +127,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
             {displayDesc}
           </p>
           <p className="pt-1 font-mono text-[11px] tracking-[-0.01em] text-[#888888] uppercase">
-            {project.metadata.stack}
+            {displayStack}
           </p>
         </div>
 

@@ -11,6 +11,7 @@ import { useLanguage } from '../context/LanguageContext'
 import { useProjects } from '../context/ProjectsContext'
 import { PROJECT_DETAIL_TRANSLATIONS } from '../data/projectDetailTranslations'
 import { SITE_INFO } from '../data/siteData'
+import { useTranslatedStrings } from '../lib/autoTranslate'
 import { NotFoundPage } from './NotFoundPage'
 
 export function ProjectDetailPage() {
@@ -86,6 +87,40 @@ export function ProjectDetailPage() {
     },
   }[lang]
 
+  // Auto-translate dynamic admin-created (non-placeholder) projects from BN/EN into the selected language
+  const shouldAutoTranslate = Boolean(project && !project.isPlaceholder)
+  const rawList = project
+    ? [
+        project.title,
+        project.badgeLabel,
+        project.shortDescription,
+        project.metadata.client,
+        project.metadata.role,
+        project.metadata.year,
+        project.metadata.stack,
+        project.metadata.status,
+        project.overview,
+        project.approach,
+        project.approachQuote,
+        project.outcome,
+        ...project.goals,
+        ...project.challenges,
+        ...project.contributions,
+        ...project.keyFeatures,
+        ...project.galleryImages.map((g) => g.caption),
+      ]
+    : []
+  const translatedList = useTranslatedStrings(rawList, lang, shouldAutoTranslate)
+
+  const { prev, next, more } = project
+    ? getAdjacentProjects(project.slug)
+    : { prev: undefined, next: undefined, more: [] }
+  const adjTitles = useTranslatedStrings(
+    [prev?.title ?? '', next?.title ?? ''],
+    lang,
+    Boolean(project && ((prev && !prev.isPlaceholder) || (next && !next.isPlaceholder)))
+  )
+
   if (!project && loading) {
     return (
       <section className="mx-auto flex min-h-[60vh] w-full max-w-[1360px] items-center justify-center px-5 pt-[124px] pb-20 md:px-10">
@@ -105,7 +140,7 @@ export function ProjectDetailPage() {
       ? PROJECT_DETAIL_TRANSLATIONS[lang]?.[project.slug]
       : undefined
 
-  const view = {
+  let view = {
     title: localizedDetail?.title ?? project.title,
     badgeLabel: localizedDetail?.badgeLabel ?? project.badgeLabel,
     shortDescription: localizedDetail?.shortDescription ?? project.shortDescription,
@@ -124,13 +159,55 @@ export function ProjectDetailPage() {
     })),
   }
 
-  const { prev, next, more } = getAdjacentProjects(project.slug)
-  const getAdjacentTitle = (item: { slug: string; title: string; isPlaceholder: boolean }) =>
-    item.isPlaceholder && lang !== 'en'
-      ? PROJECT_DETAIL_TRANSLATIONS[lang]?.[item.slug]?.title ??
+  if (shouldAutoTranslate && translatedList.length === rawList.length) {
+    const goalsStart = 12
+    const challengesStart = goalsStart + project.goals.length
+    const contributionsStart = challengesStart + project.challenges.length
+    const featuresStart = contributionsStart + project.contributions.length
+    const captionsStart = featuresStart + project.keyFeatures.length
+
+    view = {
+      title: translatedList[0] ?? project.title,
+      badgeLabel: translatedList[1] ?? project.badgeLabel,
+      shortDescription: translatedList[2] ?? project.shortDescription,
+      metadata: {
+        client: translatedList[3] ?? project.metadata.client,
+        role: translatedList[4] ?? project.metadata.role,
+        year: translatedList[5] ?? project.metadata.year,
+        stack: translatedList[6] ?? project.metadata.stack,
+        status: translatedList[7] ?? project.metadata.status,
+      },
+      overview: translatedList[8] ?? project.overview,
+      approach: translatedList[9] ?? project.approach,
+      approachQuote: translatedList[10] ?? project.approachQuote,
+      outcome: translatedList[11] ?? project.outcome,
+      goals: translatedList.slice(goalsStart, challengesStart),
+      challenges: translatedList.slice(challengesStart, contributionsStart),
+      contributions: translatedList.slice(contributionsStart, featuresStart),
+      keyFeatures: translatedList.slice(featuresStart, captionsStart),
+      galleryImages: project.galleryImages.map((img, idx) => ({
+        ...img,
+        caption: translatedList[captionsStart + idx] ?? img.caption,
+      })),
+    }
+  }
+
+  const getAdjacentTitle = (
+    item: { slug: string; title: string; isPlaceholder: boolean },
+    index: 0 | 1
+  ) => {
+    if (item.isPlaceholder && lang !== 'en') {
+      return (
+        PROJECT_DETAIL_TRANSLATIONS[lang]?.[item.slug]?.title ??
         c.projectCards[item.slug]?.title ??
         item.title
-      : item.title
+      )
+    }
+    if (!item.isPlaceholder && adjTitles[index]) {
+      return adjTitles[index]
+    }
+    return item.title
+  }
 
   const handleCoverMouseMove = (e: MouseEvent<HTMLDivElement>) => {
     const rect = coverBoxRef.current?.getBoundingClientRect()
@@ -425,7 +502,7 @@ export function ProjectDetailPage() {
                   {pu.prevProject}
                 </span>
                 <p className="font-display text-[17px] font-medium text-[#eaeaea] group-hover:text-[#ff5602]">
-                  {getAdjacentTitle(prev)}
+                  {getAdjacentTitle(prev, 0)}
                 </p>
               </Link>
             )}
@@ -439,7 +516,7 @@ export function ProjectDetailPage() {
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
                 <p className="font-display text-[17px] font-medium text-[#eaeaea] group-hover:text-[#ff5602]">
-                  {getAdjacentTitle(next)}
+                  {getAdjacentTitle(next, 1)}
                 </p>
               </Link>
             )}
