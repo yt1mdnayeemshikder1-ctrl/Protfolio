@@ -9,6 +9,7 @@ import {
   Trash2,
   Upload,
 } from 'lucide-react'
+import { ADMIN_TEXT, type AdminLang } from '../../data/adminTranslations'
 import type { ProjectCategory } from '../../data/projects'
 import { slugifyProjectTitle, type ManagedProject } from '../../lib/projectsApi'
 import { isSupabaseConfigured, uploadProjectImage } from '../../lib/supabase'
@@ -29,6 +30,7 @@ interface ProjectEditorFormProps {
   onSave: (project: ManagedProject, existingId?: string) => Promise<void>
   onCancel: () => void
   onToast: (type: 'success' | 'error', message: string) => void
+  adminLang?: AdminLang
 }
 
 function linesToArray(text: string): string[] {
@@ -48,7 +50,10 @@ export function ProjectEditorForm({
   onSave,
   onCancel,
   onToast,
+  adminLang = 'en',
 }: ProjectEditorFormProps) {
+  const tx = ADMIN_TEXT[adminLang]
+  const ed = tx.editor
   const isEditing = Boolean(initialProject?.id)
 
   const [title, setTitle] = useState(initialProject?.title ?? '')
@@ -239,14 +244,14 @@ export function ProjectEditorForm({
             className="inline-flex h-[40px] cursor-pointer items-center gap-2 rounded-full border border-[#222222] bg-[#0e0e0e] px-4 font-mono text-[11px] text-[#cccccc] uppercase transition-colors hover:border-[#ff5602] hover:text-white"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            Back
+            {ed.back}
           </button>
           <div>
             <h1 className="font-display text-[28px] font-bold leading-none text-[#eaeaea] md:text-[34px]">
-              {isEditing ? 'Edit Project' : 'Add New Project'}
+              {isEditing ? ed.editTitle : ed.addTitle}
             </h1>
             <p className="mt-1 font-mono text-[11px] text-[#888888]">
-              URL preview: /projects/{slug || 'your-project-slug'}
+              {ed.urlPreview}: /projects/{slug || 'your-project-slug'}
             </p>
           </div>
         </div>
@@ -256,10 +261,10 @@ export function ProjectEditorForm({
             <a
               href={`/projects/${slug}`}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="inline-flex h-[42px] items-center gap-2 rounded-full border border-[#222222] bg-[#0e0e0e] px-5 font-mono text-[11px] font-medium text-[#eaeaea] uppercase transition-colors hover:border-[#ff5602]"
             >
-              Preview
+              {ed.preview}
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           )}
@@ -273,7 +278,7 @@ export function ProjectEditorForm({
             ) : (
               <Save className="h-4 w-4" aria-hidden="true" />
             )}
-            {saving ? 'Saving...' : isEditing ? 'Update Project' : 'Publish Project'}
+            {saving ? ed.saving : isEditing ? ed.updateBtn : ed.publishBtn}
           </button>
         </div>
       </div>
@@ -285,13 +290,13 @@ export function ProjectEditorForm({
           {/* Basic Details */}
           <div className={sectionCardClass}>
             <h2 className="font-display text-[22px] font-semibold text-[#eaeaea]">
-              Project Details
+              {ed.detailsHeading}
             </h2>
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div className="md:col-span-2">
                 <label htmlFor="proj-title" className={labelClass}>
-                  Project Title *
+                  {ed.titleLabel}
                 </label>
                 <input
                   id="proj-title"
@@ -306,7 +311,7 @@ export function ProjectEditorForm({
 
               <div>
                 <label htmlFor="proj-slug" className={labelClass}>
-                  URL Slug *
+                  {ed.slugLabel}
                 </label>
                 <input
                   id="proj-slug"
@@ -324,7 +329,7 @@ export function ProjectEditorForm({
 
               <div>
                 <label htmlFor="proj-live-url" className={labelClass}>
-                  Live Website URL (opens in new tab)
+                  {ed.liveUrlLabel}
                 </label>
                 <input
                   id="proj-live-url"
@@ -339,7 +344,7 @@ export function ProjectEditorForm({
 
               <div className="md:col-span-2">
                 <label htmlFor="proj-short-desc" className={labelClass}>
-                  Short Description (shown on project cards)
+                  {ed.shortDescLabel}
                 </label>
                 <textarea
                   id="proj-short-desc"
@@ -353,7 +358,7 @@ export function ProjectEditorForm({
 
               <div className="md:col-span-2">
                 <label htmlFor="proj-overview" className={labelClass}>
-                  Project Overview (shown on case-study page)
+                  {ed.overviewLabel}
                 </label>
                 <textarea
                   id="proj-overview"
@@ -371,17 +376,17 @@ export function ProjectEditorForm({
           <div className={sectionCardClass}>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-display text-[22px] font-semibold text-[#eaeaea]">
-                Case Study Sections
+                {ed.caseStudyHeading}
               </h2>
               <span className="font-mono text-[11px] text-[#888888]">
-                List fields: 1 item per line
+                {ed.onePerLine}
               </span>
             </div>
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div>
                 <label htmlFor="proj-goals" className={labelClass}>
-                  Project Goals
+                  {ed.goalsLabel}
                 </label>
                 <textarea
                   id="proj-goals"
@@ -395,7 +400,7 @@ export function ProjectEditorForm({
 
               <div>
                 <label htmlFor="proj-challenges" className={labelClass}>
-                  Challenges &amp; Requirements
+                  {ed.challengesLabel}
                 </label>
                 <textarea
                   id="proj-challenges"
@@ -409,7 +414,7 @@ export function ProjectEditorForm({
 
               <div>
                 <label htmlFor="proj-contributions" className={labelClass}>
-                  My Role &amp; Contributions
+                  {ed.contributionsLabel}
                 </label>
                 <textarea
                   id="proj-contributions"
@@ -423,7 +428,7 @@ export function ProjectEditorForm({
 
               <div>
                 <label htmlFor="proj-features" className={labelClass}>
-                  Key Features
+                  {ed.featuresLabel}
                 </label>
                 <textarea
                   id="proj-features"
@@ -437,7 +442,7 @@ export function ProjectEditorForm({
 
               <div className="md:col-span-2">
                 <label htmlFor="proj-approach" className={labelClass}>
-                  Development Approach
+                  {ed.approachLabel}
                 </label>
                 <textarea
                   id="proj-approach"
@@ -451,7 +456,7 @@ export function ProjectEditorForm({
 
               <div className="md:col-span-2">
                 <label htmlFor="proj-quote" className={labelClass}>
-                  Highlight Quote (optional)
+                  {ed.quoteLabel}
                 </label>
                 <input
                   id="proj-quote"
@@ -465,7 +470,7 @@ export function ProjectEditorForm({
 
               <div className="md:col-span-2">
                 <label htmlFor="proj-outcome" className={labelClass}>
-                  Final Outcome
+                  {ed.outcomeLabel}
                 </label>
                 <textarea
                   id="proj-outcome"
@@ -484,11 +489,10 @@ export function ProjectEditorForm({
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="font-display text-[22px] font-semibold text-[#eaeaea]">
-                  Project Screenshots (Full-Page Views)
+                  {ed.galleryHeading}
                 </h2>
                 <p className="font-body text-[13px] text-[#888888]">
-                  Add a short Page Title (e.g. Home Page, About Page) and full-page screenshot (PNG,
-                  JPG, WebP · 1200–1440px wide · Max 8 MB).
+                  {ed.galleryHint}
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -504,7 +508,7 @@ export function ProjectEditorForm({
                   ) : (
                     <Upload className="h-3.5 w-3.5" />
                   )}
-                  Upload Images
+                  {ed.uploadImages}
                   <input
                     type="file"
                     accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"
@@ -522,14 +526,14 @@ export function ProjectEditorForm({
                   className="inline-flex h-[38px] cursor-pointer items-center gap-1.5 rounded-full border border-[#222222] px-4 font-mono text-[11px] text-[#cccccc] uppercase transition-colors hover:border-[#ff5602] hover:text-white"
                 >
                   <Plus className="h-3.5 w-3.5" />
-                  Add URL
+                  {ed.addUrl}
                 </button>
               </div>
             </div>
 
             {galleryImages.length === 0 ? (
               <p className="rounded-[12px] border border-dashed border-[#222222] px-4 py-8 text-center font-mono text-[12px] text-[#888888]">
-                No gallery screenshots yet. Upload images or add a URL above.
+                {ed.noGallery}
               </p>
             ) : (
               <div className="space-y-4">
@@ -596,12 +600,12 @@ export function ProjectEditorForm({
           {/* Publishing Box */}
           <div className={sectionCardClass}>
             <h2 className="font-display text-[22px] font-semibold text-[#eaeaea]">
-              Publishing
+              {ed.publishingHeading}
             </h2>
 
             <div>
               <label htmlFor="proj-category" className={labelClass}>
-                Platform / Category *
+                {ed.categoryLabel}
               </label>
               <select
                 id="proj-category"
@@ -619,7 +623,7 @@ export function ProjectEditorForm({
 
             <div>
               <label htmlFor="proj-badge" className={labelClass}>
-                Card Badge Label
+                {ed.badgeLabel}
               </label>
               <input
                 id="proj-badge"
@@ -633,7 +637,7 @@ export function ProjectEditorForm({
 
             <div>
               <label htmlFor="proj-order" className={labelClass}>
-                Display Order (lower shows first)
+                {ed.orderLabel}
               </label>
               <input
                 id="proj-order"
@@ -653,10 +657,10 @@ export function ProjectEditorForm({
               />
               <div>
                 <p className="font-mono text-[12px] font-semibold text-[#eaeaea]">
-                  Mark as Placeholder Template
+                  {ed.placeholderToggle}
                 </p>
                 <p className="mt-0.5 font-body text-[12px] text-[#888888]">
-                  Uncheck this when publishing a real client project.
+                  {ed.placeholderHint}
                 </p>
               </div>
             </label>
@@ -666,10 +670,10 @@ export function ProjectEditorForm({
           <div className={sectionCardClass}>
             <div>
               <h2 className="font-display text-[22px] font-semibold text-[#eaeaea]">
-                Cover Image (Full-Page Home) *
+                {ed.coverHeading}
               </h2>
               <p className="mt-1 font-mono text-[11px] text-[#888888]">
-                PNG, JPG, WebP · 1200–1440px wide, full height · Max 8 MB
+                {ed.coverHint}
               </p>
             </div>
 
@@ -700,7 +704,7 @@ export function ProjectEditorForm({
               ) : (
                 <Upload className="h-4 w-4" />
               )}
-              {uploadingCover ? 'Uploading...' : 'Upload Cover Image'}
+              {uploadingCover ? ed.uploading : ed.uploadCover}
               <input
                 type="file"
                 accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"
@@ -712,7 +716,7 @@ export function ProjectEditorForm({
 
             <div>
               <label htmlFor="proj-cover-url" className={labelClass}>
-                Or paste Cover Image URL
+                {ed.coverUrlLabel}
               </label>
               <input
                 id="proj-cover-url"
@@ -726,7 +730,7 @@ export function ProjectEditorForm({
 
             <div>
               <label htmlFor="proj-cover-alt" className={labelClass}>
-                Cover Alt Text (SEO)
+                {ed.coverAltLabel}
               </label>
               <input
                 id="proj-cover-alt"
@@ -742,13 +746,13 @@ export function ProjectEditorForm({
           {/* Metadata Box */}
           <div className={sectionCardClass}>
             <h2 className="font-display text-[22px] font-semibold text-[#eaeaea]">
-              Project Metadata
+              {ed.metadataHeading}
             </h2>
 
             <div className="space-y-4">
               <div>
                 <label htmlFor="meta-client" className={labelClass}>
-                  Client Name
+                  {ed.clientLabel}
                 </label>
                 <input
                   id="meta-client"
@@ -761,7 +765,7 @@ export function ProjectEditorForm({
               </div>
               <div>
                 <label htmlFor="meta-role" className={labelClass}>
-                  Role
+                  {ed.roleLabel}
                 </label>
                 <input
                   id="meta-role"
@@ -775,7 +779,7 @@ export function ProjectEditorForm({
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label htmlFor="meta-year" className={labelClass}>
-                    Year
+                    {ed.yearLabel}
                   </label>
                   <input
                     id="meta-year"
@@ -788,7 +792,7 @@ export function ProjectEditorForm({
                 </div>
                 <div>
                   <label htmlFor="meta-status" className={labelClass}>
-                    Status
+                    {ed.statusLabel}
                   </label>
                   <input
                     id="meta-status"
@@ -802,7 +806,7 @@ export function ProjectEditorForm({
               </div>
               <div>
                 <label htmlFor="meta-stack" className={labelClass}>
-                  Tech Stack
+                  {ed.stackLabel}
                 </label>
                 <input
                   id="meta-stack"
@@ -826,7 +830,7 @@ export function ProjectEditorForm({
             onClick={onCancel}
             className="inline-flex h-[40px] cursor-pointer items-center gap-2 rounded-full border border-[#222222] px-4 font-mono text-[11px] text-[#cccccc] uppercase transition-colors hover:border-[#ff5602] hover:text-white"
           >
-            Cancel
+            {tx.cancel}
           </button>
           <button
             type="submit"
@@ -838,7 +842,7 @@ export function ProjectEditorForm({
             ) : (
               <Save className="h-4 w-4" />
             )}
-            {saving ? 'Saving...' : isEditing ? 'Update Project' : 'Publish Project'}
+            {saving ? ed.saving : isEditing ? ed.updateBtn : ed.publishBtn}
           </button>
         </div>
       </div>

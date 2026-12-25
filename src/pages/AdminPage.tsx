@@ -29,7 +29,9 @@ import { Link } from 'react-router-dom'
 import { InboxPanel } from '../components/admin/InboxPanel'
 import { ProjectEditorForm } from '../components/admin/ProjectEditorForm'
 import { ThemeToggle } from '../components/ThemeToggle'
+import { useLanguage } from '../context/LanguageContext'
 import { useProjects } from '../context/ProjectsContext'
+import { ADMIN_TEXT, type AdminLang } from '../data/adminTranslations'
 import { PROJECT_CATEGORIES, type ProjectCategory } from '../data/projects'
 import { SITE_INFO } from '../data/siteData'
 import {
@@ -52,6 +54,10 @@ interface ToastState {
 
 export function AdminPage() {
   const { refreshProjects } = useProjects()
+  const { lang, setLang } = useLanguage()
+  const adminLang: AdminLang = lang === 'bn' ? 'bn' : 'en'
+  const a = ADMIN_TEXT[adminLang]
+  const toggleAdminLang = () => setLang(adminLang === 'bn' ? 'en' : 'bn')
 
   const [session, setSession] = useState<Session | null>(null)
   const [authChecking, setAuthChecking] = useState<boolean>(isSupabaseConfigured)
@@ -416,22 +422,29 @@ export function AdminPage() {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-[#050505] px-5 py-12 text-[#eaeaea]">
         <div className="w-full max-w-[440px] space-y-6 rounded-[24px] border border-[#222222] bg-[#0e0e0e] p-7 md:p-9">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             <Link to="/" className="font-mono text-[13px] font-bold tracking-[0.04em] text-[#eaeaea]">
               <span className="text-[#ff5602]">//</span> NAYEEM_SHIKDER
             </Link>
-            <ThemeToggle />
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={toggleAdminLang}
+                className="inline-flex h-[34px] cursor-pointer items-center rounded-full border border-[#222222] bg-[#050505] px-3 font-mono text-[11px] font-bold text-[#eaeaea] uppercase transition-colors hover:border-[#ff5602] hover:text-[#ff5602]"
+              >
+                {adminLang === 'bn' ? 'EN' : 'বাংলা'}
+              </button>
+              <ThemeToggle />
+            </div>
           </div>
 
           <div className="space-y-1.5">
             <div className="inline-flex items-center gap-1.5 rounded-full border border-[#ff5602]/40 bg-[#ff5602]/10 px-3 py-1 font-mono text-[11px] text-[#ff5602] uppercase">
               <Lock className="h-3 w-3" />
-              Admin Portal
+              {a.loginBadge}
             </div>
-            <h1 className="font-display text-[36px] font-bold text-[#eaeaea]">Sign in to Dashboard</h1>
-            <p className="font-body text-[14px] text-[#888888]">
-              Manage portfolio projects, screenshots, and live links.
-            </p>
+            <h1 className="font-display text-[36px] font-bold text-[#eaeaea]">{a.loginTitle}</h1>
+            <p className="font-body text-[14px] text-[#888888]">{a.loginSubtitle}</p>
           </div>
 
           <form onSubmit={handleLogin} className="space-y-4">
@@ -440,7 +453,7 @@ export function AdminPage() {
                 htmlFor="admin-email"
                 className="mb-1.5 block font-mono text-[11px] text-[#888888] uppercase"
               >
-                Admin Email
+                {a.loginEmail}
               </label>
               <input
                 id="admin-email"
@@ -459,7 +472,7 @@ export function AdminPage() {
                 htmlFor="admin-password"
                 className="mb-1.5 block font-mono text-[11px] text-[#888888] uppercase"
               >
-                Password
+                {a.loginPassword}
               </label>
               <input
                 id="admin-password"
@@ -489,7 +502,7 @@ export function AdminPage() {
               ) : (
                 <ShieldCheck className="h-4 w-4" />
               )}
-              {loginLoading ? 'Signing in...' : 'Sign In'}
+              {loginLoading ? a.loginLoading : a.loginSubmit}
             </button>
           </form>
 
@@ -531,7 +544,7 @@ export function AdminPage() {
             <span className="text-[#ff5602]">//</span> NAYEEM_SHIKDER
           </Link>
           <p className="mt-1 font-mono text-[10px] tracking-[0.06em] text-[#888888] uppercase">
-            Portfolio CMS Admin
+            {a.cmsLabel}
           </p>
         </div>
 
@@ -544,7 +557,7 @@ export function AdminPage() {
               aria-expanded={openGroups.projects}
               className="flex w-full cursor-pointer items-center justify-between rounded-[10px] px-2.5 py-2 font-mono text-[10px] font-bold tracking-[0.06em] text-[#eaeaea] uppercase transition-colors hover:bg-[#1a1a1a]"
             >
-              <span>Projects</span>
+              <span>{a.navProjects}</span>
               <ChevronDown
                 className={`h-4 w-4 text-[#ff5602] transition-transform duration-200 ${
                   openGroups.projects ? 'rotate-180' : ''
@@ -567,7 +580,7 @@ export function AdminPage() {
                   }`}
                 >
                   <FolderKanban className="h-4 w-4 shrink-0" />
-                  All Projects
+                  {a.navAllProjects}
                   <span
                     className={`ml-auto rounded-full px-2 py-0.5 text-[10px] ${
                       activeTab === 'projects'
@@ -589,7 +602,7 @@ export function AdminPage() {
                   }`}
                 >
                   <Plus className="h-4 w-4 shrink-0" />
-                  {editingProject?.id ? 'Edit Project' : 'Add New Project'}
+                  {editingProject?.id ? a.navEditProject : a.navAddProject}
                 </button>
               </div>
             )}
@@ -603,7 +616,7 @@ export function AdminPage() {
               aria-expanded={openGroups.inbox}
               className="flex w-full cursor-pointer items-center justify-between rounded-[10px] px-2.5 py-2 font-mono text-[10px] font-bold tracking-[0.06em] text-[#eaeaea] uppercase transition-colors hover:bg-[#1a1a1a]"
             >
-              <span>Form &amp; Inbox</span>
+              <span>{a.navInboxGroup}</span>
               <ChevronDown
                 className={`h-4 w-4 text-[#ff5602] transition-transform duration-200 ${
                   openGroups.inbox ? 'rotate-180' : ''
@@ -625,7 +638,7 @@ export function AdminPage() {
                   }`}
                 >
                   <MessageSquare className="h-4 w-4 shrink-0" />
-                  Inbox &amp; Auto-Reply
+                  {a.navInbox}
                 </button>
               </div>
             )}
@@ -639,7 +652,7 @@ export function AdminPage() {
               aria-expanded={openGroups.settings}
               className="flex w-full cursor-pointer items-center justify-between rounded-[10px] px-2.5 py-2 font-mono text-[10px] font-bold tracking-[0.06em] text-[#eaeaea] uppercase transition-colors hover:bg-[#1a1a1a]"
             >
-              <span>Settings</span>
+              <span>{a.navSettingsGroup}</span>
               <ChevronDown
                 className={`h-4 w-4 text-[#ff5602] transition-transform duration-200 ${
                   openGroups.settings ? 'rotate-180' : ''
@@ -661,7 +674,7 @@ export function AdminPage() {
                   }`}
                 >
                   <Settings className="h-4 w-4 shrink-0" />
-                  Settings &amp; Backup
+                  {a.navSettings}
                 </button>
               </div>
             )}
@@ -671,7 +684,27 @@ export function AdminPage() {
 
       <div className="space-y-3 border-t border-[#222222] pt-5">
         <div className="flex items-center justify-between px-1">
-          <span className="font-mono text-[10px] text-[#888888] uppercase">Theme</span>
+          <span className="font-mono text-[10px] text-[#888888] uppercase">{a.languageLabel}</span>
+          <div className="inline-flex rounded-full border border-[#222222] bg-[#050505] p-0.5">
+            {(['en', 'bn'] as const).map((code) => (
+              <button
+                key={code}
+                type="button"
+                onClick={() => setLang(code)}
+                className={`cursor-pointer rounded-full px-2.5 py-1 font-mono text-[10px] font-bold uppercase transition-colors ${
+                  adminLang === code
+                    ? 'bg-[#ff5602] text-white'
+                    : 'text-[#888888] hover:text-[#eaeaea]'
+                }`}
+              >
+                {code === 'en' ? 'EN' : 'বাংলা'}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between px-1">
+          <span className="font-mono text-[10px] text-[#888888] uppercase">{a.themeLabel}</span>
           <ThemeToggle />
         </div>
 
@@ -681,12 +714,12 @@ export function AdminPage() {
           rel="noopener noreferrer"
           className="flex w-full items-center justify-between rounded-[12px] border border-[#222222] px-4 py-2.5 font-mono text-[11px] text-[#cccccc] uppercase transition-colors hover:border-[#ff5602] hover:text-white"
         >
-          View Live Site
+          {a.viewLiveSite}
           <ExternalLink className="h-3.5 w-3.5" />
         </Link>
 
         <div className="rounded-[12px] bg-[#050505] px-3.5 py-2.5">
-          <p className="font-mono text-[10px] text-[#888888] uppercase">Signed in as</p>
+          <p className="font-mono text-[10px] text-[#888888] uppercase">{a.signedInAs}</p>
           <p className="truncate font-body text-[12px] text-[#eaeaea]">{session.user.email}</p>
         </div>
 
@@ -696,7 +729,7 @@ export function AdminPage() {
           className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-[12px] border border-[#222222] px-4 py-2.5 font-mono text-[11px] text-[#cccccc] uppercase transition-colors hover:border-red-500/60 hover:text-red-400"
         >
           <LogOut className="h-3.5 w-3.5" />
-          Sign Out
+          {a.signOut}
         </button>
       </div>
     </div>
@@ -782,10 +815,10 @@ export function AdminPage() {
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <h1 className="font-display text-[36px] font-bold leading-none text-[#eaeaea] md:text-[44px]">
-                    Portfolio Projects
+                    {a.projectsTitle}
                   </h1>
                   <p className="mt-1.5 font-body text-[14px] text-[#888888]">
-                    Add, edit, or delete projects here — changes update instantly on your live site.
+                    {a.projectsSubtitle}
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2.5">
@@ -796,7 +829,7 @@ export function AdminPage() {
                     className="inline-flex h-[42px] cursor-pointer items-center gap-2 rounded-full border border-[#222222] bg-[#0e0e0e] px-4 font-mono text-[11px] text-[#cccccc] uppercase transition-colors hover:border-[#ff5602] hover:text-white disabled:opacity-50"
                   >
                     <RefreshCw className={`h-3.5 w-3.5 ${dbLoading ? 'animate-spin' : ''}`} />
-                    Refresh
+                    {a.refresh}
                   </button>
                   <button
                     type="button"
@@ -804,7 +837,7 @@ export function AdminPage() {
                     className="inline-flex h-[42px] cursor-pointer items-center gap-2 rounded-full bg-[#ff5602] px-5 font-mono text-[11px] font-bold text-white uppercase transition-colors hover:bg-[#d94b04]"
                   >
                     <Plus className="h-4 w-4" />
-                    Add New Project
+                    {a.navAddProject}
                   </button>
                 </div>
               </div>
@@ -812,10 +845,10 @@ export function AdminPage() {
               {/* Stats Row */}
               <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
                 {[
-                  { label: 'Total Projects', value: stats.total },
-                  { label: 'Published Real', value: stats.realCount },
-                  { label: 'Placeholders', value: stats.placeholderCount },
-                  { label: 'Categories Used', value: stats.categoriesCount },
+                  { label: a.statTotal, value: stats.total },
+                  { label: a.statReal, value: stats.realCount },
+                  { label: a.statPlaceholders, value: stats.placeholderCount },
+                  { label: a.statCategories, value: stats.categoriesCount },
                 ].map((stat) => (
                   <div
                     key={stat.label}
@@ -848,7 +881,7 @@ export function AdminPage() {
                     type="search"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search by title, slug, category, or tech stack..."
+                    placeholder={a.searchPlaceholder}
                     className="w-full rounded-full border border-[#222222] bg-[#050505] py-2.5 pr-4 pl-11 font-body text-[14px] text-[#eaeaea] placeholder:text-[#666666] focus:border-[#ff5602] focus:outline-none"
                   />
                 </div>
@@ -877,17 +910,16 @@ export function AdminPage() {
               {dbLoading ? (
                 <div className="flex items-center justify-center rounded-[20px] border border-[#222222] bg-[#0e0e0e] py-20 font-mono text-[12px] text-[#888888]">
                   <Loader2 className="mr-2.5 h-4 w-4 animate-spin text-[#ff5602]" />
-                  Loading projects...
+                  {a.loadingProjects}
                 </div>
               ) : projects.length === 0 ? (
                 <div className="rounded-[20px] border border-dashed border-[#222222] bg-[#0e0e0e] px-6 py-16 text-center">
                   <FolderKanban className="mx-auto mb-3 h-10 w-10 text-[#ff5602]" />
                   <h2 className="font-display text-[28px] font-bold text-[#eaeaea]">
-                    No projects in Supabase yet
+                    {a.emptyTitle}
                   </h2>
                   <p className="mx-auto mt-2 max-w-[460px] font-body text-[14px] text-[#888888]">
-                    Your live website is safely showing the 6 starter templates until you add your
-                    first project or import the starter templates below.
+                    {a.emptyBody}
                   </p>
                   <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
                     <button
@@ -896,7 +928,7 @@ export function AdminPage() {
                       className="inline-flex h-[44px] cursor-pointer items-center gap-2 rounded-full bg-[#ff5602] px-6 font-mono text-[11px] font-bold text-white uppercase hover:bg-[#d94b04]"
                     >
                       <Plus className="h-4 w-4" />
-                      Add First Project
+                      {a.addFirst}
                     </button>
                     <button
                       type="button"
@@ -909,13 +941,13 @@ export function AdminPage() {
                       ) : (
                         <Database className="h-4 w-4" />
                       )}
-                      Import 6 Starter Templates
+                      {a.importStarter}
                     </button>
                   </div>
                 </div>
               ) : filteredProjects.length === 0 ? (
                 <div className="rounded-[20px] border border-[#222222] bg-[#0e0e0e] px-6 py-12 text-center font-body text-[14px] text-[#888888]">
-                  No projects match your search or category filter.
+                  {a.noMatch}
                 </div>
               ) : (
                 <div className="space-y-3">
@@ -946,10 +978,10 @@ export function AdminPage() {
                                 : 'bg-emerald-500/15 text-emerald-300'
                             }`}
                           >
-                            {project.isPlaceholder ? 'Placeholder' : 'Live'}
+                            {project.isPlaceholder ? a.placeholder : a.live}
                           </span>
                           <span className="font-mono text-[10px] text-[#666666]">
-                            Order: {project.sortOrder ?? 0}
+                            {a.orderLabel}: {project.sortOrder ?? 0}
                           </span>
                         </div>
 
@@ -985,7 +1017,7 @@ export function AdminPage() {
                           className="inline-flex h-[38px] cursor-pointer items-center gap-1.5 rounded-full border border-[#222222] px-4 font-mono text-[11px] text-[#eaeaea] uppercase transition-colors hover:border-[#ff5602] hover:text-[#ff5602]"
                         >
                           <Pencil className="h-3.5 w-3.5" />
-                          Edit
+                          {a.edit}
                         </button>
                         <button
                           type="button"
@@ -1015,21 +1047,22 @@ export function AdminPage() {
                 setActiveTab('projects')
               }}
               onToast={showToast}
+              adminLang={adminLang}
             />
           )}
 
           {/* TAB: INBOX & AUTO-REPLY */}
-          {activeTab === 'inbox' && <InboxPanel onToast={showToast} />}
+          {activeTab === 'inbox' && <InboxPanel onToast={showToast} adminLang={adminLang} />}
 
           {/* TAB: SETTINGS & BACKUP */}
           {activeTab === 'settings' && (
             <div className="space-y-6">
               <div>
                 <h1 className="font-display text-[36px] font-bold leading-none text-[#eaeaea] md:text-[44px]">
-                  Settings &amp; Backup
+                  {a.settingsTitle}
                 </h1>
                 <p className="mt-1.5 font-body text-[14px] text-[#888888]">
-                  Manage database connection, starter templates, and JSON backups.
+                  {a.settingsSubtitle}
                 </p>
               </div>
 
@@ -1038,18 +1071,18 @@ export function AdminPage() {
                 <div className="space-y-4 rounded-[20px] border border-[#222222] bg-[#0e0e0e] p-6">
                   <div className="flex items-center gap-2 font-mono text-[11px] font-bold text-emerald-400 uppercase">
                     <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                    Supabase Connected
+                    {a.supabaseConnected}
                   </div>
                   <div className="space-y-2 font-mono text-[12px]">
                     <p className="text-[#888888]">
-                      Host:{' '}
+                      {a.hostLabel}:{' '}
                       <span className="text-[#eaeaea]">{getSupabaseHostLabel()}</span>
                     </p>
                     <p className="text-[#888888]">
-                      Admin: <span className="text-[#eaeaea]">{session.user.email}</span>
+                      {a.adminLabel}: <span className="text-[#eaeaea]">{session.user.email}</span>
                     </p>
                     <p className="text-[#888888]">
-                      Stored Projects: <span className="text-[#eaeaea]">{projects.length}</span>
+                      {a.storedProjectsLabel}: <span className="text-[#eaeaea]">{projects.length}</span>
                     </p>
                   </div>
                   <button
@@ -1063,18 +1096,17 @@ export function AdminPage() {
                     ) : (
                       <Database className="h-4 w-4" />
                     )}
-                    Import / Reset 6 Starter Templates
+                    {a.resetStarter}
                   </button>
                 </div>
 
                 {/* Backup Card */}
                 <div className="space-y-4 rounded-[20px] border border-[#222222] bg-[#0e0e0e] p-6">
                   <h2 className="font-display text-[24px] font-semibold text-[#eaeaea]">
-                    JSON Backup &amp; Restore
+                    {a.backupTitle}
                   </h2>
                   <p className="font-body text-[13px] leading-[1.6] text-[#888888]">
-                    Supabase Free Plan does not include automatic daily backups. Download a quick
-                    JSON backup anytime after adding major projects.
+                    {a.backupBody}
                   </p>
                   <div className="flex flex-wrap gap-2.5">
                     <button
@@ -1084,7 +1116,7 @@ export function AdminPage() {
                       className="inline-flex h-[42px] cursor-pointer items-center gap-2 rounded-full bg-[#ff5602] px-5 font-mono text-[11px] font-bold text-white uppercase transition-colors hover:bg-[#d94b04] disabled:opacity-50"
                     >
                       <Download className="h-4 w-4" />
-                      Export JSON
+                      {a.exportJson}
                     </button>
 
                     <label
@@ -1097,7 +1129,7 @@ export function AdminPage() {
                       ) : (
                         <Upload className="h-4 w-4" />
                       )}
-                      Import JSON
+                      {a.importJson}
                       <input
                         type="file"
                         accept="application/json"
@@ -1120,12 +1152,12 @@ export function AdminPage() {
           <div className="w-full max-w-[420px] space-y-5 rounded-[22px] border border-[#222222] bg-[#0e0e0e] p-6">
             <div className="space-y-2">
               <h2 className="font-display text-[28px] font-bold text-[#eaeaea]">
-                Delete Project?
+                {a.deleteTitle}
               </h2>
               <p className="font-body text-[14px] leading-[1.6] text-[#cccccc]">
-                Are you sure you want to permanently delete{' '}
-                <strong className="text-white">{deleteTarget.title}</strong>? This immediately
-                removes it from your live portfolio.
+                {a.deleteBodyPrefix}{' '}
+                <strong className="text-[#eaeaea]">{deleteTarget.title}</strong>
+                {a.deleteBodySuffix}
               </p>
             </div>
             <div className="flex items-center justify-end gap-2.5">
@@ -1135,7 +1167,7 @@ export function AdminPage() {
                 onClick={() => setDeleteTarget(null)}
                 className="inline-flex h-[40px] cursor-pointer items-center rounded-full border border-[#222222] px-5 font-mono text-[11px] text-[#cccccc] uppercase hover:text-white"
               >
-                Cancel
+                {a.cancel}
               </button>
               <button
                 type="button"
@@ -1144,7 +1176,7 @@ export function AdminPage() {
                 className="inline-flex h-[40px] cursor-pointer items-center gap-2 rounded-full bg-red-600 px-5 font-mono text-[11px] font-bold text-white uppercase hover:bg-red-700 disabled:opacity-60"
               >
                 {deleting && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-                Delete
+                {a.delete}
               </button>
             </div>
           </div>

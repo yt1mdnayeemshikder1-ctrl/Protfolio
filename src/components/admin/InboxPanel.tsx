@@ -9,6 +9,7 @@ import {
   Save,
   Trash2,
 } from 'lucide-react'
+import { ADMIN_TEXT, type AdminLang } from '../../data/adminTranslations'
 import {
   DEFAULT_SITE_SETTINGS,
   deleteInquiry,
@@ -23,6 +24,7 @@ import {
 
 interface InboxPanelProps {
   onToast: (type: 'success' | 'error', message: string) => void
+  adminLang?: AdminLang
 }
 
 const STATUS_BADGE: Record<InquiryStatus, string> = {
@@ -31,7 +33,9 @@ const STATUS_BADGE: Record<InquiryStatus, string> = {
   replied: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
 }
 
-export function InboxPanel({ onToast }: InboxPanelProps) {
+export function InboxPanel({ onToast, adminLang = 'en' }: InboxPanelProps) {
+  const tx = ADMIN_TEXT[adminLang]
+  const ix = tx.inbox
   const [inquiries, setInquiries] = useState<InquiryItem[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -105,11 +109,9 @@ export function InboxPanel({ onToast }: InboxPanelProps) {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="font-display text-[36px] font-bold leading-none text-[#eaeaea] md:text-[44px]">
-            Client Inbox &amp; Auto-Reply
+            {ix.title}
           </h1>
-          <p className="mt-1.5 font-body text-[14px] text-[#888888]">
-            Manage inquiries, reply via Email or WhatsApp, and customize your auto-reply message.
-          </p>
+          <p className="mt-1.5 font-body text-[14px] text-[#888888]">{ix.subtitle}</p>
         </div>
         <button
           type="button"
@@ -118,7 +120,7 @@ export function InboxPanel({ onToast }: InboxPanelProps) {
           className="inline-flex h-[42px] cursor-pointer items-center gap-2 rounded-full border border-[#222222] bg-[#0e0e0e] px-4 font-mono text-[11px] text-[#cccccc] uppercase transition-colors hover:border-[#ff5602] hover:text-white disabled:opacity-50"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
-          Refresh
+          {tx.refresh}
         </button>
       </div>
 
@@ -129,10 +131,10 @@ export function InboxPanel({ onToast }: InboxPanelProps) {
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-display text-[24px] font-semibold text-[#eaeaea]">
-            Contact &amp; Auto-Reply Settings
+            {ix.settingsHeading}
           </h2>
           <span className="font-mono text-[11px] text-[#ff5602] uppercase">
-            Live on /contact
+            {ix.liveBadge}
           </span>
         </div>
 
@@ -142,7 +144,7 @@ export function InboxPanel({ onToast }: InboxPanelProps) {
               htmlFor="setting-email"
               className="mb-1.5 block font-mono text-[11px] text-[#888888] uppercase"
             >
-              Notification Email
+              {ix.emailLabel}
             </label>
             <input
               id="setting-email"
@@ -158,7 +160,7 @@ export function InboxPanel({ onToast }: InboxPanelProps) {
               htmlFor="setting-whatsapp"
               className="mb-1.5 block font-mono text-[11px] text-[#888888] uppercase"
             >
-              WhatsApp Number (with country code)
+              {ix.whatsappLabel}
             </label>
             <input
               id="setting-whatsapp"
@@ -175,7 +177,7 @@ export function InboxPanel({ onToast }: InboxPanelProps) {
               htmlFor="setting-auto-reply"
               className="mb-1.5 block font-mono text-[11px] text-[#888888] uppercase"
             >
-              Auto-Reply Message (shown instantly to every client after submitting the form)
+              {ix.autoReplyLabel}
             </label>
             <textarea
               id="setting-auto-reply"
@@ -190,9 +192,7 @@ export function InboxPanel({ onToast }: InboxPanelProps) {
 
         <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
           <p className="max-w-[600px] font-mono text-[11px] leading-[1.5] text-[#888888]">
-            Note: Inquiries save here immediately and display your auto-reply message to clients.
-            Background Email/WhatsApp SMS auto-sending requires connecting an external API (e.g.
-            Resend / WhatsApp Cloud API).
+            {ix.autoReplyNote}
           </p>
           <button
             type="submit"
@@ -204,7 +204,7 @@ export function InboxPanel({ onToast }: InboxPanelProps) {
             ) : (
               <Save className="h-4 w-4" />
             )}
-            Save Settings
+            {ix.saveSettings}
           </button>
         </div>
       </form>
@@ -215,10 +215,12 @@ export function InboxPanel({ onToast }: InboxPanelProps) {
           const active = filter === st
           const label =
             st === 'all'
-              ? `All (${inquiries.length})`
+              ? `${ix.all} (${inquiries.length})`
               : st === 'new'
-                ? `New (${newCount})`
-                : st.toUpperCase()
+                ? `${ix.newLabel} (${newCount})`
+                : st === 'read'
+                  ? ix.read
+                  : ix.replied
           return (
             <button
               key={st}
@@ -251,11 +253,11 @@ export function InboxPanel({ onToast }: InboxPanelProps) {
       {loading ? (
         <div className="flex items-center justify-center rounded-[20px] border border-[#222222] bg-[#0e0e0e] py-16 font-mono text-[12px] text-[#888888]">
           <Loader2 className="mr-2 h-4 w-4 animate-spin text-[#ff5602]" />
-          Loading messages...
+          {ix.loading}
         </div>
       ) : filtered.length === 0 ? (
         <div className="rounded-[20px] border border-dashed border-[#222222] bg-[#0e0e0e] px-6 py-14 text-center font-body text-[14px] text-[#888888]">
-          No client inquiries yet.
+          {ix.empty}
         </div>
       ) : (
         <div className="space-y-4">
@@ -315,7 +317,7 @@ export function InboxPanel({ onToast }: InboxPanelProps) {
                     className="inline-flex h-[38px] items-center gap-2 rounded-full bg-[#ff5602] px-4 font-mono text-[11px] font-bold text-white uppercase hover:bg-[#d94b04]"
                   >
                     <Mail className="h-3.5 w-3.5" />
-                    Reply via Email
+                    {ix.replyEmail}
                   </a>
                   <a
                     href={replyWhatsapp}
@@ -324,7 +326,7 @@ export function InboxPanel({ onToast }: InboxPanelProps) {
                     className="inline-flex h-[38px] items-center gap-2 rounded-full border border-[#222222] px-4 font-mono text-[11px] text-[#eaeaea] uppercase hover:border-[#ff5602]"
                   >
                     <MessageCircle className="h-3.5 w-3.5" />
-                    Forward to WhatsApp
+                    {ix.forwardWhatsapp}
                   </a>
                   {item.status !== 'replied' && (
                     <button
@@ -333,7 +335,7 @@ export function InboxPanel({ onToast }: InboxPanelProps) {
                       className="inline-flex h-[38px] cursor-pointer items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-4 font-mono text-[11px] text-emerald-300 uppercase hover:bg-emerald-600 hover:text-white"
                     >
                       <CheckCircle2 className="h-3.5 w-3.5" />
-                      Mark Replied
+                      {ix.markReplied}
                     </button>
                   )}
                   <button
