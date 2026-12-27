@@ -86,7 +86,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         handleMouseLeave()
         handleImageHoverEnd()
       }}
-      className="group relative flex h-full flex-col overflow-hidden rounded-[20px] border border-[#222222] bg-[#0e0e0e] transition-[border-color,transform] duration-200 ease-out will-change-transform hover:border-[#ff5602]/70"
+      className="project-card-night group relative flex h-full flex-col overflow-hidden rounded-[20px] border border-[#222222] bg-[#0e0e0e] transition-[border-color,transform] duration-200 ease-out will-change-transform hover:border-[#ff5602]/70"
     >
       <div
         ref={glareRef}
@@ -113,7 +113,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
           className="block h-auto min-h-full w-full opacity-95 will-change-transform group-hover:opacity-100"
         />
         <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050505]/50 via-transparent to-transparent"
+          className="project-card-img-scrim pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050505]/50 via-transparent to-transparent"
           aria-hidden="true"
         />
       </div>
@@ -126,7 +126,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
           <p className="line-clamp-2 font-body text-[14px] leading-[1.6] tracking-[-0.02em] text-[#cccccc]">
             {displayDesc}
           </p>
-          <p className="pt-1 font-mono text-[11px] tracking-[-0.01em] text-[#888888] uppercase">
+          <p className="project-card-stack pt-1 font-mono text-[11px] tracking-[-0.01em] text-[#888888] uppercase">
             {displayStack}
           </p>
         </div>

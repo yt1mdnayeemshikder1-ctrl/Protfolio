@@ -893,6 +893,44 @@ html.theme-light select option {
   color: #141414;
 }
 
+/* Night Mode ONLY: sharper Project Card visibility & WindowDots label contrast (Day Mode untouched) */
+html:not(.theme-light) .project-card-night {
+  background-color: #141414;
+  border-color: #2f2f2f;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+html:not(.theme-light) .project-card-night:hover {
+  border-color: rgba(255, 86, 2, 0.78);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 86, 2, 0.18);
+}
+
+html:not(.theme-light) .project-card-night .border-\[\#222222\] {
+  border-color: #2b2b2b;
+}
+
+html:not(.theme-light) .project-card-night .project-card-img-scrim {
+  background-image: linear-gradient(to top, rgba(5, 5, 5, 0.22) 0%, transparent 60%);
+}
+
+html:not(.theme-light) .project-card-night .project-card-stack {
+  color: #b4b0aa;
+}
+
+html:not(.theme-light) .window-dots-bar {
+  background-color: #191919;
+  border-bottom-color: #303030;
+}
+
+html:not(.theme-light) .window-dots-dot {
+  background-color: #52504e;
+}
+
+html:not(.theme-light) .window-dots-label {
+  color: #dcd8d4;
+  font-weight: 600;
+}
+
 /* Scrollbar styling */
 ::-webkit-scrollbar {
   width: 8px;
