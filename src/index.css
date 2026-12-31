@@ -501,7 +501,13 @@ html.theme-light .hover\:text-white:hover {
   color: #141414;
 }
 
+html.theme-light .hover\:border-\[\#ff5602\].hover\:text-white:hover {
+  color: #d94800;
+}
+
 html.theme-light .hover\:bg-\[\#ff5602\].hover\:text-white:hover,
+html.theme-light .hover\:bg-\[\#e04b00\].hover\:text-white:hover,
+html.theme-light .hover\:bg-\[\#d94b04\].hover\:text-white:hover,
 html.theme-light .hover\:bg-emerald-600.hover\:text-white:hover,
 html.theme-light .hover\:bg-red-600.hover\:text-white:hover {
   color: #ffffff;
@@ -848,7 +854,7 @@ html.theme-light header[data-transparent="true"] .header-mobile-btn {
 html.theme-light .btn-fx-outline:hover {
   border-color: #ff5602 !important;
   background-color: rgba(255, 86, 2, 0.1) !important;
-  color: #d94800 !important;
+  color: #c2410c !important;
   box-shadow: 0 8px 22px rgba(255, 86, 2, 0.22);
 }
 
@@ -876,6 +882,13 @@ html.theme-light .service-stack-card {
 }
 
 /* Keep orange primary buttons white text in Day mode */
+html.theme-light .bg-\[\#ff5602\],
+html.theme-light .bg-\[\#ff5602\]:hover,
+html.theme-light .btn-fx-primary,
+html.theme-light .btn-fx-primary:hover {
+  color: #ffffff;
+}
+
 html.theme-light .hover\:bg-\[\#141414\]:hover {
   background-color: #f3efe9;
 }

@@ -35,7 +35,7 @@ export function ServicesPage() {
     <>
       <Seo
         title={`Services & Solutions | ${SITE_INFO.fullName}`}
-        description="Explore web development services by MD. Nayeem Shikder including WordPress, Shopify, Webflow, Wix, Squarespace, Framer, e-commerce, custom websites, redesign, speed optimization, and basic on-page SEO."
+        description="Explore web development services by Nayeem Shikder including WordPress, Shopify, Webflow, Wix, Squarespace, Framer, e-commerce, custom websites, redesign, speed optimization, and basic on-page SEO."
         path="/services"
         schema={[breadcrumbSchema, ...servicesSchema]}
       />

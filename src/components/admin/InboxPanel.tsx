@@ -265,10 +265,10 @@ export function InboxPanel({ onToast, adminLang = 'en' }: InboxPanelProps) {
             const replyMailto = `mailto:${encodeURIComponent(item.email)}?subject=${encodeURIComponent(
               `Re: ${item.subject}`
             )}&body=${encodeURIComponent(
-              `Hi ${item.fullName},\n\n${settings.autoReplyMessage}\n\nBest regards,\nMD. Nayeem Shikder`
+              `Hi ${item.fullName},\n\n${settings.autoReplyMessage}\n\nBest regards,\nNayeem Shikder`
             )}`
             const replyWhatsapp = `https://wa.me/${settings.contactWhatsapp}?text=${encodeURIComponent(
-              `New Lead Follow-up — ${item.fullName} (${item.email})\nSubject: ${item.subject}\n\n${item.details}`
+              `New Lead Follow-up: ${item.fullName} (${item.email})\nSubject: ${item.subject}\n\n${item.details}`
             )}`
 
             return (

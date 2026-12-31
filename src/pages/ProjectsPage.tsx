@@ -12,7 +12,7 @@ import { SITE_INFO } from '../data/siteData'
 
 export function ProjectsPage() {
   const { t, c } = useLanguage()
-  const { projects, hasPlaceholdersOnly } = useProjects()
+  const { projects } = useProjects()
   const pu = c.projectsUi
   const [selectedCategory, setSelectedCategory] = useState<'All Projects' | ProjectCategory>(
     'All Projects'
@@ -42,7 +42,7 @@ export function ProjectsPage() {
     <>
       <Seo
         title={`Projects | ${SITE_INFO.fullName}`}
-        description="Browse web development portfolio projects and editable case-study templates by MD. Nayeem Shikder across WordPress, Shopify, Webflow, Wix, Squarespace, Framer, and custom development."
+        description="Browse web development portfolio projects by Nayeem Shikder across WordPress, Shopify, Webflow, Wix, Squarespace, Framer, and custom development."
         path="/projects"
         schema={breadcrumbSchema}
       />
@@ -57,14 +57,6 @@ export function ProjectsPage() {
             {t.work.subtitle}
           </p>
         </div>
-
-        {/* Honest Placeholder Notice (auto-hides once real projects are published) */}
-        {hasPlaceholdersOnly && (
-          <div className="spotlight-card no-spotlight-tilt mb-8 rounded-[14px] border border-[#222222] bg-[#0e0e0e] px-5 py-4 font-mono text-[12px] leading-[1.6] text-[#cccccc]">
-            <span className="font-bold text-[#ff5602]">{pu.transparencyNoteLabel}</span>{' '}
-            {pu.transparencyNote}
-          </div>
-        )}
 
         {/* Category Filters */}
         <div

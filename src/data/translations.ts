@@ -125,13 +125,13 @@ export const TRANSLATIONS: Record<SupportedLang, TranslationStrings> = {
       viewAll: 'View All Work',
       noteLabel: 'NOTE:',
       noteText:
-        'The entries below are editable portfolio placeholders designed to be replaced with your completed client projects and screenshots.',
+        'A curated selection of website projects and solutions across major platforms.',
     },
     about: {
       badge: 'Who Am I',
       title: 'Who I Am',
-      p1: "I'm MD. Nayeem Shikder, a Web Developer & Web Solutions Specialist focused on building modern, responsive, and user-friendly websites.",
-      p2: "I work across WordPress, Shopify, Webflow, Wix, Squarespace, Framer, and custom web development—choosing the right technology and platform based on each client's goals, content needs, and usability requirements.",
+      p1: "I'm Nayeem Shikder, a Web Developer & Web Solutions Specialist focused on building modern, responsive, and user-friendly websites.",
+      p2: "I work across WordPress, Shopify, Webflow, Wix, Squarespace, Framer, and custom web development, choosing the right technology and platform based on each client's goals, content needs, and usability requirements.",
       p3: 'My priority is clean design, useful functionality, smooth responsive layouts, clear communication, and reliable project delivery.',
       moreAbout: 'More About Me',
       statusLabel: 'STATUS',
@@ -142,7 +142,7 @@ export const TRANSLATIONS: Record<SupportedLang, TranslationStrings> = {
       badge: 'Services',
       title: 'Services & Solutions',
       subtitle:
-        'Practical website development and optimization tailored to your business goals—from CMS platforms and online stores to custom builds.',
+        'Practical website development and optimization tailored to your business goals, from CMS platforms and online stores to custom builds.',
       exploreAll: 'Explore All Services',
     },
     benefits: {
@@ -155,10 +155,10 @@ export const TRANSLATIONS: Record<SupportedLang, TranslationStrings> = {
       badge: 'Testimonials',
       title: 'What Clients Say',
       subtitle: 'Only verified feedback from real client collaborations is published here.',
-      awaitingTag: '[ AWAITING VERIFIED REVIEWS ]',
+      awaitingTag: 'NEW REVIEWS COMING SOON',
       placeholderHeading: 'Client feedback will be featured here as projects are completed.',
       placeholderNote:
-        'This section is intentionally free of placeholder reviews or fabricated names. Genuine testimonials can be added easily once real collaborations wrap up.',
+        'Verified reviews from recent client collaborations are published here as each project launches.',
       startConvo: 'Start a Conversation',
     },
     faq: {
@@ -208,7 +208,7 @@ export const TRANSLATIONS: Record<SupportedLang, TranslationStrings> = {
       startProject: 'প্রজেক্ট শুরু করুন',
       viewMyWork: 'আমার কাজ দেখুন',
       cardDesc:
-        'WordPress, Shopify, Webflow, Wix, Squarespace, Framer ও কাস্টম ওয়েব সলিউশন—আপনার লক্ষ্য অনুযায়ী নির্মিত।',
+        'WordPress, Shopify, Webflow, Wix, Squarespace, Framer ও কাস্টম ওয়েব সলিউশন। আপনার লক্ষ্য অনুযায়ী নির্মিত।',
       badge1: 'ফ্রি কনসাল্টেশন',
       badge2: 'সরাসরি যোগাযোগ',
     },
@@ -219,12 +219,12 @@ export const TRANSLATIONS: Record<SupportedLang, TranslationStrings> = {
       viewAll: 'সব কাজ দেখুন',
       noteLabel: 'নোট:',
       noteText:
-        'নিচের কার্ডগুলো এডিটেবল পোর্টফোলিও প্লেসহোল্ডার—আপনার সম্পন্ন করা আসল প্রজেক্ট ও স্ক্রিনশট দিয়ে সহজেই পরিবর্তনযোগ্য।',
+        'জনপ্রিয় ওয়েব প্ল্যাটফর্মগুলোতে তৈরি নির্বাচিত কিছু ওয়েবসাইট প্রজেক্ট ও সলিউশন।',
     },
     about: {
       badge: 'আমি কে',
       title: 'আমি কে',
-      p1: 'আমি মোঃ নাঈম শিকদার, একজন ওয়েব ডেভেলপার ও ওয়েব সলিউশন স্পেশালিস্ট—আধুনিক, রেসপন্সিভ ও ব্যবহারবান্ধব ওয়েবসাইট তৈরিতে কাজ করি।',
+      p1: 'আমি নাঈম শিকদার, একজন ওয়েব ডেভেলপার ও ওয়েব সলিউশন স্পেশালিস্ট। আধুনিক, রেসপন্সিভ ও ব্যবহারবান্ধব ওয়েবসাইট তৈরিতে কাজ করি।',
       p2: 'আমি WordPress, Shopify, Webflow, Wix, Squarespace, Framer এবং কাস্টম ওয়েব ডেভেলপমেন্টে কাজ করি এবং প্রতিটি ক্লায়েন্টের লক্ষ্য অনুযায়ী সেরা প্ল্যাটফর্ম নির্বাচন করি।',
       p3: 'পরিষ্কার ডিজাইন, কার্যকর ফাংশনালিটি, রেসপন্সিভ লেআউট, স্বচ্ছ যোগাযোগ ও নির্ভরযোগ্য ডেলিভারি আমার কাজের মূল অগ্রাধিকার।',
       moreAbout: 'আমার সম্পর্কে আরও',
@@ -236,23 +236,23 @@ export const TRANSLATIONS: Record<SupportedLang, TranslationStrings> = {
       badge: 'সার্ভিস',
       title: 'সার্ভিস ও সলিউশন',
       subtitle:
-        'CMS প্ল্যাটফর্ম ও ই-কমার্স স্টোর থেকে কাস্টম ওয়েবসাইট—আপনার ব্যবসার লক্ষ্য অনুযায়ী কার্যকর ওয়েব ডেভেলপমেন্ট।',
+        'CMS প্ল্যাটফর্ম ও ই-কমার্স স্টোর থেকে কাস্টম ওয়েবসাইট: আপনার ব্যবসার লক্ষ্য অনুযায়ী কার্যকর ওয়েব ডেভেলপমেন্ট।',
       exploreAll: 'সব সার্ভিস দেখুন',
     },
     benefits: {
       badge: 'সুবিধা',
       title: 'কেন আমার সাথে কাজ করবেন',
       subtitle:
-        'স্বচ্ছ ও পরিকল্পিত কর্মপদ্ধতি—পরিষ্কার, রেসপন্সিভ এবং আপনার ব্যবসার প্রয়োজন অনুযায়ী তৈরি ওয়েবসাইট।',
+        'স্বচ্ছ ও পরিকল্পিত কর্মপদ্ধতি: পরিষ্কার, রেসপন্সিভ এবং আপনার ব্যবসার প্রয়োজন অনুযায়ী তৈরি ওয়েবসাইট।',
     },
     testimonials: {
       badge: 'মতামত',
       title: 'ক্লায়েন্টদের মন্তব্য',
       subtitle: 'এখানে শুধুমাত্র বাস্তব ক্লায়েন্টদের যাচাইকৃত মতামত প্রকাশ করা হবে।',
-      awaitingTag: '[ যাচাইকৃত রিভিউয়ের অপেক্ষায় ]',
+      awaitingTag: 'নতুন রিভিউ শীঘ্রই যুক্ত হচ্ছে',
       placeholderHeading: 'প্রজেক্ট সম্পন্ন হওয়ার সাথে সাথে ক্লায়েন্টদের মতামত এখানে যুক্ত হবে।',
       placeholderNote:
-        'এখানে কোনো ভুয়া নাম বা বানানো রিভিউ রাখা হয়নি। আসল কাজ শেষ হলে সহজেই যাচাইকৃত মতামত যোগ করা যাবে।',
+        'প্রতিটি প্রজেক্ট শেষ হওয়ার পর ক্লায়েন্টদের বাস্তব মতামত এখানে প্রকাশ করা হয়।',
       startConvo: 'কথা বলুন',
     },
     faq: {
@@ -317,7 +317,7 @@ export const TRANSLATIONS: Record<SupportedLang, TranslationStrings> = {
     about: {
       badge: 'Quién Soy',
       title: 'Quién Soy',
-      p1: 'Soy MD. Nayeem Shikder, Desarrollador Web y Especialista en Soluciones Web enfocado en crear sitios modernos, responsivos y fáciles de usar.',
+      p1: 'Soy Nayeem Shikder, Desarrollador Web y Especialista en Soluciones Web enfocado en crear sitios modernos, responsivos y fáciles de usar.',
       p2: 'Trabajo con WordPress, Shopify, Webflow, Wix, Squarespace, Framer y desarrollo web a medida, eligiendo la plataforma ideal para los objetivos de cada cliente.',
       p3: 'Priorizo diseño limpio, funcionalidad útil, adaptación móvil fluida, comunicación clara y entregas confiables.',
       moreAbout: 'Más Sobre Mí',
@@ -329,7 +329,7 @@ export const TRANSLATIONS: Record<SupportedLang, TranslationStrings> = {
       badge: 'Servicios',
       title: 'Servicios y Soluciones',
       subtitle:
-        'Desarrollo y optimización web adaptados a tus objetivos comerciales—desde CMS y tiendas online hasta soluciones a medida.',
+        'Desarrollo y optimización web adaptados a tus objetivos comerciales, desde CMS y tiendas online hasta soluciones a medida.',
       exploreAll: 'Ver Todos los Servicios',
     },
     benefits: {
@@ -342,10 +342,10 @@ export const TRANSLATIONS: Record<SupportedLang, TranslationStrings> = {
       badge: 'Testimonios',
       title: 'Lo Que Dicen los Clientes',
       subtitle: 'Aquí solo se publican opiniones verificadas de colaboraciones reales.',
-      awaitingTag: '[ ESPERANDO RESEÑAS VERIFICADAS ]',
+      awaitingTag: 'PRÓXIMAS RESEÑAS',
       placeholderHeading: 'Los comentarios de clientes aparecerán aquí al completar proyectos.',
       placeholderNote:
-        'Esta sección está libre de reseñas falsas o nombres inventados. Los testimonios reales se agregarán al finalizar cada proyecto.',
+        'Aquí se publican las opiniones reales de clientes al finalizar cada proyecto.',
       startConvo: 'Iniciar Conversación',
     },
     faq: {
@@ -411,7 +411,7 @@ export const TRANSLATIONS: Record<SupportedLang, TranslationStrings> = {
     about: {
       badge: 'Qui suis-je',
       title: 'Qui suis-je',
-      p1: 'Je suis MD. Nayeem Shikder, développeur web et spécialiste en solutions web dédié à la création de sites modernes, responsives et intuitifs.',
+      p1: 'Je suis Nayeem Shikder, développeur web et spécialiste en solutions web dédié à la création de sites modernes, responsives et intuitifs.',
       p2: 'Je travaille avec WordPress, Shopify, Webflow, Wix, Squarespace, Framer et le développement sur mesure en choisissant la plateforme la mieux adaptée à chaque client.',
       p3: 'Je privilégie un design épuré, des fonctionnalités utiles, une fluidité mobile, une communication claire et une livraison fiable.',
       moreAbout: 'En Savoir Plus',
@@ -423,7 +423,7 @@ export const TRANSLATIONS: Record<SupportedLang, TranslationStrings> = {
       badge: 'Services',
       title: 'Services & Solutions',
       subtitle:
-        'Développement et optimisation web adaptés à vos objectifs business—des plateformes CMS et boutiques en ligne au sur-mesure.',
+        'Développement et optimisation web adaptés à vos objectifs business, des plateformes CMS et boutiques en ligne au sur-mesure.',
       exploreAll: 'Explorer les Services',
     },
     benefits: {
@@ -436,10 +436,10 @@ export const TRANSLATIONS: Record<SupportedLang, TranslationStrings> = {
       badge: 'Avis',
       title: 'Avis Clients',
       subtitle: 'Seuls les retours vérifiés de collaborations réelles sont publiés ici.',
-      awaitingTag: '[ EN ATTENTE D’AVIS VÉRIFIÉS ]',
+      awaitingTag: 'AVIS À VENIR',
       placeholderHeading: 'Les retours clients s’afficheront ici au fil des projets réalisés.',
       placeholderNote:
-        'Aucun faux témoignage ni nom fictif n’est affiché ici. Les avis authentiques seront ajoutés après chaque collaboration réelle.',
+        'Les retours authentiques de nos clients sont publiés ici après chaque projet.',
       startConvo: 'Engager la Discussion',
     },
     faq: {

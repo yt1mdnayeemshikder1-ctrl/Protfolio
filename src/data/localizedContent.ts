@@ -216,9 +216,9 @@ export const LOCALIZED_CONTENT: Record<SupportedLang, LocalizedContent> = {
     ],
     faq: [
       {
-        question: 'Who is MD. Nayeem Shikder?',
+        question: 'Who is Nayeem Shikder?',
         answer:
-          'MD. Nayeem Shikder is a Web Developer & Web Solutions Specialist focused on building modern, responsive, and user-friendly websites for businesses, startups, entrepreneurs, and individuals.',
+          'Nayeem Shikder is a Web Developer & Web Solutions Specialist focused on building modern, responsive, and user-friendly websites for businesses, startups, entrepreneurs, and individuals.',
       },
       {
         question: 'Which platforms and technologies does he work with?',
@@ -270,37 +270,37 @@ export const LOCALIZED_CONTENT: Record<SupportedLang, LocalizedContent> = {
     },
     projectCards: {
       'wordpress-business-placeholder': {
-        title: 'WordPress Business Website [Placeholder]',
+        title: 'WordPress Business Website',
         description:
           'Editable portfolio slot prepared for a real WordPress business or corporate website project.',
         badge: 'WORDPRESS · PLACEHOLDER',
       },
       'shopify-store-placeholder': {
-        title: 'Shopify E-commerce Store [Placeholder]',
+        title: 'Shopify E-commerce Store',
         description:
           'Editable portfolio slot prepared for a real Shopify online store and product catalog build.',
         badge: 'SHOPIFY · PLACEHOLDER',
       },
       'webflow-brand-placeholder': {
-        title: 'Webflow Marketing Website [Placeholder]',
+        title: 'Webflow Marketing Website',
         description:
           'Editable portfolio slot prepared for a real Webflow CMS and responsive marketing website.',
         badge: 'WEBFLOW · PLACEHOLDER',
       },
       'framer-portfolio-placeholder': {
-        title: 'Framer Landing Page [Placeholder]',
+        title: 'Framer Landing Page',
         description:
           'Editable portfolio slot prepared for a real Framer website, landing page, or portfolio build.',
         badge: 'FRAMER · PLACEHOLDER',
       },
       'custom-web-app-placeholder': {
-        title: 'Custom Web Solution [Placeholder]',
+        title: 'Custom Web Solution',
         description:
           'Editable portfolio slot prepared for a custom React, TypeScript, or HTML/CSS/JS web project.',
         badge: 'CUSTOM DEV · PLACEHOLDER',
       },
       'wix-service-site-placeholder': {
-        title: 'Wix / Squarespace Service Site [Placeholder]',
+        title: 'Wix / Squarespace Service Site',
         description:
           'Editable portfolio slot prepared for a real Wix or Squarespace service-based website project.',
         badge: 'WIX · PLACEHOLDER',
@@ -309,7 +309,7 @@ export const LOCALIZED_CONTENT: Record<SupportedLang, LocalizedContent> = {
     aboutPage: {
       badge: 'ABOUT ME',
       paragraphs: [
-        "I'm MD. Nayeem Shikder, a Web Developer focused on building modern, responsive and user-friendly websites.",
+        "I'm Nayeem Shikder, a Web Developer focused on building modern, responsive and user-friendly websites.",
         'I help businesses, startups and individuals create a strong online presence with the right web solutions.',
         'I work with website platforms and technologies such as WordPress, Shopify, Webflow, Wix, Squarespace and Framer, as well as custom web development.',
         "My focus is to understand each client's goals and recommend an approach that fits their needs.",
@@ -488,7 +488,7 @@ export const LOCALIZED_CONTENT: Record<SupportedLang, LocalizedContent> = {
       errEmailInvalid: 'Please enter a valid email address.',
       errSubject: 'Please add a short subject.',
       errDetails: 'Please describe your project (at least 10 characters).',
-      validatedTag: '[ FORM VALIDATED — BACKEND NOT CONFIGURED YET ]',
+      validatedTag: 'MESSAGE READY TO SEND',
       validatedBody:
         'No email backend is connected yet, so this form has not automatically sent your message. Use either button below to send your pre-filled inquiry directly via Email or WhatsApp:',
       sendEmailBtn: 'Send via Email App',
@@ -602,7 +602,7 @@ export const LOCALIZED_CONTENT: Record<SupportedLang, LocalizedContent> = {
       },
       {
         title: 'রেসপন্সিভ অভিজ্ঞতা',
-        description: 'ডেস্কটপ, ট্যাবলেট এবং মোবাইল—সব ডিভাইসেই সাবলীলভাবে কাজ করার উপযোগী ডিজাইন।',
+        description: 'ডেস্কটপ, ট্যাবলেট এবং মোবাইল: সব ডিভাইসেই সাবলীলভাবে কাজ করার উপযোগী ডিজাইন।',
       },
       {
         title: 'পরিষ্কার ও আধুনিক ডিজাইন',
@@ -623,9 +623,9 @@ export const LOCALIZED_CONTENT: Record<SupportedLang, LocalizedContent> = {
     ],
     faq: [
       {
-        question: 'মোঃ নাঈম শিকদার কে?',
+        question: 'নাঈম শিকদার কে?',
         answer:
-          'মোঃ নাঈম শিকদার একজন ওয়েব ডেভেলপার ও ওয়েব সলিউশন স্পেশালিস্ট, যিনি ব্যবসা, স্টার্টআপ, উদ্যোক্তা এবং ব্যক্তিদের জন্য আধুনিক, রেসপন্সিভ ও ব্যবহারবান্ধব ওয়েবসাইট তৈরি করেন।',
+          'নাঈম শিকদার একজন ওয়েব ডেভেলপার ও ওয়েব সলিউশন স্পেশালিস্ট, যিনি ব্যবসা, স্টার্টআপ, উদ্যোক্তা এবং ব্যক্তিদের জন্য আধুনিক, রেসপন্সিভ ও ব্যবহারবান্ধব ওয়েবসাইট তৈরি করেন।',
       },
       {
         question: 'তিনি কোন কোন প্ল্যাটফর্ম ও প্রযুক্তিতে কাজ করেন?',
@@ -716,7 +716,7 @@ export const LOCALIZED_CONTENT: Record<SupportedLang, LocalizedContent> = {
     aboutPage: {
       badge: 'আমার সম্পর্কে',
       paragraphs: [
-        'আমি মোঃ নাঈম শিকদার, একজন ওয়েব ডেভেলপার—আধুনিক, রেসপন্সিভ ও ব্যবহারবান্ধব ওয়েবসাইট তৈরিতে কাজ করি।',
+        'আমি নাঈম শিকদার, একজন ওয়েব ডেভেলপার। আধুনিক, রেসপন্সিভ ও ব্যবহারবান্ধব ওয়েবসাইট তৈরিতে কাজ করি।',
         'আমি ব্যবসা, স্টার্টআপ এবং ব্যক্তিদের সঠিক ওয়েব সলিউশনের মাধ্যমে শক্তিশালী অনলাইন উপস্থিতি গড়ে তুলতে সাহায্য করি।',
         'আমি WordPress, Shopify, Webflow, Wix, Squarespace ও Framer-এর পাশাপাশি কাস্টম ওয়েব ডেভেলপমেন্টে কাজ করি।',
         'আমার লক্ষ্য প্রতিটি ক্লায়েন্টের চাহিদা ও উদ্দেশ্য বুঝে সবচেয়ে উপযোগী পদ্ধতি সুপারিশ করা।',
@@ -882,7 +882,7 @@ export const LOCALIZED_CONTENT: Record<SupportedLang, LocalizedContent> = {
       errEmailInvalid: 'দয়া করে সঠিক ইমেইল ঠিকানা লিখুন।',
       errSubject: 'দয়া করে একটি সংক্ষিপ্ত বিষয় লিখুন।',
       errDetails: 'দয়া করে অন্তত ১০ অক্ষরে প্রজেক্টের বিবরণ লিখুন।',
-      validatedTag: '[ ফর্ম যাচাইকৃত — ব্যাকএন্ড এখনো যুক্ত হয়নি ]',
+      validatedTag: 'বার্তা পাঠানোর জন্য প্রস্তুত',
       validatedBody:
         'কোনো ইমেইল ব্যাকএন্ড সংযুক্ত না থাকায় বার্তাটি স্বয়ংক্রিয়ভাবে পাঠানো হয়নি। নিচের যেকোনো বাটনে ক্লিক করে সরাসরি Email বা WhatsApp-এ পাঠিয়ে দিন:',
       sendEmailBtn: 'ইমেইল অ্যাপে পাঠান',
@@ -1019,9 +1019,9 @@ export const LOCALIZED_CONTENT: Record<SupportedLang, LocalizedContent> = {
     ],
     faq: [
       {
-        question: '¿Quién es MD. Nayeem Shikder?',
+        question: '¿Quién es Nayeem Shikder?',
         answer:
-          'MD. Nayeem Shikder es un Desarrollador Web y Especialista en Soluciones Web enfocado en crear sitios modernos, responsivos y fáciles de usar para empresas, startups, emprendedores y particulares.',
+          'Nayeem Shikder es un Desarrollador Web y Especialista en Soluciones Web enfocado en crear sitios modernos, responsivos y fáciles de usar para empresas, startups, emprendedores y particulares.',
       },
       {
         question: '¿Con qué plataformas y tecnologías trabaja?',
@@ -1112,7 +1112,7 @@ export const LOCALIZED_CONTENT: Record<SupportedLang, LocalizedContent> = {
     aboutPage: {
       badge: 'SOBRE MÍ',
       paragraphs: [
-        'Soy MD. Nayeem Shikder, Desarrollador Web enfocado en construir sitios modernos, responsivos y fáciles de usar.',
+        'Soy Nayeem Shikder, Desarrollador Web enfocado en construir sitios modernos, responsivos y fáciles de usar.',
         'Ayudo a empresas, startups y particulares a crear una presencia online sólida con las soluciones web adecuadas.',
         'Trabajo con plataformas y tecnologías como WordPress, Shopify, Webflow, Wix, Squarespace y Framer, además de desarrollo web a medida.',
         'Mi enfoque consiste en comprender los objetivos de cada cliente y recomendar la mejor estrategia para sus necesidades.',
@@ -1291,7 +1291,7 @@ export const LOCALIZED_CONTENT: Record<SupportedLang, LocalizedContent> = {
       errEmailInvalid: 'Por favor ingresa un correo electrónico válido.',
       errSubject: 'Por favor agrega un asunto breve.',
       errDetails: 'Por favor describe tu proyecto (mínimo 10 caracteres).',
-      validatedTag: '[ FORMULARIO VALIDADO — ENVÍO DIRECTO ]',
+      validatedTag: 'MENSAJE LISTO PARA ENVIAR',
       validatedBody:
         'Aún no hay un servidor de correo conectado, así que el mensaje no se envió automáticamente. Usa cualquiera de estos botones para enviarlo por Correo o WhatsApp:',
       sendEmailBtn: 'Enviar por Correo',
@@ -1428,9 +1428,9 @@ export const LOCALIZED_CONTENT: Record<SupportedLang, LocalizedContent> = {
     ],
     faq: [
       {
-        question: 'Qui est MD. Nayeem Shikder ?',
+        question: 'Qui est Nayeem Shikder ?',
         answer:
-          'MD. Nayeem Shikder est Développeur Web & Spécialiste Solutions Web dédié à la création de sites modernes, responsives et intuitifs pour entreprises, startups, entrepreneurs et particuliers.',
+          'Nayeem Shikder est Développeur Web & Spécialiste Solutions Web dédié à la création de sites modernes, responsives et intuitifs pour entreprises, startups, entrepreneurs et particuliers.',
       },
       {
         question: 'Quelles plateformes et technologies utilise-t-il ?',
@@ -1521,7 +1521,7 @@ export const LOCALIZED_CONTENT: Record<SupportedLang, LocalizedContent> = {
     aboutPage: {
       badge: 'À PROPOS',
       paragraphs: [
-        'Je suis MD. Nayeem Shikder, développeur web dédié à la création de sites modernes, responsives et intuitifs.',
+        'Je suis Nayeem Shikder, développeur web dédié à la création de sites modernes, responsives et intuitifs.',
         'J’aide les entreprises, startups et indépendants à bâtir une présence en ligne solide grâce aux bonnes solutions web.',
         'Je travaille avec WordPress, Shopify, Webflow, Wix, Squarespace et Framer, ainsi qu’en développement sur mesure.',
         'Mon objectif est de comprendre les attentes de chaque client afin de recommander l’approche la plus adaptée.',
@@ -1700,7 +1700,7 @@ export const LOCALIZED_CONTENT: Record<SupportedLang, LocalizedContent> = {
       errEmailInvalid: 'Veuillez saisir une adresse email valide.',
       errSubject: 'Veuillez ajouter un court sujet.',
       errDetails: 'Veuillez décrire votre projet (au moins 10 caractères).',
-      validatedTag: '[ FORMULAIRE VALIDÉ — ENVOI DIRECT ]',
+      validatedTag: 'MESSAGE PRÊT À ENVOYER',
       validatedBody:
         'Aucun serveur email n’est encore connecté ; le message n’a donc pas été envoyé automatiquement. Utilisez l’un des boutons ci-dessous pour l’envoyer via Email ou WhatsApp :',
       sendEmailBtn: 'Envoyer par Email',

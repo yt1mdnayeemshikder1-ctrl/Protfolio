@@ -233,7 +233,7 @@ export function HomePage() {
 
   const serviceSchema = {
     '@type': 'ProfessionalService',
-    name: `${SITE_INFO.fullName} — ${SITE_INFO.title}`,
+    name: `${SITE_INFO.fullName} | ${SITE_INFO.title}`,
     url: SITE_INFO.portfolioUrl,
     email: SITE_INFO.email,
     description: SITE_INFO.heroDescription,
@@ -244,7 +244,7 @@ export function HomePage() {
     <>
       <Seo
         title={`${SITE_INFO.fullName} | ${SITE_INFO.title}`}
-        description="Portfolio of MD. Nayeem Shikder, a Web Developer & Web Solutions Specialist building modern, responsive websites with WordPress, Shopify, Webflow, Wix, Squarespace, Framer, and custom development."
+        description="Portfolio of Nayeem Shikder, a Web Developer & Web Solutions Specialist building modern, responsive websites with WordPress, Shopify, Webflow, Wix, Squarespace, Framer, and custom development."
         path="/"
         schema={[serviceSchema, faqSchema]}
       />
@@ -474,10 +474,6 @@ export function HomePage() {
               {t.work.viewAll}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </ButtonLink>
-          </div>
-
-          <div className="mb-6 rounded-[14px] border border-[#222222] bg-[#0e0e0e] px-5 py-3 font-mono text-[12px] text-[#888888]">
-            <span className="text-[#ff5602]">{t.work.noteLabel}</span> {t.work.noteText}
           </div>
 
           <div className="reveal-grid grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">

@@ -23,7 +23,7 @@ export function AboutPage() {
     <>
       <Seo
         title={`About Me | ${SITE_INFO.fullName}`}
-        description="Learn more about MD. Nayeem Shikder, his approach to modern web development, working process, professional values, and supported website platforms."
+        description="Learn more about Nayeem Shikder, his approach to modern web development, working process, professional values, and supported website platforms."
         path="/about"
         schema={breadcrumbSchema}
       />

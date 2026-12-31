@@ -10,21 +10,50 @@ export function ScrollToTop() {
 
     if (hash) {
       const targetId = hash.replace('#', '')
-      const scrollToTarget = (attempts = 0) => {
+      let cancelled = false
+      const timers: number[] = []
+
+      const cancel = () => {
+        cancelled = true
+        timers.forEach((id) => window.clearTimeout(id))
+      }
+
+      window.addEventListener('wheel', cancel, { passive: true, once: true })
+      window.addEventListener('touchstart', cancel, { passive: true, once: true })
+
+      const doScroll = (duration: number) => {
+        if (cancelled) return false
         const el = document.getElementById(targetId)
-        if (el) {
-          const activeLenis = getLenisInstance()
-          if (activeLenis) {
-            activeLenis.scrollTo(el, { offset: -78, duration: 1.0 })
-          } else {
-            el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-          }
-        } else if (attempts < 10) {
-          setTimeout(() => scrollToTarget(attempts + 1), 60)
+        if (!el) return false
+        const activeLenis = getLenisInstance()
+        if (activeLenis) {
+          activeLenis.resize()
+          activeLenis.scrollTo(el, { offset: -78, duration })
+        } else {
+          const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 78)
+          window.scrollTo({ top, behavior: duration > 0 ? 'smooth' : 'instant' as ScrollBehavior })
+        }
+        return true
+      }
+
+      const waitAndScroll = (attempts = 0) => {
+        if (cancelled) return
+        if (doScroll(0.85)) {
+          // Re-align once async content/images finish shifting layout height
+          timers.push(window.setTimeout(() => doScroll(0.35), 280))
+          timers.push(window.setTimeout(() => doScroll(0.25), 750))
+        } else if (attempts < 24) {
+          timers.push(window.setTimeout(() => waitAndScroll(attempts + 1), 50))
         }
       }
-      const timer = setTimeout(() => scrollToTarget(0), 60)
-      return () => clearTimeout(timer)
+
+      timers.push(window.setTimeout(() => waitAndScroll(0), 40))
+
+      return () => {
+        cancel()
+        window.removeEventListener('wheel', cancel)
+        window.removeEventListener('touchstart', cancel)
+      }
     }
 
     if (lenis) {

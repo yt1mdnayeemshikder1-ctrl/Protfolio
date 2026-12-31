@@ -390,13 +390,6 @@ export function ProjectDetailPage() {
 
         {/* Narrow Centered Editorial Column (800px matching reference) */}
         <div className="mx-auto max-w-[800px] space-y-12">
-          {project.isPlaceholder && (
-            <div className="rounded-[14px] border border-[#ff5602]/50 bg-[#ff5602]/10 p-5 font-mono text-[12px] leading-[1.6] text-[#eaeaea]">
-              <span className="font-bold text-[#ff5602]">{labels.placeholderPrefix}</span>{' '}
-              {labels.placeholderSuffix}
-            </div>
-          )}
-
           <section className="space-y-4">
             <h2 className="text-case-h3">{pu.overviewHeading}</h2>
             <p className="font-body text-[16px] leading-[1.75] tracking-[-0.01em] text-[#cccccc]">
@@ -410,7 +403,7 @@ export function ProjectDetailPage() {
               {view.goals.map((goal) => (
                 <li key={goal} className="flex items-start gap-3">
                   <span className="font-mono text-[#ff5602]" aria-hidden="true">
-                    —
+                    •
                   </span>
                   <span>{goal}</span>
                 </li>

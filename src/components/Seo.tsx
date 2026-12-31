@@ -71,7 +71,7 @@ export function Seo({ title, description, path = '/', type = 'website', schema }
     const baseWebSiteSchema: Record<string, unknown> = {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
-      name: `${SITE_INFO.fullName} — Portfolio`,
+      name: `${SITE_INFO.fullName} | Portfolio`,
       url: SITE_INFO.portfolioUrl,
       description: SITE_INFO.heroDescription,
     }

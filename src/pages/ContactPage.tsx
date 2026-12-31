@@ -100,7 +100,7 @@ export function ContactPage() {
     <>
       <Seo
         title={`Contact Me | ${SITE_INFO.fullName}`}
-        description="Get in touch with MD. Nayeem Shikder for WordPress, Shopify, Webflow, Wix, Squarespace, Framer, or custom website development projects."
+        description="Get in touch with Nayeem Shikder for WordPress, Shopify, Webflow, Wix, Squarespace, Framer, or custom website development projects."
         path="/contact"
         schema={breadcrumbSchema}
       />
@@ -334,7 +334,7 @@ export function ContactPage() {
                 className="mt-6 space-y-4 rounded-[16px] border border-[#ff5602] bg-[#ff5602]/10 p-5"
               >
                 <p className="font-mono text-[12px] font-bold text-[#ff5602] uppercase">
-                  {savedToInbox ? '[ INQUIRY RECEIVED — AUTO-REPLY ]' : cp.validatedTag}
+                  {savedToInbox ? '[ INQUIRY RECEIVED ]' : cp.validatedTag}
                 </p>
                 <p className="font-body text-[14px] leading-[1.6] text-[#eaeaea]">
                   {savedToInbox ? settings.autoReplyMessage : cp.validatedBody}

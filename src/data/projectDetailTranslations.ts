@@ -18,10 +18,10 @@ export interface LocalizedProjectDetail {
 }
 
 export const LOCALIZED_AUTHOR_NAME: Record<SupportedLang, string> = {
-  en: 'MD. Nayeem Shikder',
-  bn: 'মোঃ নাঈম শিকদার',
-  es: 'MD. Nayeem Shikder',
-  fr: 'MD. Nayeem Shikder',
+  en: 'Nayeem Shikder',
+  bn: 'নাঈম শিকদার',
+  es: 'Nayeem Shikder',
+  fr: 'Nayeem Shikder',
 }
 
 export const PROJECT_DETAIL_TRANSLATIONS: Partial<

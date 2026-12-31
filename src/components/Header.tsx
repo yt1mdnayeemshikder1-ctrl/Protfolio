@@ -59,13 +59,15 @@ export function Header() {
     if (location.pathname === '/') {
       const el = document.getElementById(sectionId)
       if (el) {
+        window.history.replaceState(null, '', `/#${sectionId}`)
         const lenis = getLenisInstance()
         if (lenis) {
-          lenis.scrollTo(el, { offset: -78, duration: 1.0 })
+          lenis.resize()
+          lenis.scrollTo(el, { offset: -78, duration: 0.9 })
         } else {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 78)
+          window.scrollTo({ top, behavior: 'smooth' })
         }
-        navigate(`/#${sectionId}`, { replace: true })
         return
       }
     }

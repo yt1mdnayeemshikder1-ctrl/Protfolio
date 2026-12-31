@@ -36,7 +36,7 @@ export interface FaqItem {
 }
 
 export const SITE_INFO = {
-  fullName: 'MD. Nayeem Shikder',
+  fullName: 'Nayeem Shikder',
   logoText: 'NAYEEM_SHIKDER',
   title: 'Web Developer & Web Solutions Specialist',
   tagline: 'WordPress | Shopify | Webflow | Wix | Squarespace | Framer | Custom Web Development',
@@ -54,11 +54,11 @@ export const SITE_INFO = {
     { label: 'Behance', url: 'https://behance.net/mdnayeemshikderr' },
   ],
   heroVisualImage: '/images/nayeem-portrait-cutout.png?v=2',
-  heroVisualAlt: 'Portrait of MD. Nayeem Shikder, Web Developer & Web Solutions Specialist',
+  heroVisualAlt: 'Portrait of Nayeem Shikder, Web Developer & Web Solutions Specialist',
   aboutProfileImage: '/images/nayeem-portrait-cutout.png?v=2',
-  aboutProfileAlt: 'MD. Nayeem Shikder — Web Developer & Web Solutions Specialist',
+  aboutProfileAlt: 'Nayeem Shikder | Web Developer & Web Solutions Specialist',
   aboutParagraphs: [
-    "I'm MD. Nayeem Shikder, a Web Developer focused on building modern, responsive and user-friendly websites.",
+    "I'm Nayeem Shikder, a Web Developer focused on building modern, responsive and user-friendly websites.",
     'I help businesses, startups and individuals create a strong online presence with the right web solutions.',
     'I work with website platforms and technologies such as WordPress, Shopify, Webflow, Wix, Squarespace and Framer, as well as custom web development.',
     "My focus is to understand each client's goals and recommend an approach that fits their needs.",
@@ -368,9 +368,9 @@ export const TESTIMONIALS: TestimonialItem[] = []
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    question: 'Who is MD. Nayeem Shikder?',
+    question: 'Who is Nayeem Shikder?',
     answer:
-      'MD. Nayeem Shikder is a Web Developer & Web Solutions Specialist focused on building modern, responsive, and user-friendly websites for businesses, startups, entrepreneurs, and individuals.',
+      'Nayeem Shikder is a Web Developer & Web Solutions Specialist focused on building modern, responsive, and user-friendly websites for businesses, startups, entrepreneurs, and individuals.',
   },
   {
     question: 'Which platforms and technologies does he work with?',
