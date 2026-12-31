@@ -10,10 +10,10 @@ function ReviewCard({ item }: { item: ManagedTestimonial }) {
   const initial = (item.clientName.trim().charAt(0) || 'C').toUpperCase()
 
   return (
-    <article className="spotlight-card flex w-[310px] shrink-0 flex-col justify-between gap-6 rounded-[20px] border border-[#222222] bg-[#0e0e0e] p-6 sm:w-[370px] md:p-7">
-      <div className="space-y-4">
+    <article className="spotlight-card flex h-[250px] w-[310px] shrink-0 flex-col justify-between gap-4 rounded-[20px] border border-[#222222] bg-[#0e0e0e] p-6 sm:h-[260px] sm:w-[370px] md:p-7">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-3">
         <div
-          className="flex items-center gap-1"
+          className="flex shrink-0 items-center gap-1"
           aria-label={`${item.rating} out of 5 stars`}
         >
           {[1, 2, 3, 4, 5].map((star) => (
@@ -29,9 +29,11 @@ function ReviewCard({ item }: { item: ManagedTestimonial }) {
           ))}
         </div>
 
-        <p className="font-body text-[14px] leading-[1.68] text-[#cccccc]">
-          &ldquo;{item.reviewText}&rdquo;
-        </p>
+        <div className="min-h-0 flex-1 overflow-y-auto pr-1.5">
+          <p className="font-body text-[14px] leading-[1.68] whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-[#cccccc]">
+            &ldquo;{item.reviewText}&rdquo;
+          </p>
+        </div>
       </div>
 
       <div className="flex items-center gap-3.5 border-t border-[#222222] pt-4">
