@@ -271,44 +271,108 @@ export function InboxPanel({ onToast, adminLang = 'en' }: InboxPanelProps) {
               `New Lead Follow-up: ${item.fullName} (${item.email})\nSubject: ${item.subject}\n\n${item.details}`
             )}`
 
+            const lines = item.details.split('\n')
+            let websiteUrl = ''
+            const bodyLines: string[] = []
+            for (const line of lines) {
+              const trimmed = line.trim()
+              if (!websiteUrl && /^Website URL:\s*/i.test(trimmed)) {
+                websiteUrl = trimmed.replace(/^Website URL:\s*/i, '').trim()
+              } else {
+                bodyLines.push(line)
+              }
+            }
+            const cleanDetails = bodyLines.join('\n').trim() || item.details
+            const safeWebsiteHref = websiteUrl
+              ? /^https?:\/\//i.test(websiteUrl)
+                ? websiteUrl
+                : `https://${websiteUrl}`
+              : ''
+
             return (
               <article
                 key={item.id}
-                className="space-y-4 rounded-[20px] border border-[#222222] bg-[#0e0e0e] p-6"
+                className="min-w-0 space-y-5 overflow-hidden rounded-[20px] border border-[#222222] bg-[#0e0e0e] p-5 sm:p-6"
               >
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div className="space-y-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span
-                        className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase ${STATUS_BADGE[item.status]}`}
-                      >
-                        {item.status}
-                      </span>
-                      {item.projectType && (
-                        <span className="font-mono text-[11px] text-[#888888]">
-                          {item.projectType}
-                        </span>
-                      )}
-                    </div>
-                    <h3 className="font-display text-[24px] font-semibold text-[#eaeaea]">
-                      {item.subject}
-                    </h3>
-                    <p className="font-mono text-[12px] text-[#cccccc]">
-                      {item.fullName} ·{' '}
-                      <a href={`mailto:${item.email}`} className="text-[#ff5602] hover:underline">
-                        {item.email}
-                      </a>
-                    </p>
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#222222] pb-3.5">
+                  <div className="flex min-w-0 flex-wrap items-center gap-2">
+                    <span
+                      className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase ${STATUS_BADGE[item.status]}`}
+                    >
+                      {item.status}
+                    </span>
+                    <span className="truncate font-display text-[20px] font-semibold text-[#eaeaea]">
+                      {item.projectType || item.subject}
+                    </span>
                   </div>
-
-                  <span className="font-mono text-[11px] text-[#888888]">
+                  <span className="shrink-0 font-mono text-[11px] text-[#888888]">
                     {item.createdAt ? new Date(item.createdAt).toLocaleString() : ''}
                   </span>
                 </div>
 
-                <p className="rounded-[12px] border border-[#222222] bg-[#050505] p-4 font-body text-[14px] leading-[1.65] whitespace-pre-wrap text-[#cccccc]">
-                  {item.details}
-                </p>
+                {/* Structured, overflow-safe Client Info Grid */}
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div className="min-w-0 rounded-[12px] border border-[#222222] bg-[#050505] px-4 py-3">
+                    <p className="mb-1 font-mono text-[10px] font-semibold tracking-[0.04em] text-[#888888] uppercase">
+                      {adminLang === 'bn' ? 'ক্লায়েন্টের নাম' : 'Client Name'}
+                    </p>
+                    <p className="break-words [overflow-wrap:anywhere] font-body text-[14px] font-medium text-[#eaeaea]">
+                      {item.fullName}
+                    </p>
+                  </div>
+
+                  <div className="min-w-0 rounded-[12px] border border-[#222222] bg-[#050505] px-4 py-3">
+                    <p className="mb-1 font-mono text-[10px] font-semibold tracking-[0.04em] text-[#888888] uppercase">
+                      {adminLang === 'bn' ? 'ইমেইল ঠিকানা' : 'Email Address'}
+                    </p>
+                    <a
+                      href={`mailto:${item.email}`}
+                      className="break-all font-mono text-[13px] text-[#ff5602] hover:underline"
+                    >
+                      {item.email}
+                    </a>
+                  </div>
+
+                  <div className="min-w-0 rounded-[12px] border border-[#222222] bg-[#050505] px-4 py-3">
+                    <p className="mb-1 font-mono text-[10px] font-semibold tracking-[0.04em] text-[#888888] uppercase">
+                      {adminLang === 'bn' ? 'ওয়েবসাইট লিংক' : 'Client Website URL'}
+                    </p>
+                    {websiteUrl ? (
+                      <a
+                        href={safeWebsiteHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="break-all font-mono text-[13px] text-[#eaeaea] underline decoration-[#ff5602]/60 underline-offset-2 hover:text-[#ff5602]"
+                      >
+                        {websiteUrl}
+                      </a>
+                    ) : (
+                      <p className="font-mono text-[12px] text-[#666666]">
+                        {adminLang === 'bn' ? 'দেওয়া হয়নি' : 'Not provided'}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="min-w-0 rounded-[12px] border border-[#222222] bg-[#050505] px-4 py-3">
+                    <p className="mb-1 font-mono text-[10px] font-semibold tracking-[0.04em] text-[#888888] uppercase">
+                      {adminLang === 'bn' ? 'প্রয়োজনীয় সার্ভিস' : 'Requested Service'}
+                    </p>
+                    <p className="break-words [overflow-wrap:anywhere] font-body text-[14px] text-[#eaeaea]">
+                      {item.projectType || item.subject}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="min-w-0 rounded-[12px] border border-[#222222] bg-[#050505] px-4 py-3.5">
+                  <p className="mb-2 font-mono text-[10px] font-semibold tracking-[0.04em] text-[#ff5602] uppercase">
+                    {adminLang === 'bn' ? 'প্রজেক্টের বিস্তারিত তথ্য' : 'Project Details Info'}
+                  </p>
+                  <div className="max-h-[260px] overflow-y-auto pr-1">
+                    <p className="font-body text-[14px] leading-[1.68] whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-[#cccccc]">
+                      {cleanDetails}
+                    </p>
+                  </div>
+                </div>
 
                 <div className="flex flex-wrap items-center gap-2.5">
                   <a

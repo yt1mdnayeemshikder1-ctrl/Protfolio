@@ -185,7 +185,7 @@ export const TRANSLATIONS: Record<SupportedLang, TranslationStrings> = {
       contactTitle: "Let's Build Something Together.",
       contactDesc:
         "Have a website idea, need a redesign, or looking for the right web solution? I'd love to hear about your project.",
-      sendInquiry: 'Prepare & Send Inquiry',
+      sendInquiry: 'Send Message',
       loading: 'LOADING PORTFOLIO',
     },
   },
@@ -278,7 +278,7 @@ export const TRANSLATIONS: Record<SupportedLang, TranslationStrings> = {
       contactTitle: 'চলুন একসাথে কিছু তৈরি করি।',
       contactDesc:
         'নতুন ওয়েবসাইট, রিডিজাইন বা সঠিক ওয়েব সলিউশন খুঁজছেন? আপনার প্রজেক্টের কথা শুনতে আমি আগ্রহী।',
-      sendInquiry: 'বার্তা প্রস্তুত ও পাঠান',
+      sendInquiry: 'বার্তা পাঠান',
       loading: 'পোর্টফোলিও লোড হচ্ছে',
     },
   },
@@ -372,7 +372,7 @@ export const TRANSLATIONS: Record<SupportedLang, TranslationStrings> = {
       contactTitle: 'Construyamos Algo Juntos.',
       contactDesc:
         '¿Tienes una idea de sitio web, necesitas un rediseño o buscas la mejor solución web? Me encantará conocer tu proyecto.',
-      sendInquiry: 'Preparar y Enviar',
+      sendInquiry: 'Enviar Mensaje',
       loading: 'CARGANDO PORTAFOLIO',
     },
   },
@@ -466,7 +466,7 @@ export const TRANSLATIONS: Record<SupportedLang, TranslationStrings> = {
       contactTitle: 'Construisons Ensemble.',
       contactDesc:
         'Une idée de site web, une refonte ou besoin d’un conseil technique ? Je serais ravi d’en discuter.',
-      sendInquiry: 'Préparer & Envoyer',
+      sendInquiry: 'Envoyer le Message',
       loading: 'CHARGEMENT',
     },
   },

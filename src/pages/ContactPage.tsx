@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { ArrowUpRight, Globe, Mail, MessageCircle, Send } from 'lucide-react'
+import { ArrowUpRight, CheckCircle2, Globe, Mail, MessageCircle, Send } from 'lucide-react'
 import { Badge } from '../components/Badge'
 import { Breadcrumb } from '../components/Breadcrumb'
 import { Button } from '../components/Button'
@@ -8,7 +8,6 @@ import { useLanguage } from '../context/LanguageContext'
 import { LOCALIZED_AUTHOR_NAME } from '../data/projectDetailTranslations'
 import { SITE_INFO } from '../data/siteData'
 import {
-  buildWhatsappUrl,
   DEFAULT_SITE_SETTINGS,
   fetchSiteSettings,
   submitInquiry,
@@ -36,7 +35,6 @@ export function ContactPage() {
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({})
   const [submittedNotice, setSubmittedNotice] = useState(false)
   const [submitting, setSubmitting] = useState(false)
-  const [savedToInbox, setSavedToInbox] = useState(false)
   const [settings, setSettings] = useState<SiteSettings>(DEFAULT_SITE_SETTINGS)
 
   useEffect(() => {
@@ -83,29 +81,21 @@ export function ContactPage() {
     }
     setSubmitting(true)
     const websiteLine = form.subject.trim() ? `\nWebsite URL: ${form.subject.trim()}` : ''
-    const result = await submitInquiry({
+    await submitInquiry({
       ...form,
       subject: form.projectType,
       details: `${form.details.trim()}${websiteLine}`,
     })
     setSubmitting(false)
-    setSavedToInbox(result.savedToDb)
     setSubmittedNotice(true)
+    setForm({
+      fullName: '',
+      email: '',
+      subject: '',
+      projectType: cp.projectTypes[0] ?? 'WordPress Website Development',
+      details: '',
+    })
   }
-
-  const mailtoDraft = `mailto:${settings.contactEmail}?subject=${encodeURIComponent(
-    `Project Inquiry: ${form.projectType}`
-  )}&body=${encodeURIComponent(
-    `Name: ${form.fullName}\nEmail: ${form.email}\nService: ${form.projectType}${
-      form.subject.trim() ? `\nWebsite URL: ${form.subject.trim()}` : ''
-    }\n\nProject Details:\n${form.details}`
-  )}`
-
-  const whatsappDraft = `${buildWhatsappUrl(settings.contactWhatsapp)}?text=${encodeURIComponent(
-    `Hi ${SITE_INFO.fullName},\nName: ${form.fullName}\nService: ${form.projectType}${
-      form.subject.trim() ? `\nWebsite URL: ${form.subject.trim()}` : ''
-    }\n\nDetails: ${form.details}`
-  )}`
 
   const breadcrumbSchema = {
     '@type': 'BreadcrumbList',
@@ -353,31 +343,25 @@ export function ContactPage() {
             {submittedNotice && (
               <div
                 role="status"
-                className="mt-6 space-y-4 rounded-[16px] border border-[#ff5602] bg-[#ff5602]/10 p-5"
+                className="mt-6 flex items-start gap-3.5 rounded-[16px] border border-emerald-500/40 bg-emerald-500/10 p-5"
               >
-                <p className="font-mono text-[12px] font-bold text-[#ff5602] uppercase">
-                  {savedToInbox ? '[ INQUIRY RECEIVED ]' : cp.validatedTag}
-                </p>
-                <p className="font-body text-[14px] leading-[1.6] text-[#eaeaea]">
-                  {savedToInbox ? settings.autoReplyMessage : cp.validatedBody}
-                </p>
-                <div className="flex flex-col gap-3 sm:flex-row">
-                  <a
-                    href={mailtoDraft}
-                    className="btn-fx btn-fx-primary relative inline-flex h-[46px] items-center justify-center gap-2 overflow-hidden rounded-full border border-[#ff5602] bg-[#ff5602] px-5 font-mono text-[12px] font-bold text-white uppercase transition-all duration-300 hover:bg-[#e04b00]"
-                  >
-                    <Mail className="relative z-10 h-4 w-4" aria-hidden="true" />
-                    <span className="relative z-10">{cp.sendEmailBtn}</span>
-                  </a>
-                  <a
-                    href={whatsappDraft}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-fx btn-fx-outline relative inline-flex h-[46px] items-center justify-center gap-2 overflow-hidden rounded-full border border-white/20 bg-[#141110]/75 px-5 font-mono text-[12px] font-bold text-[#eaeaea] uppercase transition-all duration-300 hover:border-[#ff5602] hover:bg-[#ff5602]/10 hover:text-white"
-                  >
-                    <MessageCircle className="relative z-10 h-4 w-4" aria-hidden="true" />
-                    <span className="relative z-10">{cp.sendWhatsappBtn}</span>
-                  </a>
+                <CheckCircle2
+                  className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400"
+                  aria-hidden="true"
+                />
+                <div className="space-y-1">
+                  <p className="font-display text-[20px] font-semibold leading-tight text-[#eaeaea]">
+                    {lang === 'bn'
+                      ? 'আপনার বার্তা সফলভাবে পাঠানো হয়েছে!'
+                      : lang === 'es'
+                        ? '¡Mensaje enviado con éxito!'
+                        : lang === 'fr'
+                          ? 'Message envoyé avec succès !'
+                          : 'Message Sent Successfully!'}
+                  </p>
+                  <p className="font-body text-[14px] leading-[1.6] text-[#cccccc]">
+                    {settings.autoReplyMessage}
+                  </p>
                 </div>
               </div>
             )}
