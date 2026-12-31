@@ -23,8 +23,14 @@ interface SupabaseTestimonialRow {
   created_at: string
 }
 
+function normalizeHalfRating(raw: unknown): number {
+  const num = Number(raw ?? 5)
+  if (!Number.isFinite(num)) return 5
+  return Math.min(5, Math.max(0.5, Math.round(num * 2) / 2))
+}
+
 function rowToTestimonial(row: SupabaseTestimonialRow): ManagedTestimonial {
-  const safeRating = Math.min(5, Math.max(1, Number(row.rating ?? 5) || 5))
+  const safeRating = normalizeHalfRating(row.rating)
   return {
     id: row.id,
     clientName: String(row.client_name ?? ''),
@@ -58,7 +64,7 @@ export async function saveTestimonial(
   const payload = {
     client_name: item.clientName.trim(),
     business_name: item.businessName.trim(),
-    rating: Math.min(5, Math.max(1, Math.round(item.rating || 5))),
+    rating: normalizeHalfRating(item.rating),
     avatar_url: sanitizeUrl(item.avatarUrl),
     review_text: item.reviewText.trim(),
     sort_order: Number.isFinite(Number(item.sortOrder)) ? Number(item.sortOrder) : 0,

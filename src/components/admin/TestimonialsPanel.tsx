@@ -6,7 +6,6 @@ import {
   Plus,
   RefreshCw,
   Save,
-  Star,
   Trash2,
   Upload,
   X,
@@ -19,6 +18,7 @@ import {
   saveTestimonial,
   type ManagedTestimonial,
 } from '../../lib/testimonialsApi'
+import { StarRating } from '../StarRating'
 
 interface TestimonialsPanelProps {
   onToast: (type: 'success' | 'error', message: string) => void
@@ -217,30 +217,47 @@ export function TestimonialsPanel({ onToast, adminLang = 'en' }: TestimonialsPan
             />
           </div>
 
-          {/* Clickable Star Rating */}
+          {/* Clickable Half-Star Rating */}
           <div>
             <span className={labelClass}>{tr.ratingLabel}</span>
-            <div className="flex h-[46px] items-center gap-2 rounded-[12px] border border-[#222222] bg-[#050505] px-4">
-              {[1, 2, 3, 4, 5].map((star) => (
+            <div className="flex h-[46px] items-center gap-3 rounded-[12px] border border-[#222222] bg-[#050505] px-4">
+              <StarRating
+                rating={form.rating}
+                size="md"
+                interactive
+                onChange={(next) => setForm({ ...form, rating: next })}
+              />
+              <div className="ml-auto flex items-center gap-2">
                 <button
-                  key={star}
                   type="button"
-                  onClick={() => setForm({ ...form, rating: star })}
-                  aria-label={`${star} star`}
-                  className="cursor-pointer transition-transform hover:scale-110"
+                  onClick={() =>
+                    setForm({
+                      ...form,
+                      rating: Math.max(0.5, Math.round((form.rating - 0.5) * 2) / 2),
+                    })
+                  }
+                  aria-label="Decrease rating by 0.5"
+                  className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-[#222222] font-mono text-[12px] text-[#cccccc] hover:border-[#eab308] hover:text-[#eab308]"
                 >
-                  <Star
-                    className={`h-5 w-5 ${
-                      star <= form.rating
-                        ? 'fill-[#ff5602] text-[#ff5602]'
-                        : 'text-[#555555]'
-                    }`}
-                  />
+                  -
                 </button>
-              ))}
-              <span className="ml-auto font-mono text-[12px] font-bold text-[#ff5602]">
-                {form.rating}.0 / 5
-              </span>
+                <span className="min-w-[54px] text-center font-mono text-[12px] font-bold text-[#eab308]">
+                  {form.rating.toFixed(1)} / 5
+                </span>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setForm({
+                      ...form,
+                      rating: Math.min(5, Math.round((form.rating + 0.5) * 2) / 2),
+                    })
+                  }
+                  aria-label="Increase rating by 0.5"
+                  className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-[#222222] font-mono text-[12px] text-[#cccccc] hover:border-[#eab308] hover:text-[#eab308]"
+                >
+                  +
+                </button>
+              </div>
             </div>
           </div>
 
@@ -367,17 +384,11 @@ export function TestimonialsPanel({ onToast, adminLang = 'en' }: TestimonialsPan
             >
               <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-3">
                 <div className="flex shrink-0 items-center justify-between gap-2">
-                  <div className="flex items-center gap-1">
-                    {[1, 2, 3, 4, 5].map((star) => (
-                      <Star
-                        key={star}
-                        className={`h-4 w-4 ${
-                          star <= item.rating
-                            ? 'fill-[#ff5602] text-[#ff5602]'
-                            : 'text-[#555555]'
-                        }`}
-                      />
-                    ))}
+                  <div className="flex items-center gap-2">
+                    <StarRating rating={item.rating} size="sm" />
+                    <span className="font-mono text-[11px] font-semibold text-[#eab308]">
+                      {item.rating.toFixed(1)}
+                    </span>
                   </div>
                   <span className="font-mono text-[10px] text-[#888888] uppercase">
                     {tx.orderLabel}: {item.sortOrder}

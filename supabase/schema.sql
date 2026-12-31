@@ -243,7 +243,7 @@ create table if not exists public.testimonials (
   id uuid primary key default gen_random_uuid(),
   client_name text not null,
   business_name text not null default '',
-  rating integer not null default 5 check (rating >= 1 and rating <= 5),
+  rating numeric(2,1) not null default 5.0 check (rating >= 0.5 and rating <= 5.0),
   avatar_url text not null default '',
   review_text text not null,
   sort_order integer not null default 0,

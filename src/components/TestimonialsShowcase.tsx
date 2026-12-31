@@ -1,9 +1,10 @@
 import { useEffect, useState, type WheelEvent } from 'react'
-import { ArrowRight, MessageSquare, Star } from 'lucide-react'
+import { ArrowRight, MessageSquare } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import { TESTIMONIALS } from '../data/siteData'
 import { fetchTestimonials, type ManagedTestimonial } from '../lib/testimonialsApi'
 import { ButtonLink } from './Button'
+import { StarRating } from './StarRating'
 import { WindowDots } from './WindowDots'
 
 function ReviewCard({ item }: { item: ManagedTestimonial }) {
@@ -25,21 +26,11 @@ function ReviewCard({ item }: { item: ManagedTestimonial }) {
   return (
     <article className="review-card spotlight-card flex h-[250px] w-[310px] shrink-0 flex-col justify-between gap-4 rounded-[20px] border border-[#222222] bg-[#0e0e0e] p-6 sm:h-[260px] sm:w-[370px] md:p-7">
       <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-3">
-        <div
-          className="flex shrink-0 items-center gap-1"
-          aria-label={`${item.rating} out of 5 stars`}
-        >
-          {[1, 2, 3, 4, 5].map((star) => (
-            <Star
-              key={star}
-              className={`h-4 w-4 ${
-                star <= item.rating
-                  ? 'fill-[#ff5602] text-[#ff5602]'
-                  : 'text-[#444444]'
-              }`}
-              aria-hidden="true"
-            />
-          ))}
+        <div className="flex shrink-0 items-center justify-between gap-2">
+          <StarRating rating={item.rating} size="sm" />
+          <span className="font-mono text-[11px] font-semibold text-[#eab308]">
+            {item.rating.toFixed(1)}
+          </span>
         </div>
 
         <div
