@@ -399,20 +399,10 @@
   transition-duration: 0.2s !important;
 }
 
-/* Mobile & tablet GPU fast-path: keep animations silky 60fps without blur/repaint lag */
+/* Mobile & tablet GPU fast-path: keep ALL animations (including Hero shimmer + float) silky 60fps */
 @media (max-width: 1023px), (pointer: coarse) {
   .hero-name-wordmark {
     filter: none;
-    background-position: 48% 50%;
-    animation: none;
-  }
-
-  .hero-word-left {
-    animation: hero-word-float-left 5.2s ease-in-out infinite;
-  }
-
-  .hero-word-right {
-    animation: hero-word-float-right 5.2s ease-in-out infinite;
   }
 
   .bg-page-grid {
