@@ -57,7 +57,17 @@ export function ContactPage() {
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
       next.email = cp.errEmailInvalid
     }
-    if (!form.subject.trim()) next.subject = cp.errSubject
+    const rawUrl = form.subject.trim()
+    if (rawUrl) {
+      const normalized = /^https?:\/\//i.test(rawUrl) ? rawUrl : `https://${rawUrl}`
+      try {
+        const parsed = new URL(normalized)
+        if (!parsed.hostname.includes('.')) next.subject = cp.errSubject
+      } catch {
+        next.subject = cp.errSubject
+      }
+    }
+    if (!form.projectType.trim()) next.projectType = cp.projectType
     if (!form.details.trim() || form.details.trim().length < 10) {
       next.details = cp.errDetails
     }
@@ -72,20 +82,29 @@ export function ContactPage() {
       return
     }
     setSubmitting(true)
-    const result = await submitInquiry(form)
+    const websiteLine = form.subject.trim() ? `\nWebsite URL: ${form.subject.trim()}` : ''
+    const result = await submitInquiry({
+      ...form,
+      subject: form.projectType,
+      details: `${form.details.trim()}${websiteLine}`,
+    })
     setSubmitting(false)
     setSavedToInbox(result.savedToDb)
     setSubmittedNotice(true)
   }
 
   const mailtoDraft = `mailto:${settings.contactEmail}?subject=${encodeURIComponent(
-    form.subject || `Project Inquiry: ${form.projectType}`
+    `Project Inquiry: ${form.projectType}`
   )}&body=${encodeURIComponent(
-    `Name: ${form.fullName}\nEmail: ${form.email}\nProject Type: ${form.projectType}\n\nProject Details:\n${form.details}`
+    `Name: ${form.fullName}\nEmail: ${form.email}\nService: ${form.projectType}${
+      form.subject.trim() ? `\nWebsite URL: ${form.subject.trim()}` : ''
+    }\n\nProject Details:\n${form.details}`
   )}`
 
   const whatsappDraft = `${buildWhatsappUrl(settings.contactWhatsapp)}?text=${encodeURIComponent(
-    `Hi ${SITE_INFO.fullName},\nName: ${form.fullName}\nProject Type: ${form.projectType}\nSubject: ${form.subject}\n\nDetails: ${form.details}`
+    `Hi ${SITE_INFO.fullName},\nName: ${form.fullName}\nService: ${form.projectType}${
+      form.subject.trim() ? `\nWebsite URL: ${form.subject.trim()}` : ''
+    }\n\nDetails: ${form.details}`
   )}`
 
   const breadcrumbSchema = {
@@ -213,7 +232,6 @@ export function ContactPage() {
               <p className="font-mono text-[12px] tracking-[-0.02em] text-[#ff5602] uppercase">
                 {cp.formTag}
               </p>
-              <span className="font-mono text-[11px] text-[#888888]">{cp.setupReady}</span>
             </div>
 
             <form onSubmit={handleSubmit} noValidate className="space-y-5">
@@ -228,6 +246,7 @@ export function ContactPage() {
                   <input
                     id="fullName"
                     type="text"
+                    required
                     value={form.fullName}
                     onChange={(e) => setForm({ ...form, fullName: e.target.value })}
                     placeholder={cp.fullNamePlaceholder}
@@ -248,6 +267,7 @@ export function ContactPage() {
                   <input
                     id="email"
                     type="email"
+                    required
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
                     placeholder="you@example.com"
@@ -269,7 +289,7 @@ export function ContactPage() {
                   </label>
                   <input
                     id="subject"
-                    type="text"
+                    type="url"
                     value={form.subject}
                     onChange={(e) => setForm({ ...form, subject: e.target.value })}
                     placeholder={cp.subjectPlaceholder}
@@ -289,6 +309,7 @@ export function ContactPage() {
                   </label>
                   <select
                     id="projectType"
+                    required
                     value={form.projectType}
                     onChange={(e) => setForm({ ...form, projectType: e.target.value })}
                     className="w-full rounded-[12px] border border-[#222222] bg-[#050505] px-4 py-3 font-body text-[14px] text-[#eaeaea] focus:border-[#ff5602] focus:outline-none"
@@ -312,6 +333,7 @@ export function ContactPage() {
                 <textarea
                   id="details"
                   rows={5}
+                  required
                   value={form.details}
                   onChange={(e) => setForm({ ...form, details: e.target.value })}
                   placeholder={cp.projectDetailsPlaceholder}
@@ -359,10 +381,6 @@ export function ContactPage() {
                 </div>
               </div>
             )}
-
-            <p className="mt-5 font-mono text-[11px] leading-[1.55] text-[#888888]">
-              {cp.formNote}
-            </p>
           </div>
         </div>
       </section>

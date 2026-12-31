@@ -1,4 +1,4 @@
-import { useEffect, useState, type WheelEvent } from 'react'
+import { useEffect, useRef, useState, type WheelEvent } from 'react'
 import { ArrowRight, MessageSquare } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import { TESTIMONIALS } from '../data/siteData'
@@ -9,6 +9,21 @@ import { WindowDots } from './WindowDots'
 
 function ReviewCard({ item }: { item: ManagedTestimonial }) {
   const initial = (item.clientName.trim().charAt(0) || 'C').toUpperCase()
+  const scrollRef = useRef<HTMLDivElement | null>(null)
+  const [hasMoreBelow, setHasMoreBelow] = useState(false)
+
+  const syncScrollCue = () => {
+    const el = scrollRef.current
+    if (!el) return
+    const remaining = el.scrollHeight - el.clientHeight - el.scrollTop
+    setHasMoreBelow(remaining > 6)
+  }
+
+  useEffect(() => {
+    syncScrollCue()
+    window.addEventListener('resize', syncScrollCue, { passive: true })
+    return () => window.removeEventListener('resize', syncScrollCue)
+  }, [item.reviewText])
 
   const handleReviewWheel = (e: WheelEvent<HTMLDivElement>) => {
     const el = e.currentTarget
@@ -34,10 +49,21 @@ function ReviewCard({ item }: { item: ManagedTestimonial }) {
         </div>
 
         <div
+          ref={scrollRef}
+          onScroll={syncScrollCue}
           onWheel={handleReviewWheel}
+          style={
+            hasMoreBelow
+              ? {
+                  maskImage: 'linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%)',
+                  WebkitMaskImage:
+                    'linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%)',
+                }
+              : undefined
+          }
           className="review-scroll min-h-0 flex-1 overflow-y-auto overscroll-auto pr-2"
         >
-          <p className="font-body text-[14px] leading-[1.68] whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-[#cccccc]">
+          <p className="pb-1 font-body text-[14px] leading-[1.68] whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-[#cccccc]">
             &ldquo;{item.reviewText}&rdquo;
           </p>
         </div>

@@ -48,10 +48,10 @@ export const SITE_INFO = {
   whatsappUrl: 'https://wa.me/8801630380805',
   portfolioUrl: 'https://mdnayeemshikder.com',
   socials: [
-    { label: 'Facebook', url: 'https://facebook.com/mdnayeemshikderr' },
+    { label: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61596313277050' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/mdnayeemshikder/' },
     { label: 'X / Twitter', url: 'https://x.com/mdnayeemshikder' },
     { label: 'Instagram', url: 'https://www.instagram.com/mdnayeemshikderr/' },
-    { label: 'Behance', url: 'https://behance.net/mdnayeemshikderr' },
   ],
   heroVisualImage: '/images/nayeem-portrait-cutout.png?v=2',
   heroVisualAlt: 'Portrait of Nayeem Shikder, Web Developer & Web Solutions Specialist',
