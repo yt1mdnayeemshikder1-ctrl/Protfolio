@@ -931,6 +931,35 @@ html:not(.theme-light) .window-dots-label {
   font-weight: 600;
 }
 
+/* Review Card inner scrollbar: slim by default, glows #ff5602 orange on card hover */
+.review-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #363636 transparent;
+}
+
+.review-card:hover .review-scroll {
+  scrollbar-color: #ff5602 transparent;
+}
+
+.review-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.review-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.review-scroll::-webkit-scrollbar-thumb {
+  background: #363636;
+  border-radius: 9999px;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.review-card:hover .review-scroll::-webkit-scrollbar-thumb {
+  background: #ff5602;
+  box-shadow: 0 0 8px rgba(255, 86, 2, 0.7);
+}
+
 /* Scrollbar styling */
 ::-webkit-scrollbar {
   width: 8px;

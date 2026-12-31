@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type WheelEvent } from 'react'
 import { ArrowRight, MessageSquare, Star } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import { TESTIMONIALS } from '../data/siteData'
@@ -9,8 +9,21 @@ import { WindowDots } from './WindowDots'
 function ReviewCard({ item }: { item: ManagedTestimonial }) {
   const initial = (item.clientName.trim().charAt(0) || 'C').toUpperCase()
 
+  const handleReviewWheel = (e: WheelEvent<HTMLDivElement>) => {
+    const el = e.currentTarget
+    const maxScroll = el.scrollHeight - el.clientHeight
+    if (maxScroll <= 2) return
+    const scrollingDown = e.deltaY > 0
+    const atBottom = el.scrollTop >= maxScroll - 2
+    const atTop = el.scrollTop <= 2
+    // Intercept Lenis only while the review text can still scroll in this direction
+    if ((scrollingDown && !atBottom) || (!scrollingDown && !atTop)) {
+      e.stopPropagation()
+    }
+  }
+
   return (
-    <article className="spotlight-card flex h-[250px] w-[310px] shrink-0 flex-col justify-between gap-4 rounded-[20px] border border-[#222222] bg-[#0e0e0e] p-6 sm:h-[260px] sm:w-[370px] md:p-7">
+    <article className="review-card spotlight-card flex h-[250px] w-[310px] shrink-0 flex-col justify-between gap-4 rounded-[20px] border border-[#222222] bg-[#0e0e0e] p-6 sm:h-[260px] sm:w-[370px] md:p-7">
       <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-3">
         <div
           className="flex shrink-0 items-center gap-1"
@@ -29,7 +42,10 @@ function ReviewCard({ item }: { item: ManagedTestimonial }) {
           ))}
         </div>
 
-        <div className="min-h-0 flex-1 overflow-y-auto pr-1.5">
+        <div
+          onWheel={handleReviewWheel}
+          className="review-scroll min-h-0 flex-1 overflow-y-auto overscroll-auto pr-2"
+        >
           <p className="font-body text-[14px] leading-[1.68] whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-[#cccccc]">
             &ldquo;{item.reviewText}&rdquo;
           </p>
