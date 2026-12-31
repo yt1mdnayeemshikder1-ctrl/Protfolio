@@ -9,6 +9,7 @@ import {
   Download,
   ExternalLink,
   FolderKanban,
+  GripVertical,
   LayoutDashboard,
   Loader2,
   Lock,
@@ -40,6 +41,7 @@ import {
   deleteProjectFromSupabase,
   fetchProjectsFromSupabase,
   importProjectsToSupabase,
+  reorderProjectsInSupabase,
   saveProjectToSupabase,
   seedDefaultProjectsToSupabase,
   slugifyProjectTitle,
@@ -91,6 +93,8 @@ export function AdminPage() {
     'All Projects'
   )
   const [editingProject, setEditingProject] = useState<ManagedProject | null>(null)
+  const [draggingProjectId, setDraggingProjectId] = useState<string | null>(null)
+  const [dragOverProjectId, setDragOverProjectId] = useState<string | null>(null)
   const [deleteTarget, setDeleteTarget] = useState<ManagedProject | null>(null)
   const [deleting, setDeleting] = useState(false)
   const [seeding, setSeeding] = useState(false)
@@ -530,6 +534,38 @@ export function AdminPage() {
     setEditingProject(null)
     setActiveTab('editor')
     setSidebarOpen(false)
+  }
+
+  const handleProjectDrop = async (targetId: string) => {
+    const sourceId = draggingProjectId
+    setDraggingProjectId(null)
+    setDragOverProjectId(null)
+    if (!sourceId || sourceId === targetId) return
+    const fromIdx = projects.findIndex((p) => p.id === sourceId)
+    const toIdx = projects.findIndex((p) => p.id === targetId)
+    if (fromIdx === -1 || toIdx === -1) return
+
+    const prevProjects = projects
+    const reordered = [...projects]
+    const [moved] = reordered.splice(fromIdx, 1)
+    reordered.splice(toIdx, 0, moved)
+    const updated = reordered.map((p, idx) => ({ ...p, sortOrder: (idx + 1) * 10 }))
+    setProjects(updated)
+
+    try {
+      const ids = updated.map((p) => p.id).filter((id): id is string => Boolean(id))
+      await reorderProjectsInSupabase(ids)
+      await refreshProjects()
+      showToast(
+        'success',
+        adminLang === 'bn'
+          ? 'প্রজেক্টের ক্রম আপডেট হয়েছে!'
+          : 'Project order updated on your live site!'
+      )
+    } catch (err) {
+      setProjects(prevProjects)
+      showToast('error', err instanceof Error ? err.message : 'Reorder failed.')
+    }
   }
 
   const openEditProject = (project: ManagedProject) => {
@@ -992,16 +1028,61 @@ export function AdminPage() {
                 </div>
               ) : (
                 <div className="space-y-3">
-                  {filteredProjects.map((project) => (
+                  <p className="font-mono text-[11px] text-[#888888]">
+                    {adminLang === 'bn'
+                      ? '⋮⋮ মাউস দিয়ে ধরে টেনে প্রজেক্টগুলোর ক্রম পরিবর্তন করুন — সাথে সাথে লাইভ সাইটে আপডেট হবে।'
+                      : '⋮⋮ Drag and drop cards to reorder — changes update instantly on your live site.'}
+                  </p>
+                  {filteredProjects.map((project) => {
+                    const pid = project.id ?? project.slug
+                    const canDrag =
+                      Boolean(project.id) && !searchQuery.trim() && categoryFilter === 'All Projects'
+                    const isOver = dragOverProjectId === pid && draggingProjectId !== pid
+                    return (
                     <article
-                      key={project.id ?? project.slug}
-                      className="flex flex-col gap-4 rounded-[18px] border border-[#222222] bg-[#0e0e0e] p-4 transition-colors hover:border-[#ff5602]/50 md:flex-row md:items-center"
+                      key={pid}
+                      draggable={canDrag}
+                      onDragStart={() => {
+                        if (canDrag && project.id) setDraggingProjectId(project.id)
+                      }}
+                      onDragOver={(e) => {
+                        if (!canDrag || !project.id) return
+                        e.preventDefault()
+                        setDragOverProjectId(project.id)
+                      }}
+                      onDragLeave={() => {
+                        if (dragOverProjectId === pid) setDragOverProjectId(null)
+                      }}
+                      onDrop={(e) => {
+                        e.preventDefault()
+                        if (canDrag && project.id) void handleProjectDrop(project.id)
+                      }}
+                      onDragEnd={() => {
+                        setDraggingProjectId(null)
+                        setDragOverProjectId(null)
+                      }}
+                      className={`flex flex-col gap-4 rounded-[18px] border bg-[#0e0e0e] p-4 transition-all md:flex-row md:items-center ${
+                        isOver
+                          ? 'border-[#ff5602] ring-2 ring-[#ff5602]/30'
+                          : 'border-[#222222] hover:border-[#ff5602]/50'
+                      } ${draggingProjectId === pid ? 'opacity-50' : ''} ${
+                        canDrag ? 'cursor-grab active:cursor-grabbing' : ''
+                      }`}
                     >
+                      {canDrag && (
+                        <div
+                          className="hidden shrink-0 items-center text-[#666666] md:flex"
+                          aria-hidden="true"
+                        >
+                          <GripVertical className="h-5 w-5" />
+                        </div>
+                      )}
                       <div className="aspect-[1.82/1] w-full shrink-0 overflow-hidden rounded-[12px] border border-[#222222] bg-[#050505] md:w-[160px]">
                         {project.coverImage && (
                           <img
                             src={project.coverImage}
                             alt={project.coverAlt}
+                            draggable={false}
                             className="h-full w-full object-cover"
                           />
                         )}
@@ -1020,9 +1101,6 @@ export function AdminPage() {
                             }`}
                           >
                             {project.isPlaceholder ? a.placeholder : a.live}
-                          </span>
-                          <span className="font-mono text-[10px] text-[#666666]">
-                            {a.orderLabel}: {project.sortOrder ?? 0}
                           </span>
                         </div>
 
@@ -1070,7 +1148,8 @@ export function AdminPage() {
                         </button>
                       </div>
                     </article>
-                  ))}
+                    )
+                  })}
                 </div>
               )}
             </div>

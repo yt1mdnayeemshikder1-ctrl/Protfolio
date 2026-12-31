@@ -96,3 +96,13 @@ export async function deleteTestimonial(id: string): Promise<void> {
   const { error } = await supabase.from('testimonials').delete().eq('id', id)
   if (error) throw new Error(error.message)
 }
+
+export async function reorderTestimonials(orderedIds: string[]): Promise<void> {
+  if (!supabase) throw new Error('Supabase is not configured.')
+  const updates = orderedIds.map((id, idx) =>
+    supabase!.from('testimonials').update({ sort_order: (idx + 1) * 10 }).eq('id', id)
+  )
+  const results = await Promise.all(updates)
+  const firstError = results.find((r) => r.error)?.error
+  if (firstError) throw new Error(firstError.message)
+}

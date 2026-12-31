@@ -62,7 +62,7 @@ export function ProjectEditorForm({
   const [category, setCategory] = useState<ProjectCategory>(initialProject?.category ?? 'WordPress')
   const [badgeLabel, setBadgeLabel] = useState(initialProject?.badgeLabel ?? 'WORDPRESS · LIVE')
   const [isPlaceholder, setIsPlaceholder] = useState(initialProject?.isPlaceholder ?? false)
-  const [sortOrder, setSortOrder] = useState(initialProject?.sortOrder ?? nextSortOrder)
+  const [sortOrder] = useState(initialProject?.sortOrder ?? nextSortOrder)
   const [liveUrl, setLiveUrl] = useState(initialProject?.liveUrl ?? '')
   const [shortDescription, setShortDescription] = useState(initialProject?.shortDescription ?? '')
 
@@ -632,19 +632,6 @@ export function ProjectEditorForm({
                 onChange={(e) => setBadgeLabel(e.target.value)}
                 placeholder="WORDPRESS · LIVE"
                 className={`${inputClass} font-mono text-[12px] uppercase`}
-              />
-            </div>
-
-            <div>
-              <label htmlFor="proj-order" className={labelClass}>
-                {ed.orderLabel}
-              </label>
-              <input
-                id="proj-order"
-                type="number"
-                value={sortOrder}
-                onChange={(e) => setSortOrder(Number(e.target.value))}
-                className={`${inputClass} font-mono text-[13px]`}
               />
             </div>
 

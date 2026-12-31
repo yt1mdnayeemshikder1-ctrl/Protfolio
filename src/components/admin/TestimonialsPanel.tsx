@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type ChangeEvent, type FormEvent } from 'react'
 import {
   AlertTriangle,
+  GripVertical,
   Loader2,
   Pencil,
   Plus,
@@ -15,6 +16,7 @@ import { isSupabaseConfigured, uploadProjectImage } from '../../lib/supabase'
 import {
   deleteTestimonial,
   fetchTestimonials,
+  reorderTestimonials,
   saveTestimonial,
   type ManagedTestimonial,
 } from '../../lib/testimonialsApi'
@@ -45,6 +47,39 @@ export function TestimonialsPanel({ onToast, adminLang = 'en' }: TestimonialsPan
   const [form, setForm] = useState<ManagedTestimonial>(EMPTY_FORM)
   const [uploading, setUploading] = useState(false)
   const [saving, setSaving] = useState(false)
+  const [draggingId, setDraggingId] = useState<string | null>(null)
+  const [dragOverId, setDragOverId] = useState<string | null>(null)
+
+  const handleDrop = async (targetId: string) => {
+    const sourceId = draggingId
+    setDraggingId(null)
+    setDragOverId(null)
+    if (!sourceId || sourceId === targetId) return
+    const fromIdx = items.findIndex((i) => i.id === sourceId)
+    const toIdx = items.findIndex((i) => i.id === targetId)
+    if (fromIdx === -1 || toIdx === -1) return
+
+    const prevItems = items
+    const reordered = [...items]
+    const [moved] = reordered.splice(fromIdx, 1)
+    reordered.splice(toIdx, 0, moved)
+    const updated = reordered.map((item, idx) => ({ ...item, sortOrder: (idx + 1) * 10 }))
+    setItems(updated)
+
+    try {
+      const ids = updated.map((i) => i.id).filter((id): id is string => Boolean(id))
+      await reorderTestimonials(ids)
+      onToast(
+        'success',
+        adminLang === 'bn'
+          ? 'রিভিউয়ের ক্রম আপডেট হয়েছে!'
+          : 'Review order updated on your live site!'
+      )
+    } catch (err) {
+      setItems(prevItems)
+      onToast('error', err instanceof Error ? err.message : 'Reorder failed.')
+    }
+  }
 
   const loadData = useCallback(async () => {
     setLoading(true)
@@ -218,7 +253,7 @@ export function TestimonialsPanel({ onToast, adminLang = 'en' }: TestimonialsPan
           </div>
 
           {/* Clickable Half-Star Rating */}
-          <div>
+          <div className="md:col-span-2">
             <span className={labelClass}>{tr.ratingLabel}</span>
             <div className="flex h-[46px] items-center gap-3 rounded-[12px] border border-[#222222] bg-[#050505] px-4">
               <StarRating
@@ -259,19 +294,6 @@ export function TestimonialsPanel({ onToast, adminLang = 'en' }: TestimonialsPan
                 </button>
               </div>
             </div>
-          </div>
-
-          <div>
-            <label htmlFor="rev-order" className={labelClass}>
-              {tr.orderLabel}
-            </label>
-            <input
-              id="rev-order"
-              type="number"
-              value={form.sortOrder}
-              onChange={(e) => setForm({ ...form, sortOrder: Number(e.target.value) })}
-              className={`${inputClass} font-mono text-[13px]`}
-            />
           </div>
 
           {/* Client Avatar Upload + URL */}
@@ -376,11 +398,46 @@ export function TestimonialsPanel({ onToast, adminLang = 'en' }: TestimonialsPan
           {tr.empty}
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {items.map((item) => (
+        <div className="space-y-3">
+          <p className="font-mono text-[11px] text-[#888888]">
+            {adminLang === 'bn'
+              ? '⋮⋮ মাউস দিয়ে ধরে টেনে রিভিউগুলোর ক্রম পরিবর্তন করুন — সাথে সাথে লাইভ সাইটে আপডেট হবে।'
+              : '⋮⋮ Drag and drop cards to reorder — changes update instantly on your live site.'}
+          </p>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {items.map((item) => {
+            const tid = item.id ?? item.clientName
+            const isOver = dragOverId === tid && draggingId !== tid
+            return (
             <article
-              key={item.id ?? item.clientName}
-              className="flex h-[240px] min-w-0 flex-col justify-between gap-4 overflow-hidden rounded-[20px] border border-[#222222] bg-[#0e0e0e] p-5"
+              key={tid}
+              draggable={Boolean(item.id)}
+              onDragStart={() => {
+                if (item.id) setDraggingId(item.id)
+              }}
+              onDragOver={(e) => {
+                if (!item.id) return
+                e.preventDefault()
+                setDragOverId(item.id)
+              }}
+              onDragLeave={() => {
+                if (dragOverId === tid) setDragOverId(null)
+              }}
+              onDrop={(e) => {
+                e.preventDefault()
+                if (item.id) void handleDrop(item.id)
+              }}
+              onDragEnd={() => {
+                setDraggingId(null)
+                setDragOverId(null)
+              }}
+              className={`flex h-[240px] min-w-0 flex-col justify-between gap-4 overflow-hidden rounded-[20px] border bg-[#0e0e0e] p-5 transition-all ${
+                isOver
+                  ? 'border-[#ff5602] ring-2 ring-[#ff5602]/30'
+                  : 'border-[#222222] hover:border-[#ff5602]/50'
+              } ${draggingId === tid ? 'opacity-50' : ''} ${
+                item.id ? 'cursor-grab active:cursor-grabbing' : ''
+              }`}
             >
               <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-3">
                 <div className="flex shrink-0 items-center justify-between gap-2">
@@ -390,9 +447,7 @@ export function TestimonialsPanel({ onToast, adminLang = 'en' }: TestimonialsPan
                       {item.rating.toFixed(1)}
                     </span>
                   </div>
-                  <span className="font-mono text-[10px] text-[#888888] uppercase">
-                    {tx.orderLabel}: {item.sortOrder}
-                  </span>
+                  <GripVertical className="h-4 w-4 text-[#666666]" aria-hidden="true" />
                 </div>
                 <div className="min-h-0 flex-1 overflow-y-auto pr-1.5">
                   <p className="font-body text-[14px] leading-[1.6] whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-[#cccccc]">
@@ -443,7 +498,9 @@ export function TestimonialsPanel({ onToast, adminLang = 'en' }: TestimonialsPan
                 </div>
               </div>
             </article>
-          ))}
+            )
+          })}
+          </div>
         </div>
       )}
     </div>

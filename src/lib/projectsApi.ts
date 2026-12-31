@@ -236,3 +236,15 @@ export async function importProjectsToSupabase(items: ManagedProject[]): Promise
   if (error) throw new Error(error.message)
   return (data as SupabaseProjectRow[]).map(rowToProject)
 }
+
+export async function reorderProjectsInSupabase(orderedIds: string[]): Promise<void> {
+  if (!supabase) {
+    throw new Error('Supabase is not configured.')
+  }
+  const updates = orderedIds.map((id, idx) =>
+    supabase!.from('projects').update({ sort_order: (idx + 1) * 10 }).eq('id', id)
+  )
+  const results = await Promise.all(updates)
+  const firstError = results.find((r) => r.error)?.error
+  if (firstError) throw new Error(firstError.message)
+}
