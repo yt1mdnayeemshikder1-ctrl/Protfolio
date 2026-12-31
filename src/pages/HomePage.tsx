@@ -70,7 +70,9 @@ export function HomePage() {
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (prefersReduced) return
 
-    // Silky-smooth lerped scroll parallax for Hero (backdrop, name, portrait, CTAs)
+    // Silky-smooth scroll parallax for Hero (backdrop, name, portrait, CTAs)
+    const isTouchOrCompact =
+      window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 1024
     let scrollRafId = 0
     let targetScrollY = window.scrollY
     let smoothScrollY = window.scrollY
@@ -81,28 +83,33 @@ export function HomePage() {
         scrollRafId = 0
         return
       }
-      smoothScrollY += (targetScrollY - smoothScrollY) * 0.14
+      if (isTouchOrCompact) {
+        // 1:1 finger-synced GPU parallax on phone & tablet (zero lerp lag)
+        smoothScrollY = targetScrollY
+      } else {
+        smoothScrollY += (targetScrollY - smoothScrollY) * 0.14
+      }
       const height = hero.offsetHeight || window.innerHeight
       const p = Math.max(0, Math.min(1, smoothScrollY / height))
 
       if (heroBgRef.current) {
-        heroBgRef.current.style.transform = `translate3d(0, ${(p * 110).toFixed(1)}px, 0) scale(${(1 + p * 0.08).toFixed(3)})`
-        heroBgRef.current.style.opacity = `${(1 - p * 0.5).toFixed(3)}`
+        heroBgRef.current.style.transform = `translate3d(0, ${(p * (isTouchOrCompact ? 76 : 110)).toFixed(1)}px, 0) scale(${(1 + p * 0.06).toFixed(3)})`
+        heroBgRef.current.style.opacity = `${(1 - p * 0.45).toFixed(3)}`
       }
       if (heroTextRef.current) {
-        heroTextRef.current.style.transform = `translate3d(0, ${(p * -88).toFixed(1)}px, 0) scale(${(1 + p * 0.06).toFixed(3)})`
-        heroTextRef.current.style.opacity = `${Math.max(0, 1 - p * 1.2).toFixed(3)}`
+        heroTextRef.current.style.transform = `translate3d(0, ${(p * (isTouchOrCompact ? -58 : -88)).toFixed(1)}px, 0) scale(${(1 + p * 0.05).toFixed(3)})`
+        heroTextRef.current.style.opacity = `${Math.max(0, 1 - p * 1.15).toFixed(3)}`
       }
       if (heroPortraitRef.current) {
-        heroPortraitRef.current.style.transform = `translate3d(0, ${(p * 96).toFixed(1)}px, 0) scale(${(1 - p * 0.09).toFixed(3)})`
-        heroPortraitRef.current.style.opacity = `${Math.max(0, 1 - p * 0.92).toFixed(3)}`
+        heroPortraitRef.current.style.transform = `translate3d(0, ${(p * (isTouchOrCompact ? 64 : 96)).toFixed(1)}px, 0) scale(${(1 - p * 0.07).toFixed(3)})`
+        heroPortraitRef.current.style.opacity = `${Math.max(0, 1 - p * 0.9).toFixed(3)}`
       }
       if (heroContentRef.current) {
-        heroContentRef.current.style.transform = `translate3d(0, ${(p * -48).toFixed(1)}px, 0)`
-        heroContentRef.current.style.opacity = `${Math.max(0, 1 - p * 1.4).toFixed(3)}`
+        heroContentRef.current.style.transform = `translate3d(0, ${(p * (isTouchOrCompact ? -32 : -48)).toFixed(1)}px, 0)`
+        heroContentRef.current.style.opacity = `${Math.max(0, 1 - p * 1.35).toFixed(3)}`
       }
 
-      if (Math.abs(targetScrollY - smoothScrollY) > 0.35) {
+      if (!isTouchOrCompact && Math.abs(targetScrollY - smoothScrollY) > 0.35) {
         scrollRafId = window.requestAnimationFrame(applyHeroScroll)
       } else {
         scrollRafId = 0

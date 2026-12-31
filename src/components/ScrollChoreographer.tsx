@@ -35,13 +35,15 @@ export function ScrollChoreographer() {
     )
     grids.forEach((g) => observer.observe(g))
 
-    // 2. Smooth continuous lerped parallax for `[data-scroll-parallax]` elements
+    // 2. Smooth continuous parallax for `[data-scroll-parallax]` elements
+    const isTouchOrCompact =
+      window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 1024
     const parallaxEls = Array.from(
       document.querySelectorAll<HTMLElement>('[data-scroll-parallax]')
     ).map((el) => ({
       el,
-      speed: Number(el.dataset.scrollParallax || '32'),
-      scaleBoost: Number(el.dataset.scrollScale || '0'),
+      speed: Number(el.dataset.scrollParallax || '32') * (isTouchOrCompact ? 0.6 : 1),
+      scaleBoost: isTouchOrCompact ? 0 : Number(el.dataset.scrollScale || '0'),
       currentY: 0,
       currentScale: 1,
     }))
@@ -53,6 +55,7 @@ export function ScrollChoreographer() {
 
       for (const item of parallaxEls) {
         const rect = item.el.getBoundingClientRect()
+        if (isTouchOrCompact && (rect.bottom < -120 || rect.top > vh + 120)) continue
         // Progress from -1 (below viewport) to 0 (centered) to +1 (above viewport)
         const progress = Math.max(
           -1.2,
@@ -60,6 +63,12 @@ export function ScrollChoreographer() {
         )
         const targetY = progress * item.speed
         const targetScale = item.scaleBoost ? 1 + (1 - Math.abs(progress)) * item.scaleBoost : 1
+
+        if (isTouchOrCompact) {
+          item.currentY = targetY
+          item.el.style.transform = `translate3d(0, ${item.currentY.toFixed(1)}px, 0)`
+          continue
+        }
 
         item.currentY += (targetY - item.currentY) * 0.14
         item.currentScale += (targetScale - item.currentScale) * 0.14
