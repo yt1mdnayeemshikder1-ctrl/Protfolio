@@ -20,7 +20,7 @@ import { Marquee } from '../components/Marquee'
 import { ProjectCard } from '../components/ProjectCard'
 import { Reveal } from '../components/Reveal'
 import { Seo } from '../components/Seo'
-import { WindowDots } from '../components/WindowDots'
+import { TestimonialsShowcase } from '../components/TestimonialsShowcase'
 import { useLanguage } from '../context/LanguageContext'
 import { useProjects } from '../context/ProjectsContext'
 import { LOCALIZED_AUTHOR_NAME } from '../data/projectDetailTranslations'
@@ -28,7 +28,6 @@ import {
   BENEFITS,
   FAQ_ITEMS,
   SITE_INFO,
-  TESTIMONIALS,
   type BenefitItem,
 } from '../data/siteData'
 
@@ -684,58 +683,7 @@ export function HomePage() {
             </p>
           </div>
 
-          {TESTIMONIALS.length === 0 ? (
-            <div
-              data-scroll-parallax="-18"
-              className="spotlight-card no-spotlight-tilt overflow-hidden rounded-[20px] border border-[#222222] bg-[#0e0e0e]"
-            >
-              <WindowDots size="sm" heightClass="h-[37px]" label="CLIENT_FEEDBACK.LOG" />
-              <div className="flex flex-col items-center px-6 py-16 text-center md:px-12 md:py-20">
-                <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-[12px] border border-[#ff5602]/40 bg-[#ff5602]/20">
-                  <MessageSquare className="h-5 w-5 text-[#ff5602]" aria-hidden="true" />
-                </div>
-                <p className="mb-3 font-mono text-[12px] tracking-[-0.02em] text-[#ff5602] uppercase">
-                  {t.testimonials.awaitingTag}
-                </p>
-                <h3 className="text-card-h4 mb-3 max-w-[560px]">
-                  {t.testimonials.placeholderHeading}
-                </h3>
-                <p className="mb-8 max-w-[520px] font-body text-[14px] leading-[1.6] text-[#888888]">
-                  {t.testimonials.placeholderNote}
-                </p>
-                <ButtonLink to="/contact" variant="outline">
-                  {t.testimonials.startConvo}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </ButtonLink>
-              </div>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-              {TESTIMONIALS.map((item) => (
-                <article
-                  key={item.id}
-                  className="flex flex-col justify-between gap-8 rounded-[20px] border border-[#222222] bg-[#0e0e0e] p-8"
-                >
-                  <div className="space-y-4">
-                    {item.metricTag && (
-                      <p className="font-mono text-[12px] text-[#ff5602] uppercase">
-                        [ {item.metricTag} ]
-                      </p>
-                    )}
-                    <p className="font-body text-[14px] leading-[1.65] text-[#cccccc]">
-                      &ldquo;{item.quote}&rdquo;
-                    </p>
-                  </div>
-                  <div className="border-t border-[#222222] pt-4">
-                    <p className="font-display text-[15px] font-medium text-[#eaeaea]">
-                      {item.author}
-                    </p>
-                    <p className="font-mono text-[12px] text-[#888888]">{item.role}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          )}
+          <TestimonialsShowcase />
         </Reveal>
       </section>
 

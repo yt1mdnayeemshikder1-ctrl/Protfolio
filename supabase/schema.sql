@@ -234,3 +234,57 @@ create policy "Authenticated update site settings"
 insert into public.site_settings (id)
 values (1)
 on conflict (id) do nothing;
+
+-- =====================================================================
+-- 5. Client Testimonials / Reviews
+-- =====================================================================
+
+create table if not exists public.testimonials (
+  id uuid primary key default gen_random_uuid(),
+  client_name text not null,
+  business_name text not null default '',
+  rating integer not null default 5 check (rating >= 1 and rating <= 5),
+  avatar_url text not null default '',
+  review_text text not null,
+  sort_order integer not null default 0,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index if not exists testimonials_sort_order_idx
+  on public.testimonials (sort_order asc, created_at desc);
+
+grant select on table public.testimonials to anon, authenticated;
+grant insert, update, delete on table public.testimonials to authenticated;
+
+alter table public.testimonials enable row level security;
+
+drop policy if exists "Public read testimonials" on public.testimonials;
+create policy "Public read testimonials"
+  on public.testimonials
+  for select
+  using (true);
+
+drop policy if exists "Authenticated insert testimonials" on public.testimonials;
+create policy "Authenticated insert testimonials"
+  on public.testimonials
+  for insert
+  to authenticated
+  with check (true);
+
+drop policy if exists "Authenticated update testimonials" on public.testimonials;
+create policy "Authenticated update testimonials"
+  on public.testimonials
+  for update
+  to authenticated
+  using (true)
+  with check (true);
+
+drop policy if exists "Authenticated delete testimonials" on public.testimonials;
+create policy "Authenticated delete testimonials"
+  on public.testimonials
+  for delete
+  to authenticated
+  using (true);
+
+notify pgrst, 'reload schema';

@@ -1,0 +1,438 @@
+import { useCallback, useEffect, useState, type ChangeEvent, type FormEvent } from 'react'
+import {
+  AlertTriangle,
+  Loader2,
+  Pencil,
+  Plus,
+  RefreshCw,
+  Save,
+  Star,
+  Trash2,
+  Upload,
+  X,
+} from 'lucide-react'
+import { ADMIN_TEXT, type AdminLang } from '../../data/adminTranslations'
+import { isSupabaseConfigured, uploadProjectImage } from '../../lib/supabase'
+import {
+  deleteTestimonial,
+  fetchTestimonials,
+  saveTestimonial,
+  type ManagedTestimonial,
+} from '../../lib/testimonialsApi'
+
+interface TestimonialsPanelProps {
+  onToast: (type: 'success' | 'error', message: string) => void
+  adminLang?: AdminLang
+}
+
+const EMPTY_FORM: ManagedTestimonial = {
+  clientName: '',
+  businessName: '',
+  rating: 5,
+  avatarUrl: '',
+  reviewText: '',
+  sortOrder: 10,
+}
+
+export function TestimonialsPanel({ onToast, adminLang = 'en' }: TestimonialsPanelProps) {
+  const tx = ADMIN_TEXT[adminLang]
+  const tr = tx.testimonials
+
+  const [items, setItems] = useState<ManagedTestimonial[]>([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+  const [editingId, setEditingId] = useState<string | undefined>(undefined)
+  const [form, setForm] = useState<ManagedTestimonial>(EMPTY_FORM)
+  const [uploading, setUploading] = useState(false)
+  const [saving, setSaving] = useState(false)
+
+  const loadData = useCallback(async () => {
+    setLoading(true)
+    setError(null)
+    try {
+      const rows = await fetchTestimonials()
+      setItems(rows)
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'Could not load testimonials. Make sure public.testimonials table exists.'
+      )
+    } finally {
+      setLoading(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    let active = true
+    fetchTestimonials()
+      .then((rows) => {
+        if (!active) return
+        setItems(rows)
+        setError(null)
+      })
+      .catch((err: unknown) => {
+        if (!active) return
+        setError(err instanceof Error ? err.message : 'Could not load testimonials.')
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+    return () => {
+      active = false
+    }
+  }, [])
+
+  const resetForm = () => {
+    setEditingId(undefined)
+    setForm({ ...EMPTY_FORM, sortOrder: (items.length + 1) * 10 })
+  }
+
+  const handleEdit = (item: ManagedTestimonial) => {
+    setEditingId(item.id)
+    setForm({ ...item })
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const handleAvatarUpload = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    e.target.value = ''
+    if (!file) return
+    setUploading(true)
+    try {
+      const url = await uploadProjectImage(file, 'testimonials')
+      setForm((prev) => ({ ...prev, avatarUrl: url }))
+      onToast('success', 'Client image uploaded.')
+    } catch (err) {
+      onToast('error', err instanceof Error ? err.message : 'Image upload failed.')
+    } finally {
+      setUploading(false)
+    }
+  }
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault()
+    if (!form.clientName.trim() || !form.reviewText.trim()) {
+      onToast('error', 'Client name and review text are required.')
+      return
+    }
+    setSaving(true)
+    try {
+      await saveTestimonial(form, editingId)
+      await loadData()
+      onToast('success', editingId ? 'Review updated!' : 'Review published live!')
+      resetForm()
+    } catch (err) {
+      onToast('error', err instanceof Error ? err.message : 'Could not save review.')
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  const handleDelete = async (item: ManagedTestimonial) => {
+    if (!item.id) return
+    if (!window.confirm(`Delete review from "${item.clientName}"?`)) return
+    try {
+      await deleteTestimonial(item.id)
+      await loadData()
+      if (editingId === item.id) resetForm()
+      onToast('success', 'Review deleted.')
+    } catch (err) {
+      onToast('error', err instanceof Error ? err.message : 'Delete failed.')
+    }
+  }
+
+  const inputClass =
+    'w-full rounded-[12px] border border-[#222222] bg-[#050505] px-4 py-2.5 font-body text-[14px] text-[#eaeaea] placeholder:text-[#666666] focus:border-[#ff5602] focus:outline-none'
+  const labelClass = 'mb-1.5 block font-mono text-[11px] text-[#888888] uppercase'
+
+  return (
+    <div className="space-y-8">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 className="font-display text-[36px] font-bold leading-none text-[#eaeaea] md:text-[44px]">
+            {tr.title}
+          </h1>
+          <p className="mt-1.5 font-body text-[14px] text-[#888888]">{tr.subtitle}</p>
+        </div>
+        <button
+          type="button"
+          onClick={() => void loadData()}
+          disabled={loading}
+          className="inline-flex h-[42px] cursor-pointer items-center gap-2 rounded-full border border-[#222222] bg-[#0e0e0e] px-4 font-mono text-[11px] text-[#cccccc] uppercase transition-colors hover:border-[#ff5602] hover:text-white disabled:opacity-50"
+        >
+          <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
+          {tx.refresh}
+        </button>
+      </div>
+
+      {/* Add / Edit Form */}
+      <form
+        onSubmit={handleSubmit}
+        className="space-y-5 rounded-[20px] border border-[#222222] bg-[#0e0e0e] p-6"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-display text-[24px] font-semibold text-[#eaeaea]">
+            {editingId ? tr.editHeading : tr.addHeading}
+          </h2>
+          {editingId && (
+            <button
+              type="button"
+              onClick={resetForm}
+              className="inline-flex h-[34px] cursor-pointer items-center gap-1.5 rounded-full border border-[#222222] px-3.5 font-mono text-[10px] text-[#cccccc] uppercase hover:border-[#ff5602]"
+            >
+              <X className="h-3.5 w-3.5" />
+              {tx.cancel}
+            </button>
+          )}
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div>
+            <label htmlFor="rev-name" className={labelClass}>
+              {tr.clientNameLabel}
+            </label>
+            <input
+              id="rev-name"
+              type="text"
+              required
+              value={form.clientName}
+              onChange={(e) => setForm({ ...form, clientName: e.target.value })}
+              placeholder="e.g. Sarah Johnson"
+              className={inputClass}
+            />
+          </div>
+
+          <div>
+            <label htmlFor="rev-business" className={labelClass}>
+              {tr.businessLabel}
+            </label>
+            <input
+              id="rev-business"
+              type="text"
+              value={form.businessName}
+              onChange={(e) => setForm({ ...form, businessName: e.target.value })}
+              placeholder="e.g. Studio North"
+              className={inputClass}
+            />
+          </div>
+
+          {/* Clickable Star Rating */}
+          <div>
+            <span className={labelClass}>{tr.ratingLabel}</span>
+            <div className="flex h-[46px] items-center gap-2 rounded-[12px] border border-[#222222] bg-[#050505] px-4">
+              {[1, 2, 3, 4, 5].map((star) => (
+                <button
+                  key={star}
+                  type="button"
+                  onClick={() => setForm({ ...form, rating: star })}
+                  aria-label={`${star} star`}
+                  className="cursor-pointer transition-transform hover:scale-110"
+                >
+                  <Star
+                    className={`h-5 w-5 ${
+                      star <= form.rating
+                        ? 'fill-[#ff5602] text-[#ff5602]'
+                        : 'text-[#555555]'
+                    }`}
+                  />
+                </button>
+              ))}
+              <span className="ml-auto font-mono text-[12px] font-bold text-[#ff5602]">
+                {form.rating}.0 / 5
+              </span>
+            </div>
+          </div>
+
+          <div>
+            <label htmlFor="rev-order" className={labelClass}>
+              {tr.orderLabel}
+            </label>
+            <input
+              id="rev-order"
+              type="number"
+              value={form.sortOrder}
+              onChange={(e) => setForm({ ...form, sortOrder: Number(e.target.value) })}
+              className={`${inputClass} font-mono text-[13px]`}
+            />
+          </div>
+
+          {/* Client Avatar Upload + URL */}
+          <div className="md:col-span-2">
+            <span className={labelClass}>{tr.imageLabel}</span>
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#222222] bg-[#050505] font-display text-[22px] font-bold text-[#ff5602]">
+                {form.avatarUrl ? (
+                  <img
+                    src={form.avatarUrl}
+                    alt="Client preview"
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  (form.clientName.trim().charAt(0) || 'C').toUpperCase()
+                )}
+              </div>
+              <input
+                type="url"
+                value={form.avatarUrl}
+                onChange={(e) => setForm({ ...form, avatarUrl: e.target.value })}
+                placeholder="https://... (optional)"
+                className={`${inputClass} flex-1 font-mono text-[12px]`}
+              />
+              <label
+                className={`inline-flex h-[42px] shrink-0 items-center justify-center gap-2 rounded-full border border-[#ff5602] px-4 font-mono text-[11px] font-semibold text-[#ff5602] uppercase transition-colors hover:bg-[#ff5602] hover:text-white ${
+                  uploading || !isSupabaseConfigured
+                    ? 'cursor-not-allowed opacity-50'
+                    : 'cursor-pointer'
+                }`}
+              >
+                {uploading ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                ) : (
+                  <Upload className="h-3.5 w-3.5" />
+                )}
+                {tr.uploadPhoto}
+                <input
+                  type="file"
+                  accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"
+                  disabled={uploading || !isSupabaseConfigured}
+                  onChange={handleAvatarUpload}
+                  className="sr-only"
+                />
+              </label>
+            </div>
+          </div>
+
+          <div className="md:col-span-2">
+            <label htmlFor="rev-text" className={labelClass}>
+              {tr.reviewLabel}
+            </label>
+            <textarea
+              id="rev-text"
+              rows={3}
+              required
+              value={form.reviewText}
+              onChange={(e) => setForm({ ...form, reviewText: e.target.value })}
+              placeholder="Write the client's genuine feedback..."
+              className={inputClass}
+            />
+          </div>
+        </div>
+
+        <div className="flex justify-end">
+          <button
+            type="submit"
+            disabled={saving || uploading}
+            className="inline-flex h-[42px] cursor-pointer items-center gap-2 rounded-full bg-[#ff5602] px-6 font-mono text-[11px] font-bold text-white uppercase transition-colors hover:bg-[#d94b04] disabled:opacity-60"
+          >
+            {saving ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : editingId ? (
+              <Save className="h-4 w-4" />
+            ) : (
+              <Plus className="h-4 w-4" />
+            )}
+            {editingId ? tr.updateBtn : tr.publishBtn}
+          </button>
+        </div>
+      </form>
+
+      {/* Error Notice */}
+      {error && (
+        <div className="flex items-start gap-3 rounded-[14px] border border-red-500/40 bg-red-500/10 p-4 font-body text-[14px] text-red-200">
+          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-red-400" />
+          <div>
+            <p className="font-semibold">Database table setup needed</p>
+            <p className="mt-0.5 text-[13px] opacity-90">{error}</p>
+          </div>
+        </div>
+      )}
+
+      {/* List */}
+      {loading ? (
+        <div className="flex items-center justify-center rounded-[20px] border border-[#222222] bg-[#0e0e0e] py-14 font-mono text-[12px] text-[#888888]">
+          <Loader2 className="mr-2 h-4 w-4 animate-spin text-[#ff5602]" />
+          {tr.loading}
+        </div>
+      ) : items.length === 0 ? (
+        <div className="rounded-[20px] border border-dashed border-[#222222] bg-[#0e0e0e] px-6 py-12 text-center font-body text-[14px] text-[#888888]">
+          {tr.empty}
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {items.map((item) => (
+            <article
+              key={item.id ?? item.clientName}
+              className="flex flex-col justify-between gap-4 rounded-[20px] border border-[#222222] bg-[#0e0e0e] p-5"
+            >
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-1">
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <Star
+                        key={star}
+                        className={`h-4 w-4 ${
+                          star <= item.rating
+                            ? 'fill-[#ff5602] text-[#ff5602]'
+                            : 'text-[#555555]'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                  <span className="font-mono text-[10px] text-[#888888] uppercase">
+                    {tx.orderLabel}: {item.sortOrder}
+                  </span>
+                </div>
+                <p className="font-body text-[14px] leading-[1.6] text-[#cccccc]">
+                  &ldquo;{item.reviewText}&rdquo;
+                </p>
+              </div>
+
+              <div className="flex items-center justify-between gap-3 border-t border-[#222222] pt-4">
+                <div className="flex min-w-0 items-center gap-3">
+                  {item.avatarUrl ? (
+                    <img
+                      src={item.avatarUrl}
+                      alt={item.clientName}
+                      className="h-10 w-10 shrink-0 rounded-full border border-[#ff5602]/40 object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#ff5602]/40 bg-[#ff5602]/15 font-display text-[18px] font-bold text-[#ff5602]">
+                      {(item.clientName.trim().charAt(0) || 'C').toUpperCase()}
+                    </div>
+                  )}
+                  <div className="min-w-0">
+                    <p className="truncate font-display text-[18px] font-semibold text-[#eaeaea]">
+                      {item.clientName}
+                    </p>
+                    <p className="truncate font-mono text-[11px] text-[#888888] uppercase">
+                      {item.businessName}
+                    </p>
+                  </div>
+                </div>
+                <div className="flex shrink-0 items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleEdit(item)}
+                    className="inline-flex h-[36px] cursor-pointer items-center gap-1.5 rounded-full border border-[#222222] px-3.5 font-mono text-[10px] text-[#eaeaea] uppercase hover:border-[#ff5602]"
+                  >
+                    <Pencil className="h-3.5 w-3.5" />
+                    {tx.edit}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => void handleDelete(item)}
+                    aria-label={tx.delete}
+                    className="inline-flex h-[36px] w-[36px] cursor-pointer items-center justify-center rounded-full border border-[#222222] text-[#888888] hover:border-red-500/70 hover:text-red-400"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}

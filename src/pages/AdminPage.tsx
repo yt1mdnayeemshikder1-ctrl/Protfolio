@@ -21,6 +21,7 @@ import {
   Search,
   Settings,
   ShieldCheck,
+  Star,
   Trash2,
   Upload,
   X,
@@ -28,6 +29,7 @@ import {
 import { Link } from 'react-router-dom'
 import { InboxPanel } from '../components/admin/InboxPanel'
 import { ProjectEditorForm } from '../components/admin/ProjectEditorForm'
+import { TestimonialsPanel } from '../components/admin/TestimonialsPanel'
 import { ThemeToggle } from '../components/ThemeToggle'
 import { useLanguage } from '../context/LanguageContext'
 import { useProjects } from '../context/ProjectsContext'
@@ -45,7 +47,7 @@ import {
 } from '../lib/projectsApi'
 import { getSupabaseHostLabel, isSupabaseConfigured, supabase } from '../lib/supabase'
 
-type AdminTab = 'projects' | 'editor' | 'inbox' | 'settings'
+type AdminTab = 'projects' | 'editor' | 'testimonials' | 'inbox' | 'settings'
 
 interface ToastState {
   type: 'success' | 'error'
@@ -70,12 +72,15 @@ export function AdminPage() {
 
   // Dashboard state
   const [activeTab, setActiveTab] = useState<AdminTab>('projects')
-  const [openGroups, setOpenGroups] = useState<Record<'projects' | 'inbox' | 'settings', boolean>>({
+  const [openGroups, setOpenGroups] = useState<
+    Record<'projects' | 'testimonials' | 'inbox' | 'settings', boolean>
+  >({
     projects: true,
+    testimonials: false,
     inbox: false,
     settings: false,
   })
-  const toggleGroup = (key: 'projects' | 'inbox' | 'settings') =>
+  const toggleGroup = (key: 'projects' | 'testimonials' | 'inbox' | 'settings') =>
     setOpenGroups((prev) => ({ ...prev, [key]: !prev[key] }))
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [projects, setProjects] = useState<ManagedProject[]>([])
@@ -608,6 +613,42 @@ export function AdminPage() {
             )}
           </div>
 
+          {/* Collapsible Group: Testimonials */}
+          <div className="rounded-[16px] border border-[#222222] bg-[#050505]/70 p-2">
+            <button
+              type="button"
+              onClick={() => toggleGroup('testimonials')}
+              aria-expanded={openGroups.testimonials}
+              className="flex w-full cursor-pointer items-center justify-between rounded-[10px] px-2.5 py-2 font-mono text-[10px] font-bold tracking-[0.06em] text-[#eaeaea] uppercase transition-colors hover:bg-[#1a1a1a]"
+            >
+              <span>{a.navTestimonialsGroup}</span>
+              <ChevronDown
+                className={`h-4 w-4 text-[#ff5602] transition-transform duration-200 ${
+                  openGroups.testimonials ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
+            {openGroups.testimonials && (
+              <div className="mt-1 space-y-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveTab('testimonials')
+                    setSidebarOpen(false)
+                  }}
+                  className={`flex w-full cursor-pointer items-center gap-2.5 rounded-[10px] px-3 py-2.5 font-mono text-[11px] uppercase transition-colors ${
+                    activeTab === 'testimonials'
+                      ? 'bg-[#ff5602] font-bold text-white'
+                      : 'text-[#cccccc] hover:bg-[#1a1a1a] hover:text-white'
+                  }`}
+                >
+                  <Star className="h-4 w-4 shrink-0" />
+                  {a.navTestimonials}
+                </button>
+              </div>
+            )}
+          </div>
+
           {/* Collapsible Group: Form & Inbox */}
           <div className="rounded-[16px] border border-[#222222] bg-[#050505]/70 p-2">
             <button
@@ -1049,6 +1090,11 @@ export function AdminPage() {
               onToast={showToast}
               adminLang={adminLang}
             />
+          )}
+
+          {/* TAB: TESTIMONIALS */}
+          {activeTab === 'testimonials' && (
+            <TestimonialsPanel onToast={showToast} adminLang={adminLang} />
           )}
 
           {/* TAB: INBOX & AUTO-REPLY */}
