@@ -186,7 +186,7 @@ export function Header() {
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path d="M3 3L13 13M13 3L3 13" stroke="currentColor" strokeWidth="1.5" />
                 </svg>
-              ) : isSolid ? (
+              ) : (
                 <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
                   <rect x="1.5" y="1.5" width="3" height="3" fill="currentColor" />
                   <rect x="7.5" y="1.5" width="3" height="3" fill="currentColor" />
@@ -197,10 +197,6 @@ export function Header() {
                   <rect x="1.5" y="13.5" width="3" height="3" fill="currentColor" />
                   <rect x="7.5" y="13.5" width="3" height="3" fill="currentColor" />
                   <rect x="13.5" y="13.5" width="3" height="3" fill="currentColor" />
-                </svg>
-              ) : (
-                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-                  <path d="M3 5H15M3 9H15M3 13H15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
                 </svg>
               )}
             </button>
