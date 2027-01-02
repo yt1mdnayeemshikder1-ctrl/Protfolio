@@ -81,7 +81,7 @@ export function ProjectEditorForm({
   const [status, setStatus] = useState(initialProject?.metadata.status ?? 'COMPLETED')
 
   const [overview, setOverview] = useState(initialProject?.overview ?? '')
-  const [goalsText, setGoalsText] = useState(arrayToLines(initialProject?.goals ?? []))
+  const [goalsText] = useState(arrayToLines(initialProject?.goals ?? []))
   const [challengesText, setChallengesText] = useState(
     arrayToLines(initialProject?.challenges ?? [])
   )
@@ -89,8 +89,8 @@ export function ProjectEditorForm({
     arrayToLines(initialProject?.contributions ?? [])
   )
   const [approach, setApproach] = useState(initialProject?.approach ?? '')
-  const [approachQuote, setApproachQuote] = useState(initialProject?.approachQuote ?? '')
-  const [featuresText, setFeaturesText] = useState(arrayToLines(initialProject?.keyFeatures ?? []))
+  const [approachQuote] = useState(initialProject?.approachQuote ?? '')
+  const [featuresText] = useState(arrayToLines(initialProject?.keyFeatures ?? []))
   const [outcome, setOutcome] = useState(initialProject?.outcome ?? '')
 
   const [uploadingCover, setUploadingCover] = useState(false)
@@ -385,20 +385,6 @@ export function ProjectEditorForm({
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div>
-                <label htmlFor="proj-goals" className={labelClass}>
-                  {ed.goalsLabel}
-                </label>
-                <textarea
-                  id="proj-goals"
-                  rows={4}
-                  value={goalsText}
-                  onChange={(e) => setGoalsText(e.target.value)}
-                  placeholder={'Build fast mobile-first storefront\nSimplify checkout experience'}
-                  className={inputClass}
-                />
-              </div>
-
-              <div>
                 <label htmlFor="proj-challenges" className={labelClass}>
                   {ed.challengesLabel}
                 </label>
@@ -426,20 +412,6 @@ export function ProjectEditorForm({
                 />
               </div>
 
-              <div>
-                <label htmlFor="proj-features" className={labelClass}>
-                  {ed.featuresLabel}
-                </label>
-                <textarea
-                  id="proj-features"
-                  rows={4}
-                  value={featuresText}
-                  onChange={(e) => setFeaturesText(e.target.value)}
-                  placeholder={'Responsive navigation\nSEO-ready page structure\nFast image loading'}
-                  className={inputClass}
-                />
-              </div>
-
               <div className="md:col-span-2">
                 <label htmlFor="proj-approach" className={labelClass}>
                   {ed.approachLabel}
@@ -449,21 +421,7 @@ export function ProjectEditorForm({
                   rows={3}
                   value={approach}
                   onChange={(e) => setApproach(e.target.value)}
-                  placeholder="Describe how you executed the design and development..."
-                  className={inputClass}
-                />
-              </div>
-
-              <div className="md:col-span-2">
-                <label htmlFor="proj-quote" className={labelClass}>
-                  {ed.quoteLabel}
-                </label>
-                <input
-                  id="proj-quote"
-                  type="text"
-                  value={approachQuote}
-                  onChange={(e) => setApproachQuote(e.target.value)}
-                  placeholder="Clean structure and responsive performance first."
+                  placeholder="Describe how you solved the challenge and built the site..."
                   className={inputClass}
                 />
               </div>
@@ -474,10 +432,10 @@ export function ProjectEditorForm({
                 </label>
                 <textarea
                   id="proj-outcome"
-                  rows={3}
+                  rows={2}
                   value={outcome}
                   onChange={(e) => setOutcome(e.target.value)}
-                  placeholder="Summarize the delivered result factually..."
+                  placeholder="Short 1–2 line result (e.g. Faster mobile loading and cleaner checkout)..."
                   className={inputClass}
                 />
               </div>
