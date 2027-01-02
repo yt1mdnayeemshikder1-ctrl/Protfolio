@@ -588,22 +588,44 @@ export function ProjectEditorForm({
               />
             </div>
 
-            <label className="flex cursor-pointer items-start gap-3 rounded-[12px] border border-[#222222] bg-[#050505] p-3.5">
-              <input
-                type="checkbox"
-                checked={isPlaceholder}
-                onChange={(e) => setIsPlaceholder(e.target.checked)}
-                className="mt-1 h-4 w-4 accent-[#ff5602]"
-              />
-              <div>
-                <p className="font-mono text-[12px] font-semibold text-[#eaeaea]">
-                  {ed.placeholderToggle}
-                </p>
-                <p className="mt-0.5 font-body text-[12px] text-[#888888]">
-                  {ed.placeholderHint}
-                </p>
+            <div className="space-y-2.5">
+              <p className={labelClass}>{adminLang === 'bn' ? 'ভিজিবিলিটি স্ট্যাটাস' : 'Visibility'}</p>
+              <div className="grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setIsPlaceholder(false)}
+                  aria-pressed={!isPlaceholder}
+                  className={`flex h-[42px] cursor-pointer items-center justify-center rounded-full border font-mono text-[11px] font-bold uppercase transition-colors ${
+                    !isPlaceholder
+                      ? 'border-[#ff5602] bg-[#ff5602] text-white'
+                      : 'border-[#222222] bg-[#050505] text-[#888888] hover:border-[#ff5602] hover:text-[#eaeaea]'
+                  }`}
+                >
+                  {adminLang === 'bn' ? 'পাবলিশড' : 'Published'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsPlaceholder(true)}
+                  aria-pressed={isPlaceholder}
+                  className={`flex h-[42px] cursor-pointer items-center justify-center rounded-full border font-mono text-[11px] font-bold uppercase transition-colors ${
+                    isPlaceholder
+                      ? 'border-amber-500/70 bg-amber-500/20 text-amber-300'
+                      : 'border-[#222222] bg-[#050505] text-[#888888] hover:border-amber-500/60 hover:text-[#eaeaea]'
+                  }`}
+                >
+                  {adminLang === 'bn' ? 'প্রাইভেট' : 'Private'}
+                </button>
               </div>
-            </label>
+              <p className="font-body text-[12px] text-[#888888]">
+                {!isPlaceholder
+                  ? adminLang === 'bn'
+                    ? 'সবাই ওয়েবসাইটে এই প্রজেক্টটি দেখতে পারবে।'
+                    : 'Visible to everyone on your live website.'
+                  : adminLang === 'bn'
+                    ? 'ফ্রন্টএন্ড থেকে লুকানো থাকবে, শুধু অ্যাডমিন ড্যাশবোর্ডে দেখাবে।'
+                    : 'Hidden from the live website. Only visible in /admin.'}
+              </p>
+            </div>
           </div>
 
           {/* Cover Image Box */}

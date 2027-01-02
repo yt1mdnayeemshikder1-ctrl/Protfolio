@@ -47,7 +47,7 @@ export function ProjectsProvider({ children }: { children: ReactNode }) {
     try {
       const liveRows = await fetchProjectsFromSupabase()
       if (liveRows.length > 0) {
-        setProjects(liveRows)
+        setProjects(liveRows.filter((p) => !p.isPlaceholder))
         setSource('supabase')
         setError(null)
       } else {
@@ -74,7 +74,7 @@ export function ProjectsProvider({ children }: { children: ReactNode }) {
       .then((liveRows) => {
         if (!active) return
         if (liveRows.length > 0) {
-          setProjects(liveRows)
+          setProjects(liveRows.filter((p) => !p.isPlaceholder))
         } else {
           setProjects(DEFAULT_MANAGED_PROJECTS)
         }
