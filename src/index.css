@@ -1028,6 +1028,16 @@ html:not(.theme-light) .window-dots-label {
   box-shadow: 0 0 8px rgba(255, 86, 2, 0.7);
 }
 
+/* Hide native scrollbar on horizontal swipeable pill strips */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Scrollbar styling */
 ::-webkit-scrollbar {
   width: 8px;

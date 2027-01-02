@@ -51,11 +51,11 @@ export function ProjectsPage() {
           </p>
         </div>
 
-        {/* Category Filters */}
+        {/* Category Filters: single swipeable row on phone/tablet, wrapped on desktop */}
         <div
           role="group"
-          aria-label="Filter projects by platform"
-          className="mb-10 flex flex-wrap gap-2"
+          aria-label="Filter projects by website type"
+          className="no-scrollbar -mx-5 mb-8 flex flex-nowrap gap-2 overflow-x-auto px-5 pb-1 md:-mx-10 md:mb-10 md:px-10 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 lg:pb-0"
         >
           {PROJECT_CATEGORIES.map((category) => {
             const active = selectedCategory === category
@@ -64,7 +64,7 @@ export function ProjectsPage() {
                 key={category}
                 type="button"
                 onClick={() => setSelectedCategory(category)}
-                className={`cursor-pointer rounded-full border px-4 py-2 font-mono text-[12px] tracking-[-0.02em] uppercase transition-all duration-200 ${
+                className={`shrink-0 cursor-pointer rounded-full border px-4 py-2 font-mono text-[11px] tracking-[-0.02em] whitespace-nowrap uppercase transition-all duration-200 sm:text-[12px] ${
                   active
                     ? 'border-[#ff5602] bg-[#ff5602] font-bold text-white'
                     : 'border-white/20 bg-[#141110]/70 text-[#cccccc] hover:border-[#ff5602] hover:text-white'
