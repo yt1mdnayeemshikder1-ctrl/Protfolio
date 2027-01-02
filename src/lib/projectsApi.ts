@@ -34,14 +34,27 @@ interface SupabaseProjectRow {
 }
 
 const VALID_CATEGORIES = new Set<ProjectCategory>([
-  'WordPress',
-  'Shopify',
-  'Webflow',
-  'Wix',
-  'Squarespace',
-  'Framer',
-  'Custom Development',
+  'Business Website',
+  'Corporate Website',
+  'Landing Page',
+  'Portfolio Website',
+  'Blog & News',
+  'Education & LMS',
+  'Real Estate',
+  'Booking Website',
+  'Service-Based',
+  'Online Store',
 ])
+
+const LEGACY_CATEGORY_MAP: Record<string, ProjectCategory> = {
+  WordPress: 'Business Website',
+  Shopify: 'Online Store',
+  Webflow: 'Corporate Website',
+  Wix: 'Service-Based',
+  Squarespace: 'Service-Based',
+  Framer: 'Landing Page',
+  'Custom Development': 'Portfolio Website',
+}
 
 export function slugifyProjectTitle(input: string): string {
   return input
@@ -67,7 +80,9 @@ export function sanitizeUrl(raw: string | null | undefined): string {
 }
 
 function rowToProject(row: SupabaseProjectRow): ManagedProject {
-  const category = VALID_CATEGORIES.has(row.category) ? row.category : 'Custom Development'
+  const category = VALID_CATEGORIES.has(row.category)
+    ? row.category
+    : (LEGACY_CATEGORY_MAP[row.category] ?? 'Business Website')
   return {
     id: row.id,
     slug: row.slug,

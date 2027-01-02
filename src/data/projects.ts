@@ -1,21 +1,27 @@
 export type ProjectCategory =
-  | 'WordPress'
-  | 'Shopify'
-  | 'Webflow'
-  | 'Wix'
-  | 'Squarespace'
-  | 'Framer'
-  | 'Custom Development'
+  | 'Business Website'
+  | 'Corporate Website'
+  | 'Landing Page'
+  | 'Portfolio Website'
+  | 'Blog & News'
+  | 'Education & LMS'
+  | 'Real Estate'
+  | 'Booking Website'
+  | 'Service-Based'
+  | 'Online Store'
 
 export const PROJECT_CATEGORIES: Array<'All Projects' | ProjectCategory> = [
   'All Projects',
-  'WordPress',
-  'Shopify',
-  'Webflow',
-  'Wix',
-  'Squarespace',
-  'Framer',
-  'Custom Development',
+  'Business Website',
+  'Corporate Website',
+  'Landing Page',
+  'Portfolio Website',
+  'Blog & News',
+  'Education & LMS',
+  'Real Estate',
+  'Booking Website',
+  'Service-Based',
+  'Online Store',
 ]
 
 export interface ProjectItem {
@@ -58,7 +64,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     slug: 'wordpress-business-placeholder',
     title: 'WordPress Business Website',
-    category: 'WordPress',
+    category: 'Business Website',
     badgeLabel: 'WORDPRESS · PLACEHOLDER',
     isPlaceholder: true,
     shortDescription:
@@ -118,7 +124,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     slug: 'shopify-store-placeholder',
     title: 'Shopify E-commerce Store',
-    category: 'Shopify',
+    category: 'Online Store',
     badgeLabel: 'SHOPIFY · PLACEHOLDER',
     isPlaceholder: true,
     shortDescription:
@@ -178,7 +184,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     slug: 'webflow-brand-placeholder',
     title: 'Webflow Marketing Website',
-    category: 'Webflow',
+    category: 'Corporate Website',
     badgeLabel: 'WEBFLOW · PLACEHOLDER',
     isPlaceholder: true,
     shortDescription:
@@ -231,7 +237,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     slug: 'framer-portfolio-placeholder',
     title: 'Framer Landing Page',
-    category: 'Framer',
+    category: 'Landing Page',
     badgeLabel: 'FRAMER · PLACEHOLDER',
     isPlaceholder: true,
     shortDescription:
@@ -284,7 +290,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     slug: 'custom-web-app-placeholder',
     title: 'Custom Web Solution',
-    category: 'Custom Development',
+    category: 'Portfolio Website',
     badgeLabel: 'CUSTOM DEV · PLACEHOLDER',
     isPlaceholder: true,
     shortDescription:
@@ -337,7 +343,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     slug: 'wix-service-site-placeholder',
     title: 'Wix / Squarespace Service Site',
-    category: 'Wix',
+    category: 'Service-Based',
     badgeLabel: 'WIX · PLACEHOLDER',
     isPlaceholder: true,
     shortDescription:

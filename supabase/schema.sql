@@ -18,6 +18,16 @@ create table if not exists public.projects (
   title text not null,
   category text not null check (
     category in (
+      'Business Website',
+      'Corporate Website',
+      'Landing Page',
+      'Portfolio Website',
+      'Blog & News',
+      'Education & LMS',
+      'Real Estate',
+      'Booking Website',
+      'Service-Based',
+      'Online Store',
       'WordPress',
       'Shopify',
       'Webflow',

@@ -10,19 +10,13 @@ import {
   Upload,
 } from 'lucide-react'
 import { ADMIN_TEXT, type AdminLang } from '../../data/adminTranslations'
-import type { ProjectCategory } from '../../data/projects'
+import { PROJECT_CATEGORIES, type ProjectCategory } from '../../data/projects'
 import { slugifyProjectTitle, type ManagedProject } from '../../lib/projectsApi'
 import { isSupabaseConfigured, uploadProjectImage } from '../../lib/supabase'
 
-const CATEGORIES: ProjectCategory[] = [
-  'WordPress',
-  'Shopify',
-  'Webflow',
-  'Wix',
-  'Squarespace',
-  'Framer',
-  'Custom Development',
-]
+const CATEGORIES = PROJECT_CATEGORIES.filter(
+  (c): c is ProjectCategory => c !== 'All Projects'
+)
 
 interface ProjectEditorFormProps {
   initialProject: ManagedProject | null
@@ -59,8 +53,10 @@ export function ProjectEditorForm({
   const [title, setTitle] = useState(initialProject?.title ?? '')
   const [slug, setSlug] = useState(initialProject?.slug ?? '')
   const [slugTouched, setSlugTouched] = useState(Boolean(initialProject?.slug))
-  const [category, setCategory] = useState<ProjectCategory>(initialProject?.category ?? 'WordPress')
-  const [badgeLabel, setBadgeLabel] = useState(initialProject?.badgeLabel ?? 'WORDPRESS · LIVE')
+  const [category, setCategory] = useState<ProjectCategory>(
+    initialProject?.category ?? 'Business Website'
+  )
+  const [badgeLabel, setBadgeLabel] = useState(initialProject?.badgeLabel ?? 'BUSINESS · LIVE')
   const [isPlaceholder, setIsPlaceholder] = useState(initialProject?.isPlaceholder ?? false)
   const [sortOrder] = useState(initialProject?.sortOrder ?? nextSortOrder)
   const [liveUrl, setLiveUrl] = useState(initialProject?.liveUrl ?? '')
@@ -108,7 +104,6 @@ export function ProjectEditorForm({
     setCategory(value)
     if (!isEditing) {
       setBadgeLabel(`${value.toUpperCase()} · ${isPlaceholder ? 'PLACEHOLDER' : 'LIVE'}`)
-      setStack(value.toUpperCase())
     }
   }
 

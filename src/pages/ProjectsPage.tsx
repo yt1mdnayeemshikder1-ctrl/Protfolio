@@ -20,13 +20,6 @@ export function ProjectsPage() {
 
   const filteredProjects = useMemo(() => {
     if (selectedCategory === 'All Projects') return projects
-    if (selectedCategory === 'Squarespace') {
-      return projects.filter(
-        (p) =>
-          p.category === 'Squarespace' ||
-          p.metadata.stack.toUpperCase().includes('SQUARESPACE')
-      )
-    }
     return projects.filter((p) => p.category === selectedCategory)
   }, [projects, selectedCategory])
 
