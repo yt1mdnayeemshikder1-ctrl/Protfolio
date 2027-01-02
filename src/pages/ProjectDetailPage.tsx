@@ -39,11 +39,10 @@ export function ProjectDetailPage() {
   const labels = {
     en: {
       liveWebsite: 'LIVE WEBSITE',
-      client: 'CLIENT',
-      role: 'ROLE',
+      client: 'INDUSTRY',
+      role: 'DURATION',
       year: 'YEAR',
       stack: 'STACK',
-      status: 'STATUS',
       placeholderPrefix: 'EDITABLE PLACEHOLDER:',
       placeholderSuffix: 'Replace this slot from /admin with your real project details when ready.',
       scrollHint: 'Scroll to view full page',
@@ -59,11 +58,10 @@ export function ProjectDetailPage() {
     },
     bn: {
       liveWebsite: 'লাইভ ওয়েবসাইট',
-      client: 'ক্লায়েন্ট',
-      role: 'ভূমিকা',
+      client: 'ইন্ডাস্ট্রি',
+      role: 'সময়কাল',
       year: 'সাল',
       stack: 'প্রযুক্তি',
-      status: 'স্ট্যাটাস',
       placeholderPrefix: 'এডিটেবল প্লেসহোল্ডার:',
       placeholderSuffix: 'প্রস্তুত হলে /admin ড্যাশবোর্ড থেকে আপনার আসল প্রজেক্টের তথ্য দিয়ে পরিবর্তন করুন।',
       scrollHint: 'পুরো পেজ দেখতে স্ক্রল করুন',
@@ -79,11 +77,10 @@ export function ProjectDetailPage() {
     },
     es: {
       liveWebsite: 'SITIO EN VIVO',
-      client: 'CLIENTE',
-      role: 'ROL',
+      client: 'INDUSTRIA',
+      role: 'DURACIÓN',
       year: 'AÑO',
       stack: 'TECNOLOGÍA',
-      status: 'ESTADO',
       placeholderPrefix: 'PLANTILLA EDITABLE:',
       placeholderSuffix: 'Reemplaza este espacio desde /admin con los datos reales de tu proyecto.',
       scrollHint: 'Desplázate para ver la página completa',
@@ -99,11 +96,10 @@ export function ProjectDetailPage() {
     },
     fr: {
       liveWebsite: 'SITE EN LIGNE',
-      client: 'CLIENT',
-      role: 'RÔLE',
+      client: 'SECTEUR',
+      role: 'DURÉE',
       year: 'ANNÉE',
       stack: 'TECHNOLOGIE',
-      status: 'STATUT',
       placeholderPrefix: 'MODÈLE MODIFIABLE :',
       placeholderSuffix: 'Remplacez cet emplacement depuis /admin par les détails de votre vrai projet.',
       scrollHint: 'Faites défiler pour voir toute la page',
@@ -300,7 +296,6 @@ export function ProjectDetailPage() {
     { label: labels.role, value: view.metadata.role },
     { label: labels.year, value: view.metadata.year },
     { label: labels.stack, value: view.metadata.stack },
-    { label: labels.status, value: view.metadata.status },
   ]
 
   return (

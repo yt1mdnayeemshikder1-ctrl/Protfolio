@@ -85,7 +85,7 @@ export function ProjectEditorForm({
     () => initialProject?.metadata.year ?? String(new Date().getFullYear())
   )
   const [stack, setStack] = useState(initialProject?.metadata.stack ?? 'WORDPRESS, CMS')
-  const [status, setStatus] = useState(initialProject?.metadata.status ?? 'COMPLETED')
+  const [status] = useState(initialProject?.metadata.status ?? 'COMPLETED')
 
   const [overview, setOverview] = useState(initialProject?.overview ?? '')
   const [goalsText] = useState(arrayToLines(initialProject?.goals ?? []))
@@ -737,24 +737,24 @@ export function ProjectEditorForm({
                   type="text"
                   value={client}
                   onChange={(e) => setClient(e.target.value)}
-                  placeholder="e.g. Acme Studio"
-                  className={inputClass}
-                />
-              </div>
-              <div>
-                <label htmlFor="meta-role" className={labelClass}>
-                  {ed.roleLabel}
-                </label>
-                <input
-                  id="meta-role"
-                  type="text"
-                  value={role}
-                  onChange={(e) => setRole(e.target.value)}
-                  placeholder="WORDPRESS DEVELOPER"
+                  placeholder="e.g. Fashion & E-commerce"
                   className={inputClass}
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label htmlFor="meta-role" className={labelClass}>
+                    {ed.roleLabel}
+                  </label>
+                  <input
+                    id="meta-role"
+                    type="text"
+                    value={role}
+                    onChange={(e) => setRole(e.target.value)}
+                    placeholder="e.g. 2 Weeks"
+                    className={inputClass}
+                  />
+                </div>
                 <div>
                   <label htmlFor="meta-year" className={labelClass}>
                     {ed.yearLabel}
@@ -765,19 +765,6 @@ export function ProjectEditorForm({
                     value={year}
                     onChange={(e) => setYear(e.target.value)}
                     placeholder="2026"
-                    className={inputClass}
-                  />
-                </div>
-                <div>
-                  <label htmlFor="meta-status" className={labelClass}>
-                    {ed.statusLabel}
-                  </label>
-                  <input
-                    id="meta-status"
-                    type="text"
-                    value={status}
-                    onChange={(e) => setStatus(e.target.value)}
-                    placeholder="COMPLETED"
                     className={inputClass}
                   />
                 </div>
