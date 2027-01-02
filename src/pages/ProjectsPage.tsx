@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react'
-import { ArrowRight } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { ArrowRight, SlidersHorizontal, X } from 'lucide-react'
 import { Badge } from '../components/Badge'
 import { Breadcrumb } from '../components/Breadcrumb'
 import { ButtonLink } from '../components/Button'
@@ -17,6 +17,31 @@ export function ProjectsPage() {
   const [selectedCategory, setSelectedCategory] = useState<'All Projects' | ProjectCategory>(
     'All Projects'
   )
+  const [filterOpen, setFilterOpen] = useState(false)
+  const filterWrapRef = useRef<HTMLDivElement | null>(null)
+
+  useEffect(() => {
+    if (!filterOpen) return
+    const onPointerDown = (e: PointerEvent) => {
+      if (filterWrapRef.current && !filterWrapRef.current.contains(e.target as Node)) {
+        setFilterOpen(false)
+      }
+    }
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setFilterOpen(false)
+    }
+    document.addEventListener('pointerdown', onPointerDown)
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown)
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [filterOpen])
+
+  const selectCategory = (category: 'All Projects' | ProjectCategory) => {
+    setSelectedCategory(category)
+    setFilterOpen(false)
+  }
 
   const filteredProjects = useMemo(() => {
     if (selectedCategory === 'All Projects') return projects
@@ -51,29 +76,76 @@ export function ProjectsPage() {
           </p>
         </div>
 
-        {/* Category Filters: single swipeable row on phone/tablet, wrapped on desktop */}
-        <div
-          role="group"
-          aria-label="Filter projects by website type"
-          className="no-scrollbar -mx-5 mb-8 flex flex-nowrap gap-2 overflow-x-auto px-5 pb-1 md:-mx-10 md:mb-10 md:px-10 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 lg:pb-0"
-        >
-          {PROJECT_CATEGORIES.map((category) => {
-            const active = selectedCategory === category
-            return (
-              <button
-                key={category}
-                type="button"
-                onClick={() => setSelectedCategory(category)}
-                className={`shrink-0 cursor-pointer rounded-full border px-4 py-2 font-mono text-[11px] tracking-[-0.02em] whitespace-nowrap uppercase transition-all duration-200 sm:text-[12px] ${
-                  active
-                    ? 'border-[#ff5602] bg-[#ff5602] font-bold text-white'
-                    : 'border-white/20 bg-[#141110]/70 text-[#cccccc] hover:border-[#ff5602] hover:text-white'
-                }`}
-              >
-                {category === 'All Projects' ? pu.allProjects : category}
-              </button>
-            )
-          })}
+        {/* Category Filters: swipeable row + filter dropdown on phone/tablet, wrapped on desktop */}
+        <div ref={filterWrapRef} className="relative mb-8 md:mb-10">
+          <div className="flex items-center gap-2 lg:block">
+            <div
+              role="group"
+              aria-label="Filter projects by website type"
+              style={{
+                maskImage: 'linear-gradient(to right, #000 0%, #000 88%, transparent 100%)',
+                WebkitMaskImage:
+                  'linear-gradient(to right, #000 0%, #000 88%, transparent 100%)',
+              }}
+              className="no-scrollbar flex min-w-0 flex-1 flex-nowrap gap-2 overflow-x-auto pr-4 lg:flex-wrap lg:overflow-visible lg:pr-0 lg:[mask-image:none] lg:[-webkit-mask-image:none]"
+            >
+              {PROJECT_CATEGORIES.map((category) => {
+                const active = selectedCategory === category
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    onClick={() => selectCategory(category)}
+                    className={`shrink-0 cursor-pointer rounded-full border px-4 py-2 font-mono text-[11px] tracking-[-0.02em] whitespace-nowrap uppercase transition-all duration-200 sm:text-[12px] ${
+                      active
+                        ? 'border-[#ff5602] bg-[#ff5602] font-bold text-white'
+                        : 'border-white/20 bg-[#141110]/70 text-[#cccccc] hover:border-[#ff5602] hover:text-white'
+                    }`}
+                  >
+                    {category === 'All Projects' ? pu.allProjects : category}
+                  </button>
+                )
+              })}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setFilterOpen((prev) => !prev)}
+              aria-expanded={filterOpen}
+              aria-label={filterOpen ? 'Close category menu' : 'View all project categories'}
+              className="inline-flex h-[38px] w-[38px] shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#ff5602] bg-[#ff5602] text-white shadow-sm transition-transform duration-200 hover:bg-[#e04b00] active:scale-95 lg:hidden"
+            >
+              {filterOpen ? (
+                <X className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
+          </div>
+
+          {filterOpen && (
+            <div className="absolute right-0 left-0 z-30 mt-3 rounded-[18px] border border-[#222222] bg-[#0e0e0e]/95 p-3 shadow-2xl backdrop-blur-md lg:hidden">
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                {PROJECT_CATEGORIES.map((category) => {
+                  const active = selectedCategory === category
+                  return (
+                    <button
+                      key={`menu-${category}`}
+                      type="button"
+                      onClick={() => selectCategory(category)}
+                      className={`cursor-pointer rounded-full border px-3 py-2.5 text-center font-mono text-[11px] tracking-[-0.02em] uppercase transition-colors ${
+                        active
+                          ? 'border-[#ff5602] bg-[#ff5602] font-bold text-white'
+                          : 'border-[#222222] bg-[#050505] text-[#cccccc] hover:border-[#ff5602] hover:text-white'
+                      }`}
+                    >
+                      {category === 'All Projects' ? pu.allProjects : category}
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Grid */}
