@@ -48,6 +48,14 @@ export function ProjectDetailPage() {
       placeholderSuffix: 'Replace this slot from /admin with your real project details when ready.',
       scrollHint: 'Scroll to view full page',
       scrollNow: 'Scroll Now ↓',
+      overviewHeading: 'Project Overview',
+      challengeHeading: 'Project Challenge',
+      solutionHeading: 'The Solution',
+      resultLabel: 'Result',
+      servicesHeading: 'Services Provided',
+      techHeading: 'Technologies Used',
+      ctaHeading: 'Need a similar website?',
+      ctaDesc: "Let's discuss your goals and build a clean, fast website tailored to your business.",
     },
     bn: {
       liveWebsite: 'লাইভ ওয়েবসাইট',
@@ -60,6 +68,14 @@ export function ProjectDetailPage() {
       placeholderSuffix: 'প্রস্তুত হলে /admin ড্যাশবোর্ড থেকে আপনার আসল প্রজেক্টের তথ্য দিয়ে পরিবর্তন করুন।',
       scrollHint: 'পুরো পেজ দেখতে স্ক্রল করুন',
       scrollNow: 'স্ক্রল করুন ↓',
+      overviewHeading: 'প্রজেক্ট পরিচিতি',
+      challengeHeading: 'প্রজেক্টের চ্যালেঞ্জ',
+      solutionHeading: 'সমাধান',
+      resultLabel: 'ফলাফল',
+      servicesHeading: 'প্রদত্ত সার্ভিসসমূহ',
+      techHeading: 'ব্যবহৃত প্রযুক্তি',
+      ctaHeading: 'এরকম একটি ওয়েবসাইট দরকার?',
+      ctaDesc: 'চলুন আপনার প্রয়োজন নিয়ে আলোচনা করি এবং ব্যবসার জন্য একটি আধুনিক ও দ্রুত ওয়েবসাইট তৈরি করি।',
     },
     es: {
       liveWebsite: 'SITIO EN VIVO',
@@ -72,6 +88,14 @@ export function ProjectDetailPage() {
       placeholderSuffix: 'Reemplaza este espacio desde /admin con los datos reales de tu proyecto.',
       scrollHint: 'Desplázate para ver la página completa',
       scrollNow: 'Desliza Ahora ↓',
+      overviewHeading: 'Resumen del Proyecto',
+      challengeHeading: 'El Desafío',
+      solutionHeading: 'La Solución',
+      resultLabel: 'Resultado',
+      servicesHeading: 'Servicios Realizados',
+      techHeading: 'Tecnologías Utilizadas',
+      ctaHeading: '¿Necesitas un sitio web similar?',
+      ctaDesc: 'Hablemos de tus objetivos y construyamos un sitio limpio y rápido para tu negocio.',
     },
     fr: {
       liveWebsite: 'SITE EN LIGNE',
@@ -84,6 +108,14 @@ export function ProjectDetailPage() {
       placeholderSuffix: 'Remplacez cet emplacement depuis /admin par les détails de votre vrai projet.',
       scrollHint: 'Faites défiler pour voir toute la page',
       scrollNow: 'Faites Défiler ↓',
+      overviewHeading: 'Aperçu du Projet',
+      challengeHeading: 'Le Défi',
+      solutionHeading: 'La Solution',
+      resultLabel: 'Résultat',
+      servicesHeading: 'Services Fournis',
+      techHeading: 'Technologies Utilisées',
+      ctaHeading: 'Besoin d’un site similaire ?',
+      ctaDesc: 'Discutons de vos objectifs pour créer un site moderne, rapide et adapté à votre activité.',
     },
   }[lang]
 
@@ -388,68 +420,92 @@ export function ProjectDetailPage() {
           </div>
         </div>
 
-        {/* Narrow Centered Editorial Column (800px matching reference) */}
+        {/* Simple, Client-Friendly Editorial Column */}
         <div className="mx-auto max-w-[800px] space-y-12">
-          <section className="space-y-4">
-            <h2 className="text-case-h3">{pu.overviewHeading}</h2>
+          {/* 1. Project Overview */}
+          <section className="space-y-3">
+            <h2 className="text-case-h3">{labels.overviewHeading}</h2>
             <p className="font-body text-[16px] leading-[1.75] tracking-[-0.01em] text-[#cccccc]">
               {view.overview}
             </p>
           </section>
 
-          <section className="space-y-4">
-            <h2 className="text-case-h3">{pu.goalsHeading}</h2>
-            <ul className="spotlight-card no-spotlight-tilt space-y-3 rounded-[16px] border border-[#222222] bg-[#0e0e0e] p-6 font-body text-[15px] leading-[1.65] text-[#cccccc]">
-              {view.goals.map((goal) => (
-                <li key={goal} className="flex items-start gap-3">
-                  <span className="font-mono text-[#ff5602]" aria-hidden="true">
-                    •
-                  </span>
-                  <span>{goal}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
+          {/* 2. Project Challenge */}
+          {view.challenges.length > 0 && (
+            <section className="space-y-4">
+              <h2 className="text-case-h3">{labels.challengeHeading}</h2>
+              <ul className="spotlight-card no-spotlight-tilt space-y-3 rounded-[16px] border border-[#222222] bg-[#0e0e0e] p-6 font-body text-[15px] leading-[1.65] text-[#cccccc]">
+                {view.challenges.map((ch) => (
+                  <li key={ch} className="flex items-start gap-3">
+                    <span
+                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff5602]"
+                      aria-hidden="true"
+                    />
+                    <span>{ch}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
-          <section className="space-y-4">
-            <h2 className="text-case-h3">{pu.challengesHeading}</h2>
-            <ul className="space-y-3 font-body text-[16px] leading-[1.7] text-[#cccccc]">
-              {view.challenges.map((ch) => (
-                <li key={ch} className="flex items-start gap-3">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff5602]" aria-hidden="true" />
-                  <span>{ch}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <section className="space-y-4">
-            <h2 className="text-case-h3">{pu.roleHeading}</h2>
-            <ul className="space-y-3 font-body text-[16px] leading-[1.7] text-[#cccccc]">
-              {view.contributions.map((item) => (
-                <li key={item} className="flex items-start gap-3">
-                  <span className="font-mono text-[#ff5602]" aria-hidden="true">
-                    /
-                  </span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <section className="space-y-6">
-            <h2 className="text-case-h3">{pu.approachHeading}</h2>
+          {/* 3. The Solution (+ compact Result highlight) */}
+          <section className="space-y-5">
+            <h2 className="text-case-h3">{labels.solutionHeading}</h2>
             <p className="font-body text-[16px] leading-[1.75] text-[#cccccc]">
               {view.approach}
             </p>
-            <blockquote className="relative pl-6 font-display text-[17px] leading-[1.7] text-[#ff5602]">
-              <span
-                className="absolute top-0 bottom-0 left-0 w-[2px] rounded-[1px] bg-[#dddddd]"
-                aria-hidden="true"
-              />
-              {view.approachQuote}
-            </blockquote>
+            {view.outcome && (
+              <div className="rounded-[14px] border border-[#ff5602]/35 bg-[#ff5602]/10 px-5 py-4">
+                <p className="mb-1 font-mono text-[11px] font-bold tracking-[0.04em] text-[#ff5602] uppercase">
+                  {labels.resultLabel}
+                </p>
+                <p className="font-body text-[14px] leading-[1.65] text-[#eaeaea]">
+                  {view.outcome}
+                </p>
+              </div>
+            )}
           </section>
+
+          {/* 4 & 5. Services Provided & Technologies Used (compact 2-column cards) */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <section className="spotlight-card no-spotlight-tilt space-y-4 rounded-[18px] border border-[#222222] bg-[#0e0e0e] p-6">
+              <h2 className="font-display text-[22px] font-semibold text-[#eaeaea]">
+                {labels.servicesHeading}
+              </h2>
+              <ul className="space-y-2.5 font-body text-[14px] leading-[1.55] text-[#cccccc]">
+                {(view.contributions.length > 0 ? view.contributions : view.keyFeatures).map(
+                  (item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <span className="font-mono text-[#ff5602]" aria-hidden="true">
+                        +
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  )
+                )}
+              </ul>
+            </section>
+
+            <section className="spotlight-card no-spotlight-tilt space-y-4 rounded-[18px] border border-[#222222] bg-[#0e0e0e] p-6">
+              <h2 className="font-display text-[22px] font-semibold text-[#eaeaea]">
+                {labels.techHeading}
+              </h2>
+              <div className="flex flex-wrap gap-2">
+                {view.metadata.stack
+                  .split(/[,|·]+/)
+                  .map((tech: string) => tech.trim())
+                  .filter(Boolean)
+                  .map((tech: string) => (
+                    <span
+                      key={tech}
+                      className="rounded-full border border-[#222222] bg-[#050505] px-3.5 py-1.5 font-mono text-[12px] text-[#eaeaea]"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+              </div>
+            </section>
+          </div>
 
           {/* Cinematic Project Screenshots Showcase + Side-by-Side Scrollable Grid */}
           {view.galleryImages.length > 0 && (
@@ -461,26 +517,19 @@ export function ProjectDetailPage() {
             />
           )}
 
-          <section className="space-y-4">
-            <h2 className="text-case-h3">{pu.featuresHeading}</h2>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {view.keyFeatures.map((feature) => (
-                <div
-                  key={feature}
-                  className="spotlight-card rounded-[14px] border border-[#222222] bg-[#0e0e0e] px-5 py-4 font-mono text-[12px] text-[#eaeaea]"
-                >
-                  <span className="mr-2 text-[#ff5602]">+</span>
-                  {feature}
-                </div>
-              ))}
+          {/* Compact CTA Box */}
+          <section className="spotlight-card no-spotlight-tilt flex flex-col items-start justify-between gap-5 rounded-[20px] border border-[#ff5602]/40 bg-[#0e0e0e] p-7 sm:flex-row sm:items-center md:p-8">
+            <div className="space-y-1.5">
+              <h2 className="font-display text-[26px] font-semibold leading-tight text-[#eaeaea]">
+                {labels.ctaHeading}
+              </h2>
+              <p className="max-w-[440px] font-body text-[14px] leading-[1.6] text-[#cccccc]">
+                {labels.ctaDesc}
+              </p>
             </div>
-          </section>
-
-          <section className="space-y-4">
-            <h2 className="text-case-h3">{pu.outcomeHeading}</h2>
-            <p className="font-body text-[16px] leading-[1.75] text-[#cccccc]">
-              {view.outcome}
-            </p>
+            <ButtonLink to="/contact" variant="primary" className="shrink-0">
+              {t.nav.startProject}
+            </ButtonLink>
           </section>
 
           {/* Prev / Next Navigation */}
