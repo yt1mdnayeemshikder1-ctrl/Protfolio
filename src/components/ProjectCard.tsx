@@ -126,9 +126,12 @@ export function ProjectCard({ project }: ProjectCardProps) {
           <p className="line-clamp-2 font-body text-[14px] leading-[1.6] tracking-[-0.02em] text-[#cccccc]">
             {displayDesc}
           </p>
-          <p className="project-card-stack pt-1 font-mono text-[11px] tracking-[-0.01em] text-[#888888] uppercase">
-            {displayStack}
-          </p>
+          {displayStack && (
+            <p className="project-card-stack pt-1 font-mono text-[11px] tracking-[-0.01em] text-[#888888] uppercase">
+              <span className="font-semibold text-[#ff5602]">STACK : </span>
+              {displayStack}
+            </p>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#222222] px-6 py-4 xl:px-7">

@@ -43,10 +43,19 @@ export function ProjectsPage() {
     setFilterOpen(false)
   }
 
+  const availableCategories = useMemo(() => {
+    const present = new Set(projects.map((p) => p.category))
+    return PROJECT_CATEGORIES.filter((cat) => cat === 'All Projects' || present.has(cat))
+  }, [projects])
+
+  const activeCategory = availableCategories.includes(selectedCategory)
+    ? selectedCategory
+    : 'All Projects'
+
   const filteredProjects = useMemo(() => {
-    if (selectedCategory === 'All Projects') return projects
-    return projects.filter((p) => p.category === selectedCategory)
-  }, [projects, selectedCategory])
+    if (activeCategory === 'All Projects') return projects
+    return projects.filter((p) => p.category === activeCategory)
+  }, [projects, activeCategory])
 
   const breadcrumbSchema = {
     '@type': 'BreadcrumbList',
@@ -89,8 +98,8 @@ export function ProjectsPage() {
               }}
               className="no-scrollbar flex min-w-0 flex-1 flex-nowrap gap-2 overflow-x-auto pr-4 lg:flex-wrap lg:overflow-visible lg:pr-0 lg:[mask-image:none] lg:[-webkit-mask-image:none]"
             >
-              {PROJECT_CATEGORIES.map((category) => {
-                const active = selectedCategory === category
+              {availableCategories.map((category) => {
+                const active = activeCategory === category
                 return (
                   <button
                     key={category}
@@ -126,8 +135,8 @@ export function ProjectsPage() {
           {filterOpen && (
             <div className="absolute right-0 left-0 z-30 mt-3 rounded-[18px] border border-[#222222] bg-[#0e0e0e]/95 p-3 shadow-2xl backdrop-blur-md lg:hidden">
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                {PROJECT_CATEGORIES.map((category) => {
-                  const active = selectedCategory === category
+                {availableCategories.map((category) => {
+                  const active = activeCategory === category
                   return (
                     <button
                       key={`menu-${category}`}
