@@ -11,12 +11,23 @@ import {
 } from 'lucide-react'
 import { ADMIN_TEXT, type AdminLang } from '../../data/adminTranslations'
 import { PROJECT_CATEGORIES, type ProjectCategory } from '../../data/projects'
+import { PLATFORMS } from '../../data/siteData'
 import { slugifyProjectTitle, type ManagedProject } from '../../lib/projectsApi'
 import { isSupabaseConfigured, uploadProjectImage } from '../../lib/supabase'
 
 const CATEGORIES = PROJECT_CATEGORIES.filter(
   (c): c is ProjectCategory => c !== 'All Projects'
 )
+
+function detectInitialPlatform(project: ManagedProject | null): string {
+  if (!project) return 'WordPress'
+  const badgePrefix = project.badgeLabel.split('·')[0]?.trim().toLowerCase() ?? ''
+  const fromBadge = PLATFORMS.find((p) => p.toLowerCase() === badgePrefix)
+  if (fromBadge) return fromBadge
+  const stackLower = project.metadata.stack.toLowerCase()
+  const fromStack = PLATFORMS.find((p) => stackLower.includes(p.toLowerCase()))
+  return fromStack ?? 'WordPress'
+}
 
 interface ProjectEditorFormProps {
   initialProject: ManagedProject | null
@@ -56,7 +67,7 @@ export function ProjectEditorForm({
   const [category, setCategory] = useState<ProjectCategory>(
     initialProject?.category ?? 'Business Website'
   )
-  const [badgeLabel, setBadgeLabel] = useState(initialProject?.badgeLabel ?? 'BUSINESS · LIVE')
+  const [platform, setPlatform] = useState<string>(() => detectInitialPlatform(initialProject))
   const [isPlaceholder, setIsPlaceholder] = useState(initialProject?.isPlaceholder ?? false)
   const [sortOrder] = useState(initialProject?.sortOrder ?? nextSortOrder)
   const [liveUrl, setLiveUrl] = useState(initialProject?.liveUrl ?? '')
@@ -102,9 +113,6 @@ export function ProjectEditorForm({
 
   const handleCategoryChange = (value: ProjectCategory) => {
     setCategory(value)
-    if (!isEditing) {
-      setBadgeLabel(`${value.toUpperCase()} · ${isPlaceholder ? 'PLACEHOLDER' : 'LIVE'}`)
-    }
   }
 
   const handleCoverUpload = async (event: ChangeEvent<HTMLInputElement>) => {
@@ -190,7 +198,7 @@ export function ProjectEditorForm({
       slug: cleanSlug,
       title: cleanTitle,
       category,
-      badgeLabel: badgeLabel.trim() || `${category.toUpperCase()} · ${isPlaceholder ? 'PLACEHOLDER' : 'LIVE'}`,
+      badgeLabel: `${platform.toUpperCase()} · ${category.toUpperCase()}`,
       isPlaceholder,
       shortDescription: shortDescription.trim(),
       coverImage: coverImage.trim(),
@@ -557,8 +565,26 @@ export function ProjectEditorForm({
             </h2>
 
             <div>
+              <label htmlFor="proj-platform" className={labelClass}>
+                {adminLang === 'bn' ? 'প্ল্যাটফর্ম *' : 'Platform *'}
+              </label>
+              <select
+                id="proj-platform"
+                value={platform}
+                onChange={(e) => setPlatform(e.target.value)}
+                className={inputClass}
+              >
+                {PLATFORMS.map((plat) => (
+                  <option key={plat} value={plat}>
+                    {plat}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
               <label htmlFor="proj-category" className={labelClass}>
-                {ed.categoryLabel}
+                {adminLang === 'bn' ? 'ওয়েবসাইটের ধরন *' : 'Website Type *'}
               </label>
               <select
                 id="proj-category"
@@ -572,20 +598,10 @@ export function ProjectEditorForm({
                   </option>
                 ))}
               </select>
-            </div>
-
-            <div>
-              <label htmlFor="proj-badge" className={labelClass}>
-                {ed.badgeLabel}
-              </label>
-              <input
-                id="proj-badge"
-                type="text"
-                value={badgeLabel}
-                onChange={(e) => setBadgeLabel(e.target.value)}
-                placeholder="WORDPRESS · LIVE"
-                className={`${inputClass} font-mono text-[12px] uppercase`}
-              />
+              <p className="mt-2 font-mono text-[10px] tracking-[0.02em] text-[#ff5602] uppercase">
+                {adminLang === 'bn' ? 'কার্ডে দেখাবে: ' : 'Card preview: '}
+                {platform.toUpperCase()} · {category.toUpperCase()}
+              </p>
             </div>
 
             <div className="space-y-2.5">
