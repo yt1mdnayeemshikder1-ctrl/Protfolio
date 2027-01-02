@@ -830,6 +830,29 @@ html.theme-light header[data-transparent="true"] .header-mobile-btn {
   color: #141414;
 }
 
+/* Scrolled header in Day Mode: solid frosted surface & crisp high-contrast nav links */
+html.theme-light header[data-transparent="false"] {
+  background-color: rgba(246, 244, 240, 0.96);
+  border-bottom-color: #ddd7cf;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+html.theme-light header[data-transparent="false"] nav a,
+html.theme-light header[data-transparent="false"] nav button {
+  color: #3f3b36;
+}
+
+html.theme-light header[data-transparent="false"] nav a:hover,
+html.theme-light header[data-transparent="false"] nav button:hover {
+  color: #ff5602;
+}
+
+html.theme-light header[data-transparent="false"] nav a.text-\[\#ff5602\],
+html.theme-light header[data-transparent="false"] nav button.text-\[\#ff5602\] {
+  color: #ff5602;
+}
+
 /* =========================================================
    UNIFIED BUTTON HOVER EFFECTS (Night & Day Mode)
    - Smooth diagonal sheen sweep

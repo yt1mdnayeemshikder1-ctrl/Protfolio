@@ -152,7 +152,7 @@ export function Footer() {
               <li>
                 <a
                   href={`mailto:${SITE_INFO.email}`}
-                  className="break-all transition-colors hover:text-[#ff5602]"
+                  className="break-words transition-colors hover:text-[#ff5602] sm:text-[12px] xl:whitespace-nowrap xl:text-[13px]"
                 >
                   {SITE_INFO.email}
                 </a>
